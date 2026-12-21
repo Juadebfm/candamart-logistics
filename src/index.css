@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+        --background: #FFFFFF;
+        --foreground: #111827;
+        --primary: #5B35F5;
+        --primary-foreground: #FFFFFF;
+        --secondary: #F6F2FF;
+        --secondary-foreground: #24134F;
+        --tertiary: #16A34A;
+        --muted: #F6F2FF;
+        --muted-foreground: #617188;
+        --accent: #FCE7F3;
+        --accent-foreground: #24134F;
+        --card: #FFFFFF;
+        --card-foreground: #111827;
+        --destructive: #DC2626;
+        --border: #E5E7EB;
+        --input: #E5E7EB;
+        --ring: #5B35F5;
+        --radius: 0.75rem;
+        --font-sans: Inter,sans-serif;
+        --font-heading: Inter,sans-serif;
+        --font-mono: JetBrains Mono, monospace;
+        --shadow-offset-x: 0;
+        --shadow-offset-y: 10;
+        --shadow-blur: 30;
+        --shadow-spread: -8;
+        --shadow-color: rgba(15, 23, 42, 0.12);
+        --tertiary-foreground: #272727;
+        --destructive-foreground: #FFFFFF;
+        --contrast-exempt: --background,--border,--foreground,--primary,--tertiary;
+        --secondary-text: #787580;
+        --accent-text: #84717C;
+        --destructive-text: #DC2626;
+        --info: #2563EB;
+        --info-foreground: #FFFFFF;
+        --warning: #D97706;
+        --warning-foreground: #FFFFFF;
+        --success: #16A34A;
+        --success-foreground: #FFFFFF;
+        --inactive: #617188;
+        --focus-ring: #5B35F5;
+        }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 263.4 70% 50.4%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 263.4 70% 50.4%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    min-height: 100vh;
+  }
+}
+
+.shared-modal {
+  border: 0;
+  padding: 1rem;
+  margin: auto;
+  width: min(48rem, 100%);
+  max-width: 100vw;
+  max-height: 100dvh;
+  overflow-y: auto;
+  background: transparent;
+  color: var(--foreground);
+}
+
+.shared-modal > * { margin-inline: auto; }
+.shared-modal::backdrop { background: rgb(15 23 42 / 55%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
