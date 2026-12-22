@@ -123,49 +123,18 @@ const CheckYourEmail: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans antialiased">
-      {/* Injecting CSS Variables & Custom Styles */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-        }
-        .text-primary { color: var(--primary); }
-        .text-tertiary { color: var(--tertiary); }
-        .bg-secondary { background-color: var(--secondary); }
-        .bg-primary { background-color: var(--primary); }
-        .text-primary-foreground { color: var(--primary-foreground); }
-        .border-border { border-color: var(--border); }
-        .bg-card { background-color: var(--card); }
-        .text-muted-foreground { color: var(--muted-foreground); }
-      `}</style>
 
       {/* Notification Toast */}
       {notification && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4 animate-in fade-in slide-in-from-top-4 duration-300">
           <div className={`p-4 rounded-xl shadow-lg border flex items-center gap-3 ${
-            notification.type === 'success' 
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800' 
+            notification.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
               : 'bg-blue-50 border-blue-200 text-blue-800'
           }`}>
-            <Icon 
-              icon={notification.type === 'success' ? 'lucide:check-circle' : 'lucide:info'} 
-              className="w-5 h-5 shrink-0" 
+            <Icon
+              icon={notification.type === 'success' ? 'lucide:check-circle' : 'lucide:info'}
+              className="w-5 h-5 shrink-0"
             />
             <p className="text-sm font-medium flex-1">{notification.message}</p>
             <button onClick={() => setNotification(null)} className="text-current opacity-70 hover:opacity-100">
@@ -194,9 +163,9 @@ const CheckYourEmail: React.FC = () => {
 
           {/* Action Buttons */}
           <div className="space-y-3">
-            <CountdownButton 
-              seconds={countdownSeconds} 
-              onResend={handleResendEmail} 
+            <CountdownButton
+              seconds={countdownSeconds}
+              onResend={handleResendEmail}
             />
 
             <button
@@ -231,7 +200,7 @@ const CheckYourEmail: React.FC = () => {
                 <Icon icon="lucide:mail-open" className="text-xl text-primary-foreground" />
                 <span className="font-semibold text-sm">Simulated Email Client</span>
               </div>
-              <button 
+              <button
                 onClick={() => setShowSimulatedInbox(false)}
                 className="text-white/70 hover:text-white transition-colors"
               >

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Badge, Textarea, Input } from '../components/ui';
 import React, { useState, useRef } from 'react';
@@ -90,61 +92,11 @@ interface Toast {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const navItems = [
-    { name: 'Returns', icon: 'lucide:refresh-cw' },
-    { name: 'Exceptions', icon: 'lucide:circle-alert' },
-    { name: 'Pickups', icon: 'lucide:map-pin' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onTabChange(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-semibold transition-colors ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="pt-4 border-t border-border">
-        <div className="flex items-center gap-3 px-2">
-          <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-foreground">
-            ME
-          </div>
-          <div className="truncate">
-            <p className="text-xs font-semibold text-foreground truncate">Michael Eze</p>
-            <p className="text-[10px] text-muted-foreground truncate">Lead Dispatcher</p>
-          </div>
-        </div>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ returnDetails, onPrint, onRecordOutcome }) => {
   return (
-    <header className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-7">
+    <PageHeader className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-7">
       <div>
         <a className="text-sm text-primary font-semibold flex gap-1 items-center cursor-pointer hover:underline">
           <Icon icon="lucide:arrow-left" className="w-4 h-4" />
@@ -177,7 +129,7 @@ const Header: React.FC<HeaderProps> = ({ returnDetails, onPrint, onRecordOutcome
           Record pickup outcome
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -232,11 +184,11 @@ const ReverseRouteCard: React.FC<ReverseRouteCardProps> = ({ customerPickup, sel
           Michael Eze · Van 12
         </Badge>
       </div>
-      
+
       {/* Illustrative CSS Map */}
       <div className="mt-5 h-56 rounded-xl bg-muted relative overflow-hidden border border-border/50">
         <div className="absolute inset-6 border border-border/80 rounded-xl bg-card/50 pattern-grid"></div>
-        
+
         {/* Route Line */}
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -294,8 +246,8 @@ const ReturnTimeline: React.FC<ReturnTimelineProps> = ({ events }) => {
         {events.map((event) => (
           <div key={event.id} className="flex gap-4 relative">
             <span className={`h-9 w-9 rounded-full flex justify-center items-center shrink-0 z-10 shadow-sm ${
-              event.status === 'completed' 
-                ? 'bg-tertiary text-white' 
+              event.status === 'completed'
+                ? 'bg-tertiary text-white'
                 : 'bg-primary text-primary-foreground'
             }`}>
               <Icon icon={event.status === 'completed' ? 'lucide:check' : 'lucide:calendar'} className="w-4 h-4" />
@@ -318,7 +270,7 @@ const InspectionEvidenceCard: React.FC<InspectionEvidenceCardProps> = ({ onCaptu
   return (
     <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-lg font-heading font-semibold text-foreground">Inspection evidence</h2>
-      <div 
+      <div
         onClick={onCapture}
         className="mt-4 h-28 rounded-lg bg-muted hover:bg-muted/80 border border-dashed border-border flex flex-col items-center justify-center cursor-pointer transition-colors group"
       >
@@ -326,7 +278,7 @@ const InspectionEvidenceCard: React.FC<InspectionEvidenceCardProps> = ({ onCaptu
         <p className="mt-2 text-sm font-semibold text-foreground">Capture at pickup</p>
         <p className="text-xs text-muted-foreground">Carton, seal and item condition</p>
       </div>
-      <button 
+      <button
         onClick={onView}
         className="mt-3 min-h-11 w-full rounded-lg border border-border bg-card hover:bg-muted/50 text-sm font-semibold flex items-center justify-center gap-2 transition-colors text-foreground"
       >
@@ -387,7 +339,7 @@ const OperationalNotesCard: React.FC<OperationalNotesCardProps> = ({
   return (
     <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-lg font-heading font-semibold text-foreground">Operational notes</h2>
-      
+
       {savedNotes.length > 0 && (
         <div className="mt-3 space-y-2 max-h-40 overflow-y-auto pr-1">
           {savedNotes.map((n) => (
@@ -462,7 +414,7 @@ const OutcomeModal: React.FC<OutcomeModalProps> = ({ isOpen, onClose, onSubmit, 
   return (
     <Modal onClose={onClose} label="Record Pickup Outcome">
       <div className="bg-card border border-border rounded-xl w-full max-w-md p-6 shadow-xl relative">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-muted transition-colors"
         >
@@ -534,7 +486,7 @@ const EvidenceModal: React.FC<EvidenceModalProps> = ({ isOpen, onClose, evidence
   return (
     <Modal onClose={onClose} label="Authorized Inspection Evidence">
       <div className="bg-card border border-border rounded-xl w-full max-w-2xl p-6 shadow-xl relative max-h-[90vh] flex flex-col">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-muted transition-colors"
         >
@@ -542,7 +494,7 @@ const EvidenceModal: React.FC<EvidenceModalProps> = ({ isOpen, onClose, evidence
         </button>
         <h3 className="text-lg font-heading font-bold text-foreground mb-2">Authorized Inspection Evidence</h3>
         <p className="text-xs text-muted-foreground mb-4">Verification media captured during the pickup and handover process.</p>
-        
+
         <div className="flex-1 overflow-y-auto pr-1 space-y-4">
           {evidenceList.length === 0 ? (
             <div className="text-center py-12 border border-dashed border-border rounded-lg bg-muted/30">
@@ -608,7 +560,7 @@ const ReturnDetails: React.FC = () => {
   const [isEvidenceModalOpen, setIsEvidenceModalOpen] = useState<boolean>(false);
   const [isSavingNote, setIsSavingNote] = useState<boolean>(false);
   const [isSubmittingOutcome, setIsSubmittingOutcome] = useState<boolean>(false);
-  
+
   const [returnDetails, setReturnDetails] = useState<ReturnDetailsData>({
     id: 'RET-LAG-0316',
     status: 'Pickup scheduled',
@@ -702,7 +654,7 @@ const ReturnDetails: React.FC = () => {
     const file = e.target.files?.[0];
     if (file) {
       showToast(`Uploading ${file.name}...`, 'info');
-      
+
       // Create object URL for preview
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -733,7 +685,7 @@ const ReturnDetails: React.FC = () => {
   const handleSaveNote = () => {
     if (!operationalNote.trim()) return;
     setIsSavingNote(true);
-    
+
     setTimeout(() => {
       const newNote = {
         id: Date.now().toString(),
@@ -840,12 +792,12 @@ const ReturnDetails: React.FC = () => {
             {/* Left Column (Main Details) */}
             <section className="lg:col-span-8 space-y-5">
               <ReturnAuthorizationCard originalOrder={returnDetails.originalOrder} />
-              
+
               <ReverseRouteCard
                 customerPickup={returnDetails.customerPickup}
                 sellerHandover={returnDetails.sellerHandover}
               />
-              
+
               <ReturnTimeline events={timelineEvents} />
             </section>
 
@@ -856,11 +808,11 @@ const ReturnDetails: React.FC = () => {
                 onView={handleViewEvidenceClick}
                 evidenceCount={evidenceList.length}
               />
-              
+
               <HandoverConfirmationCard sellerHandover={returnDetails.sellerHandover} />
-              
+
               <PaymentContextCard />
-              
+
               <OperationalNotesCard
                 note={operationalNote}
                 onChange={handleNoteChange}
@@ -868,7 +820,7 @@ const ReturnDetails: React.FC = () => {
                 isSaving={isSavingNote}
                 savedNotes={savedNotes}
               />
-              
+
               <ControlledCompletionBanner />
             </aside>
           </div>

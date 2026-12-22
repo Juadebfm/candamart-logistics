@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Select, Input, Textarea } from '../components/ui';
 import React, { useState, useMemo } from 'react';
@@ -70,58 +72,11 @@ interface ToastMessage {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, openCasesCount }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard', link: 'Logistics Overview' },
-    { name: 'Dispatch', icon: 'lucide:send', link: 'Dispatch Board' },
-    { name: 'Exceptions', icon: 'lucide:circle-alert', link: 'Exception Management' },
-    { name: 'Returns', icon: 'lucide:refresh-cw', link: 'Returns Management' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.link;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onTabChange(item.link)}
-              className={`w-full min-h-11 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-accent p-4">
-        <p className="text-xs font-semibold text-accent-foreground/80">CONTROL ROOM</p>
-        <p className="mt-1 text-sm font-heading font-bold text-accent-foreground">
-          {openCasesCount} open cases
-        </p>
-        <p className="mt-1 text-xs text-accent-foreground/70">Deadlines shown in WAT</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onExport, onCreateClick, isExporting }) => {
   return (
-    <header className="flex items-center justify-between mb-7">
+    <PageHeader className="flex items-center justify-between mb-7">
       <div>
         <p className="text-sm text-muted-foreground">Operations / Exceptions</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Exception Management</h1>
@@ -155,7 +110,7 @@ const Header: React.FC<HeaderProps> = ({ onExport, onCreateClick, isExporting })
           Create exception
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -520,7 +475,7 @@ const ExceptionManagement: React.FC = () => {
     const newId = `EXC-LAG-0${929 + exceptionsList.length}`;
     const now = new Date();
     const reportedTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    
+
     // Set deadline to 2 hours from now
     const deadlineTime = new Date(now.getTime() + 2 * 60 * 60 * 1000);
     const deadline = `${String(deadlineTime.getHours()).padStart(2, '0')}:${String(deadlineTime.getMinutes()).padStart(2, '0')}`;
@@ -611,36 +566,6 @@ const ExceptionManagement: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
       {/* Inject Custom CSS Variables to ensure Tailwind v4 theme compatibility */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter, sans-serif;
-          --font-heading: Inter, sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-        }
-        .bg-card { color: var(--card-foreground); }
-        .bg-primary { color: var(--primary-foreground); }
-        .bg-secondary { color: var(--secondary-foreground); }
-        .bg-accent { color: var(--accent-foreground); }
-        .bg-destructive { color: var(--destructive-foreground); }
-      `}} />
 
       {/* Toast Notifications */}
       <NotificationRegion className="fixed bottom-5 right-5 z-50 flex flex-col gap-2">
@@ -706,7 +631,7 @@ const ExceptionManagement: React.FC = () => {
                   Illustrative Lagos operational cases. Prioritize by severity and resolution deadline.
                 </p>
               </div>
-              
+
               {/* Dropdown Filters */}
               <div className="flex flex-wrap gap-2">
                 {/* Category Filter */}

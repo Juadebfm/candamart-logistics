@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Badge, Select } from '../components/ui';
 import React, { useState } from 'react';
@@ -120,67 +122,11 @@ const INITIAL_RETURNS: ReturnRecord[] = [
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, activeCount }) => {
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        <button
-          onClick={() => onTabChange('exceptions')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'exceptions'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:circle-alert" className="w-4 h-4" />
-          Exceptions
-        </button>
-        <button
-          onClick={() => onTabChange('returns')}
-          className={`w-full min-h-11 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'returns'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:refresh-cw" className="w-4 h-4" />
-          Returns
-        </button>
-        <button
-          onClick={() => onTabChange('pickups')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'pickups'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:map-pin" className="w-4 h-4" />
-          Pickups
-        </button>
-      </nav>
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">REVERSE LOGISTICS</p>
-        <p className="mt-1 text-sm font-heading font-bold text-secondary-foreground">
-          {activeCount} active returns
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">Handover evidence required</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onExport, onRegisterClick, isExporting }) => {
   return (
-    <header className="flex justify-between items-center mb-7">
+    <PageHeader className="flex justify-between items-center mb-7">
       <div>
         <p className="text-sm text-muted-foreground">Operations / Reverse logistics</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Returns Management</h1>
@@ -214,7 +160,7 @@ const Header: React.FC<HeaderProps> = ({ onExport, onRegisterClick, isExporting 
           Register return
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -658,54 +604,6 @@ const ReturnsManagement: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
-      {/* Injecting CSS Variables & Custom Styles */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter, sans-serif;
-          --font-heading: Inter, sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-          --shadow-offset-x: 0;
-          --shadow-offset-y: 10;
-          --shadow-blur: 30;
-          --shadow-spread: -8;
-          --shadow-color: rgba(15, 23, 42, 0.12);
-          --tertiary-foreground: #272727;
-          --destructive-foreground: #FFFFFF;
-          --secondary-text: #787580;
-          --accent-text: #84717C;
-          --destructive-text: #DC2626;
-        }
-        .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-        .shadow-theme {
-          box-shadow:
-            calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
-            calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-            var(--shadow-color, rgba(15, 23, 42, 0.12));
-        }
-        .text-primary { color: var(--primary-text, var(--primary)); }
-        .text-secondary { color: var(--secondary-text, var(--secondary)); }
-        .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
-        .text-accent { color: var(--accent-text, var(--accent)); }
-        .text-destructive { color: var(--destructive-text, var(--destructive)); }
-      `}} />
 
       {/* Toast Notification */}
       {toastMessage && (

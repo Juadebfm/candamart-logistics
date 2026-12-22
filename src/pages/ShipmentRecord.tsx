@@ -1,6 +1,8 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Input, Badge, Table, Textarea, Select } from '../components/ui';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 
 // --- TYPES & INTERFACES ---
@@ -20,8 +22,6 @@ interface SidebarProps {
 interface HeaderProps {
   searchQuery: string;
   setSearchQuery: (q: string) => void;
-  userDropdownOpen: boolean;
-  setUserDropdownOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 interface ShipmentHeaderProps {
@@ -50,110 +50,11 @@ interface AddNoteModalProps extends ModalProps {
 
 // --- HELPER SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ collapsed, toggle, activeNav, setActiveNav }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Orders & Shipments', icon: 'lucide:package' },
-    { name: 'Delivery Planning', icon: 'lucide:calendar' },
-    { name: 'Pickup Management', icon: 'lucide:map-pin' },
-    { name: 'Route Optimization', icon: 'lucide:route' },
-    { name: 'Live Tracking', icon: 'lucide:activity' },
-  ];
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
-  const serviceItems = [
-    { name: 'Delivery Exceptions', icon: 'lucide:circle-alert' },
-    { name: 'Returns & Reverse Logistics', icon: 'lucide:refresh-cw' },
-  ];
-
+const Header: React.FC<HeaderProps> = ({ searchQuery, setSearchQuery }) => {
   return (
-    <aside className={`${collapsed ? 'w-20' : 'w-72'} shrink-0 border-r border-border bg-card px-4 py-5 flex flex-col transition-all duration-300 h-screen sticky top-0 overflow-y-auto`}>
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg shadow-md shrink-0">
-          C
-        </div>
-        {!collapsed && (
-          <div className="transition-opacity duration-200">
-            <p className="font-heading font-bold tracking-tight text-foreground">CADNA MART</p>
-            <p className="text-xs text-muted-foreground">Logistics Portal</p>
-          </div>
-        )}
-        <button 
-          onClick={toggle} 
-          className="ml-auto h-9 w-9 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
-          aria-label="Toggle Sidebar"
-        >
-          <Icon icon={collapsed ? "lucide:panel-left-open" : "lucide:panel-left-close"} className="text-lg" />
-        </button>
-      </div>
-
-      <nav className="space-y-6 text-sm flex-1">
-        <div>
-          {!collapsed && <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">OPERATIONS</p>}
-          <div className="space-y-1">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => setActiveNav(item.name)}
-                className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 transition-colors ${
-                  activeNav === item.name
-                    ? 'bg-secondary text-secondary-foreground font-semibold'
-                    : 'text-muted-foreground hover:bg-muted'
-                }`}
-              >
-                <Icon icon={item.icon} className="text-lg shrink-0" />
-                {!collapsed && <span className="truncate">{item.name}</span>}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          {!collapsed && <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">SERVICE MANAGEMENT</p>}
-          <div className="space-y-1">
-            {serviceItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => setActiveNav(item.name)}
-                className={`w-full min-h-10 rounded-lg px-3 flex items-center gap-3 transition-colors ${
-                  activeNav === item.name
-                    ? 'bg-secondary text-secondary-foreground font-semibold'
-                    : 'text-muted-foreground hover:bg-muted'
-                }`}
-              >
-                <Icon icon={item.icon} className="text-lg shrink-0" />
-                {!collapsed && <span className="truncate">{item.name}</span>}
-              </button>
-            ))}
-          </div>
-        </div>
-      </nav>
-
-      {!collapsed && (
-        <div className="mt-auto rounded-xl bg-secondary p-4 transition-opacity duration-200">
-          <p className="text-xs text-secondary-foreground font-semibold">ASSIGNMENT STATUS</p>
-          <p className="font-heading text-lg font-bold text-secondary-foreground mt-1">Route 12 active</p>
-          <p className="mt-1 text-xs text-muted-foreground">Live location refreshed 1 min ago</p>
-        </div>
-      )}
-    </aside>
-  );
-};
-
-const Header: React.FC<HeaderProps> = ({ searchQuery, setSearchQuery, userDropdownOpen, setUserDropdownOpen }) => {
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setUserDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [setUserDropdownOpen]);
-
-  return (
-    <header className="h-20 px-8 border-b border-border bg-card flex items-center justify-between gap-6 sticky top-0 z-10">
+    <PageHeader className="h-20 px-8 border-b border-border bg-card flex items-center justify-between gap-6 sticky top-0 z-10">
       <div className="text-sm text-muted-foreground flex items-center gap-1">
         <span className="font-medium text-primary cursor-pointer hover:underline">Orders &amp; Shipments</span>
         <span className="px-2">/</span>
@@ -177,34 +78,9 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, setSearchQuery, userDropdo
           <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full"></span>
         </button>
 
-        <div className="relative" ref={dropdownRef}>
-          <button
-            onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-            className="h-11 px-3 rounded-lg border border-border flex items-center gap-2 hover:bg-muted transition-colors"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100"
-              alt="Ada Okafor"
-              className="h-7 w-7 rounded-full object-cover"
-            />
-            <div className="text-left hidden md:block">
-              <p className="text-xs font-semibold text-foreground">Ada Okafor</p>
-              <p className="text-xs text-muted-foreground">Logistics Manager</p>
-            </div>
-            <Icon icon="lucide:chevron-down" className="text-muted-foreground" />
-          </button>
 
-          {userDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-lg py-1 z-20">
-              <a href="#profile" className="block px-4 py-2 text-sm text-foreground hover:bg-muted">Your Profile</a>
-              <a href="#settings" className="block px-4 py-2 text-sm text-foreground hover:bg-muted">Settings</a>
-              <hr className="border-border my-1" />
-              <a href="#logout" className="block px-4 py-2 text-sm text-destructive hover:bg-muted">Sign out</a>
-            </div>
-          )}
-        </div>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -857,7 +733,6 @@ const RescheduleModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
 const ShipmentRecord: React.FC = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [activeNavigation, setActiveNavigation] = useState('Orders & Shipments');
 
   const [operationalNotes, setOperationalNotes] = useState<Note[]>([
@@ -902,8 +777,6 @@ const ShipmentRecord: React.FC = () => {
         <Header
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
-          userDropdownOpen={userDropdownOpen}
-          setUserDropdownOpen={setUserDropdownOpen}
         />
 
         <main className="flex-1 p-4 md:p-8 max-w-[1440px] mx-auto w-full space-y-6 overflow-y-auto">

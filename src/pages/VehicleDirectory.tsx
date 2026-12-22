@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Input, Badge, Select } from '../components/ui';
 import React, { useState, useEffect, useRef } from 'react';
@@ -130,51 +132,11 @@ const INITIAL_VEHICLES: Vehicle[] = [
 
 // --- SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavigationClick }) => {
-  const navItems = [
-    { name: 'Logistics Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Driver Directory', icon: 'lucide:user' },
-    { name: 'Fleet Management', icon: 'lucide:truck' },
-    { name: 'Capacity Planning', icon: 'lucide:chart-bar' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeNavigation === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigationClick(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-medium transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onAddVehicleClick }) => {
   return (
-    <header className="h-20 px-7 border-b border-border bg-card flex items-center justify-between sticky top-0 z-10">
+    <PageHeader className="h-20 px-7 border-b border-border bg-card flex items-center justify-between sticky top-0 z-10">
       <div>
         <p className="text-xs text-muted-foreground">Resources / Fleet management</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Vehicle Directory</h1>
@@ -198,7 +160,7 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onAddVehic
           Add vehicle
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -664,62 +626,6 @@ const VehicleDirectory: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative text-foreground">
-      {/* Inject CSS variables and custom styles */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter,sans-serif;
-          --font-heading: Inter,sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-          --shadow-offset-x: 0;
-          --shadow-offset-y: 10;
-          --shadow-blur: 30;
-          --shadow-spread: -8;
-          --shadow-color: rgba(15, 23, 42, 0.12);
-          --tertiary-foreground: #272727;
-          --destructive-foreground: #FFFFFF;
-          --secondary-text: #787580;
-          --accent-text: #84717C;
-          --destructive-text: #DC2626;
-          --info: #2563EB;
-          --info-foreground: #FFFFFF;
-          --warning: #D97706;
-          --warning-foreground: #FFFFFF;
-          --success: #16A34A;
-          --success-foreground: #FFFFFF;
-          --inactive: #617188;
-          --focus-ring: #5B35F5;
-        }
-        .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-        .shadow-theme {
-          box-shadow:
-            calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
-            calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-            var(--shadow-color, rgba(15, 23, 42, 0.12));
-        }
-        .text-primary { color: var(--primary-text, var(--primary)); }
-        .text-secondary { color: var(--secondary-text, var(--secondary)); }
-        .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
-        .text-accent { color: var(--accent-text, var(--accent)); }
-        .text-destructive { color: var(--destructive-text, var(--destructive)); }
-      `}} />
 
       <div className="flex flex-1">
         {/* Sidebar */}

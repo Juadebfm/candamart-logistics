@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Badge } from '../components/ui';
 import React, { useState, useCallback } from 'react';
@@ -200,70 +202,7 @@ interface SidebarProps {
   setActiveTab: (tab: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
-  const menuItems = [
-    { id: 'overview', label: 'Overview', icon: 'lucide:layout-dashboard' },
-    { id: 'orders', label: 'Orders & Shipments', icon: 'lucide:package' },
-    { id: 'delivery', label: 'Delivery Planning', icon: 'lucide:route' },
-    { id: 'pickup', label: 'Pickup Management', icon: 'lucide:map-pin' },
-    { id: 'tracking', label: 'Live Tracking', icon: 'lucide:activity' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col justify-between h-screen sticky top-0">
-      <div>
-        <div className="flex items-center gap-3 px-2 mb-7">
-          <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-            C
-          </div>
-          <div>
-            <p className="font-heading font-bold text-foreground">CADNA MART</p>
-            <p className="text-xs text-muted-foreground">Logistics Portal</p>
-          </div>
-        </div>
-
-        <nav className="space-y-5 text-sm">
-          <div>
-            <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">OPERATIONS</p>
-            <div className="space-y-1">
-              {menuItems.map((item) => {
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveTab(item.id)}
-                    className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                      isActive
-                        ? 'bg-secondary text-secondary-foreground font-semibold'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                    }`}
-                  >
-                    <Icon icon={item.icon} className="text-lg" />
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">RESOURCES</p>
-            <button className="w-full min-h-10 px-3 rounded-lg flex items-center gap-3 text-muted-foreground hover:bg-muted hover:text-foreground text-left">
-              <Icon icon="lucide:truck" className="text-lg" />
-              Fleet Management
-            </button>
-          </div>
-        </nav>
-      </div>
-
-      <div className="rounded-xl bg-secondary p-4 mt-auto">
-        <p className="text-xs font-semibold text-secondary-foreground">CAPACITY SIGNAL</p>
-        <p className="mt-1 text-lg font-heading font-bold text-secondary-foreground">7 drivers free</p>
-        <p className="mt-1 text-xs text-muted-foreground">4 vehicles ready now</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 // --- HEADER COMPONENT ---
 interface HeaderProps {
@@ -273,7 +212,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div className="text-sm text-muted-foreground flex items-center gap-2">
         <span className="text-primary font-medium cursor-pointer hover:underline">Pickup management</span>
         <span>/</span>
@@ -297,19 +236,9 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
           <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-destructive rounded-full"></span>
         </button>
 
-        <div className="flex items-center gap-3 border-l border-border pl-4">
-          <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100"
-            alt="Ada Okafor"
-            className="h-9 w-9 rounded-full object-cover"
-          />
-          <div className="hidden md:block">
-            <p className="text-xs font-semibold text-foreground">Ada Okafor</p>
-            <p className="text-xs text-muted-foreground">Logistics Manager</p>
-          </div>
-        </div>
+
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -664,14 +593,14 @@ const PickupScheduling: React.FC = () => {
     }
 
     const toAssign = unassignedPickups.filter((p) => selectedPickupIds.includes(p.id));
-    
+
     // Move to scheduled
     const newScheduled: ScheduledPickup[] = toAssign.map((p, index) => {
       // Distribute across routes and times
       const route = routeCapacities[index % routeCapacities.length];
       const startHour = 12.0 + (index * 0.5);
       const endHour = startHour + 1.0;
-      
+
       return {
         id: p.id,
         title: p.title,
@@ -689,7 +618,7 @@ const PickupScheduling: React.FC = () => {
     setScheduledPickups((prev) => [...prev, ...newScheduled]);
     setUnassignedPickups((prev) => prev.filter((p) => !selectedPickupIds.includes(p.id)));
     setSelectedPickupIds([]);
-    
+
     // Update route capacities
     setRouteCapacities((prev) =>
       prev.map((route, idx) => ({
@@ -720,7 +649,7 @@ const PickupScheduling: React.FC = () => {
   const handleDrop = (e: React.DragEvent, targetDay: string, targetRouteId?: string) => {
     e.preventDefault();
     const pickupId = e.dataTransfer.getData('text/plain');
-    
+
     // Find the pickup being dragged
     const pickup = scheduledPickups.find((p) => p.id === pickupId);
     if (!pickup) return;
@@ -782,7 +711,7 @@ const PickupScheduling: React.FC = () => {
 
     setScheduledPickups((prev) => [...prev, newScheduled]);
     setUnassignedPickups((prev) => prev.filter((p) => p.id !== activeAssignPickup.id));
-    
+
     // Update route capacity
     setRouteCapacities((prev) =>
       prev.map((r) => {

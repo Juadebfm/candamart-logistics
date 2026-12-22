@@ -1,6 +1,7 @@
 import { Input } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { useNavigate } from 'react-router-dom';
 
 // ==========================================
 // TYPES & INTERFACES
@@ -246,6 +247,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 // ==========================================
 
 const Login: React.FC = () => {
+  const navigate = useNavigate();
   // State variables
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
@@ -336,29 +338,6 @@ const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans">
-      {/* Injecting custom CSS variables to guarantee exact theme colors */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-        }
-      `}</style>
 
       <div className="flex flex-1">
         {/* Left Brand Sidebar */}
@@ -367,7 +346,7 @@ const Login: React.FC = () => {
         {/* Right Main Content Area */}
         <main className="flex-1 flex items-center justify-center p-6 md:p-10 bg-background">
           <div className="w-full max-w-md">
-            
+
             {/* Mobile Header */}
             <div className="md:hidden flex items-center gap-3 mb-10">
               <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
@@ -534,7 +513,7 @@ const Login: React.FC = () => {
 
                 <div className="mt-8 space-y-3">
                   <button
-                    onClick={() => alert('Redirecting to Logistics Dashboard...')}
+                    onClick={() => navigate('/operations-overview')}
                     className="min-h-11 w-full rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/90 transition-all"
                   >
                     Go to Dashboard

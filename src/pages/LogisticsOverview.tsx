@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Select, Badge, Table } from '../components/ui';
 import React, { useState } from 'react';
@@ -135,128 +137,22 @@ const INITIAL_SHIPMENTS: Shipment[] = [
 
 // --- SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
-  return (
-    <aside className={`${isOpen ? 'w-72' : 'w-20'} shrink-0 border-r border-border bg-card px-4 py-5 flex flex-col transition-all duration-300 ease-in-out overflow-y-auto h-screen sticky top-0`}>
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg shadow-md shrink-0">
-          C
-        </div>
-        {isOpen && (
-          <div className="transition-opacity duration-300">
-            <p className="font-heading font-bold tracking-tight text-foreground">CADNA MART</p>
-            <p className="text-xs text-muted-foreground">Logistics Portal</p>
-          </div>
-        )}
-        <button 
-          onClick={onToggle}
-          className="ml-auto h-9 w-9 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-secondary hover:text-primary transition-colors"
-        >
-          <Icon icon={isOpen ? "lucide:panel-left-close" : "lucide:panel-left-open"} className="text-lg" />
-        </button>
-      </div>
-
-      <nav className="space-y-6 text-sm flex-1">
-        <div>
-          <p className={`px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground ${!isOpen && 'sr-only'}`}>
-            OPERATIONS
-          </p>
-          <div className="space-y-1">
-            <a className="min-h-11 rounded-lg bg-secondary text-secondary-foreground px-3 flex items-center gap-3 font-semibold cursor-pointer">
-              <Icon icon="lucide:layout-dashboard" className="text-lg shrink-0" />
-              {isOpen && <span>Overview</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:package" className="text-lg shrink-0" />
-              {isOpen && <span>Orders &amp; Shipments</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:calendar" className="text-lg shrink-0" />
-              {isOpen && <span>Delivery Planning</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:map-pin" className="text-lg shrink-0" />
-              {isOpen && <span>Pickup Management</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:route" className="text-lg shrink-0" />
-              {isOpen && <span>Route Optimization</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:send" className="text-lg shrink-0" />
-              {isOpen && <span>Dispatch Management</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:activity" className="text-lg shrink-0" />
-              {isOpen && <span>Live Tracking</span>}
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <p className={`px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground ${!isOpen && 'sr-only'}`}>
-            RESOURCES
-          </p>
-          <div className="space-y-1 text-muted-foreground">
-            <a className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:user" className="text-lg shrink-0" />
-              {isOpen && <span>Drivers</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:truck" className="text-lg shrink-0" />
-              {isOpen && <span>Fleet Management</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:scale" className="text-lg shrink-0" />
-              {isOpen && <span>Weight &amp; Dimensions</span>}
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <p className={`px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground ${!isOpen && 'sr-only'}`}>
-            INSIGHTS
-          </p>
-          <div className="space-y-1 text-muted-foreground">
-            <a className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:chart-bar" className="text-lg shrink-0" />
-              {isOpen && <span>Reports &amp; Analytics</span>}
-            </a>
-            <a className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors cursor-pointer">
-              <Icon icon="lucide:settings" className="text-lg shrink-0" />
-              {isOpen && <span>Design system</span>}
-            </a>
-          </div>
-        </div>
-      </nav>
-
-      {isOpen && (
-        <div className="mt-auto rounded-xl bg-secondary p-4 transition-opacity duration-300">
-          <p className="text-xs text-muted-foreground">TODAY'S DISPATCH WINDOW</p>
-          <p className="font-heading text-lg font-bold mt-1 text-foreground">12:00 – 18:00 WAT</p>
-          <button className="mt-3 text-sm font-semibold text-primary flex items-center gap-1 hover:underline">
-            Manage capacity <Icon icon="lucide:arrow-right" className="text-base" />
-          </button>
-        </div>
-      )}
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onNotificationClick }) => {
   return (
-    <header className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 sticky top-0 z-10">
+    <PageHeader className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 sticky top-0 z-10">
       <div className="text-sm text-muted-foreground">
         <span>Operations</span>
         <span className="px-2">/</span>
         <span className="text-foreground font-medium">Logistics Overview</span>
       </div>
-      
+
       <div className="ml-auto w-80 h-11 rounded-lg border border-input px-3 flex items-center gap-2 text-muted-foreground bg-background focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
         <Icon icon="lucide:search" className="text-lg" />
-        <Input 
-          type="text" 
-          placeholder="Search shipments, drivers, routes…" 
+        <Input
+          type="text"
+          placeholder="Search shipments, drivers, routes…"
           value={searchQuery}
           onChange={onSearchChange}
           className="bg-transparent border-none outline-none text-sm w-full text-foreground placeholder:text-muted-foreground"
@@ -268,7 +164,7 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onNotifica
         <Icon icon="lucide:circle-help" className="text-xl" />
       </button>
 
-      <button 
+      <button
         onClick={onNotificationClick}
         className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground relative hover:bg-secondary hover:text-primary transition-colors"
       >
@@ -276,21 +172,14 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onNotifica
         <span className="absolute top-2 right-2 h-2 w-2 bg-destructive rounded-full"></span>
       </button>
 
-      <button className="h-11 px-3 rounded-lg border border-border flex items-center gap-2 hover:bg-secondary transition-colors">
-        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100" alt="Ada Okafor" className="h-7 w-7 rounded-full object-cover" />
-        <div className="text-left hidden md:block">
-          <p className="text-xs font-semibold text-foreground">Ada Okafor</p>
-          <p className="text-xs text-muted-foreground">Logistics Manager</p>
-        </div>
-        <Icon icon="lucide:chevron-down" className="text-muted-foreground" />
-      </button>
-    </header>
+
+    </PageHeader>
   );
 };
 
 const KPICard: React.FC<KPICardProps> = ({ title, value, trend, trendType, subtext, icon, isPrimary = false }) => {
   const trendColor = trendType === 'up' ? 'text-tertiary' : trendType === 'down' ? 'text-destructive' : 'text-muted-foreground';
-  
+
   return (
     <div className={`rounded-xl border border-border p-4 shadow-sm transition-all hover:shadow-md ${isPrimary ? 'bg-primary text-primary-foreground' : 'bg-card text-card-foreground'}`}>
       <div className="flex justify-between items-start">
@@ -381,8 +270,8 @@ const DeliveryPerformanceChart: React.FC<DeliveryPerformanceChartProps> = ({ tim
           <p className="mt-1 text-sm text-muted-foreground">Completed versus on-time deliveries, daily.</p>
         </div>
         <div className="relative">
-          <Select 
-            value={timeframe} 
+          <Select
+            value={timeframe}
             onChange={(e) => onTimeframeChange(e.target.value)}
             className="h-9 px-3 rounded-lg border border-border text-xs font-semibold bg-background text-foreground outline-none cursor-pointer"
           >
@@ -549,7 +438,7 @@ const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({ zoom, onZoomIn, onZoo
           <p className="mt-1 text-sm text-muted-foreground">Pickup, fleet and delivery movement across Lagos.</p>
         </div>
         <div className="flex gap-2">
-          <Select 
+          <Select
             value={statusFilter}
             onChange={(e) => onStatusFilterChange(e.target.value)}
             className="h-9 px-3 rounded-lg border border-border text-xs font-semibold bg-background text-foreground outline-none cursor-pointer"
@@ -564,7 +453,7 @@ const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({ zoom, onZoomIn, onZoo
           </button>
         </div>
       </div>
-      
+
       <div className="mx-6 mb-6 h-80 rounded-xl bg-muted relative overflow-hidden border border-border">
         {/* Mock Map Grid Lines */}
         <div className="absolute inset-0 opacity-50">
@@ -630,13 +519,13 @@ const LiveDeliveryMap: React.FC<LiveDeliveryMapProps> = ({ zoom, onZoomIn, onZoo
 
         {/* Zoom Controls */}
         <div className="absolute top-4 right-4 flex flex-col gap-2">
-          <button 
+          <button
             onClick={onZoomIn}
             className="h-8 w-8 bg-card border border-border rounded-lg font-bold flex items-center justify-center text-foreground hover:bg-secondary transition-colors"
           >
             +
           </button>
-          <button 
+          <button
             onClick={onZoomOut}
             className="h-8 w-8 bg-card border border-border rounded-lg font-bold flex items-center justify-center text-foreground hover:bg-secondary transition-colors"
           >
@@ -821,7 +710,7 @@ const RecentShipmentsTable: React.FC<RecentShipmentsTableProps> = ({ shipments, 
                   </td>
                   <td className="px-6 py-4">{shipment.eta}</td>
                   <td className="px-6 py-4 text-right">
-                    <button 
+                    <button
                       onClick={() => onOpenDetails(shipment)}
                       className="text-primary font-semibold hover:underline"
                     >
@@ -850,7 +739,7 @@ export const LogisticsOverview: React.FC = () => {
   const [mapZoom, setMapZoom] = useState<number>(12);
   const [mapStatusFilter, setMapStatusFilter] = useState<string>('All statuses');
   const [shipments] = useState<Shipment[]>(INITIAL_SHIPMENTS);
-  
+
   // UI States
   const [selectedShipment, setSelectedShipment] = useState<Shipment | null>(null);
   const [isPlanning, setIsPlanning] = useState<boolean>(false);
@@ -859,7 +748,7 @@ export const LogisticsOverview: React.FC = () => {
 
   // Event Handlers
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
-  
+
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
   };
@@ -901,7 +790,7 @@ export const LogisticsOverview: React.FC = () => {
 
   const handleMapZoomIn = () => setMapZoom(prev => Math.min(prev + 1, 18));
   const handleMapZoomOut = () => setMapZoom(prev => Math.max(prev - 1, 1));
-  
+
   const handleMapStatusFilterChange = (status: string) => {
     setMapStatusFilter(status);
   };
@@ -918,7 +807,7 @@ export const LogisticsOverview: React.FC = () => {
   };
 
   // Filter shipments based on search query
-  const filteredShipments = shipments.filter(shipment => 
+  const filteredShipments = shipments.filter(shipment =>
     shipment.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
     shipment.customer.toLowerCase().includes(searchQuery.toLowerCase()) ||
     shipment.driver.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -928,69 +817,6 @@ export const LogisticsOverview: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative text-foreground">
       {/* Custom CSS Variables Injection */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter,sans-serif;
-          --font-heading: Inter,sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-          --shadow-offset-x: 0;
-          --shadow-offset-y: 10;
-          --shadow-blur: 30;
-          --shadow-spread: -8;
-          --shadow-color: rgba(15, 23, 42, 0.12);
-          --tertiary-foreground: #272727;
-          --destructive-foreground: #FFFFFF;
-          --contrast-exempt: --background,--border,--foreground,--primary,--tertiary;
-          --secondary-text: #787580;
-          --accent-text: #84717C;
-          --destructive-text: #DC2626;
-          --info: #2563EB;
-          --info-foreground: #FFFFFF;
-          --warning: #D97706;
-          --warning-foreground: #FFFFFF;
-          --success: #16A34A;
-          --success-foreground: #FFFFFF;
-          --inactive: #617188;
-          --focus-ring: #5B35F5;
-        }
-        .bg-card { color: var(--card-foreground); }
-        .bg-popover { color: var(--popover-foreground, var(--card-foreground)); }
-        .bg-primary { color: var(--primary-foreground); }
-        .bg-secondary { color: var(--secondary-foreground); }
-        .bg-accent { color: var(--accent-foreground, var(--foreground)); }
-        .bg-tertiary { color: var(--tertiary-foreground, var(--primary-foreground)); }
-        .bg-destructive { color: var(--destructive-foreground, var(--primary-foreground)); }
-        .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-        .shadow-theme {
-          box-shadow:
-            calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
-            calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-            var(--shadow-color, rgba(15, 23, 42, 0.12));
-        }
-        .text-primary { color: var(--primary-text, var(--primary)); }
-        .text-secondary { color: var(--secondary-text, var(--secondary)); }
-        .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
-        .text-accent { color: var(--accent-text, var(--accent)); }
-        .text-destructive { color: var(--destructive-text, var(--destructive)); }
-      `}</style>
 
       <div className="flex flex-1">
         {/* Sidebar */}
@@ -999,15 +825,15 @@ export const LogisticsOverview: React.FC = () => {
         {/* Main Content Area */}
         <main className="flex-1 overflow-x-hidden">
           {/* Header */}
-          <Header 
-            searchQuery={searchQuery} 
-            onSearchChange={handleSearchChange} 
+          <Header
+            searchQuery={searchQuery}
+            onSearchChange={handleSearchChange}
             onNotificationClick={() => showToast('No new notifications.')}
           />
 
           {/* Dashboard Body */}
           <div className="p-8 max-w-[1440px] mx-auto">
-            
+
             {/* Top Bar / Filters */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
               <div>
@@ -1016,20 +842,20 @@ export const LogisticsOverview: React.FC = () => {
                 <p className="mt-1 text-sm text-muted-foreground">Monitor and manage your delivery operations.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button 
+                <button
                   onClick={handleDateRangeSelect}
                   className="min-h-11 px-3 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 bg-card text-foreground hover:bg-secondary transition-colors"
                 >
                   <Icon icon="lucide:calendar" className="text-lg" />
                   {selectedDateRange}
                 </button>
-                <button 
+                <button
                   onClick={handleZoneSelect}
                   className="min-h-11 px-3 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 bg-card text-foreground hover:bg-secondary transition-colors"
                 >
                   {selectedZone} <Icon icon="lucide:chevron-down" className="text-lg" />
                 </button>
-                <button 
+                <button
                   onClick={handleExportReport}
                   disabled={isExporting}
                   className="min-h-11 px-4 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 bg-card text-foreground hover:bg-secondary transition-colors disabled:opacity-50"
@@ -1037,7 +863,7 @@ export const LogisticsOverview: React.FC = () => {
                   <Icon icon={isExporting ? "lucide:loader-2" : "lucide:download"} className={`text-lg ${isExporting && 'animate-spin'}`} />
                   {isExporting ? 'Exporting...' : 'Export report'}
                 </button>
-                <button 
+                <button
                   onClick={handlePlanDelivery}
                   disabled={isPlanning}
                   className="min-h-11 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md flex items-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50"
@@ -1050,78 +876,78 @@ export const LogisticsOverview: React.FC = () => {
 
             {/* KPI Cards Grid */}
             <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <KPICard 
-                title="TOTAL SHIPMENTS" 
-                value="1,284" 
-                trend="↑ 12.4% vs last week" 
-                trendType="up" 
-                subtext="Across 38 delivery zones" 
-                icon="lucide:package" 
+              <KPICard
+                title="TOTAL SHIPMENTS"
+                value="1,284"
+                trend="↑ 12.4% vs last week"
+                trendType="up"
+                subtext="Across 38 delivery zones"
+                icon="lucide:package"
               />
-              <KPICard 
-                title="PENDING PICKUPS" 
-                value="86" 
-                trend="11 overdue since 09:00" 
-                trendType="down" 
-                subtext="75 scheduled for this shift" 
-                icon="lucide:map-pin" 
+              <KPICard
+                title="PENDING PICKUPS"
+                value="86"
+                trend="11 overdue since 09:00"
+                trendType="down"
+                subtext="75 scheduled for this shift"
+                icon="lucide:map-pin"
               />
-              <KPICard 
-                title="ACTIVE DELIVERIES" 
-                value="348" 
-                trend="↑ 8.2% from morning wave" 
-                trendType="up" 
-                subtext="97 vehicles reporting live" 
-                icon="lucide:truck" 
+              <KPICard
+                title="ACTIVE DELIVERIES"
+                value="348"
+                trend="↑ 8.2% from morning wave"
+                trendType="up"
+                subtext="97 vehicles reporting live"
+                icon="lucide:truck"
               />
-              <KPICard 
-                title="DELIVERED TODAY" 
-                value="412" 
-                trend="↑ 6.7% vs Monday avg." 
-                trendType="up" 
-                subtext="₦8.42m order value fulfilled" 
-                icon="lucide:circle-check" 
+              <KPICard
+                title="DELIVERED TODAY"
+                value="412"
+                trend="↑ 6.7% vs Monday avg."
+                trendType="up"
+                subtext="₦8.42m order value fulfilled"
+                icon="lucide:circle-check"
               />
-              <KPICard 
-                title="ON-TIME DELIVERY" 
-                value="94.8%" 
-                trend="↑ 2.1pp above target" 
-                trendType="up" 
-                subtext="Target: 92.0% on-time" 
-                icon="lucide:clock" 
+              <KPICard
+                title="ON-TIME DELIVERY"
+                value="94.8%"
+                trend="↑ 2.1pp above target"
+                trendType="up"
+                subtext="Target: 92.0% on-time"
+                icon="lucide:clock"
               />
-              <KPICard 
-                title="FAILED DELIVERIES" 
-                value="18" 
-                trend="6 require triage this hour" 
-                trendType="down" 
-                subtext="1.4% of completed attempts" 
-                icon="lucide:circle-x" 
+              <KPICard
+                title="FAILED DELIVERIES"
+                value="18"
+                trend="6 require triage this hour"
+                trendType="down"
+                subtext="1.4% of completed attempts"
+                icon="lucide:circle-x"
               />
-              <KPICard 
-                title="AVG. DELIVERY COST" 
-                value="₦3,840" 
-                trend="↓ 6.3% per shipment" 
-                trendType="up" 
-                subtext="Versus ₦4,098 last week" 
-                icon="lucide:credit-card" 
+              <KPICard
+                title="AVG. DELIVERY COST"
+                value="₦3,840"
+                trend="↓ 6.3% per shipment"
+                trendType="up"
+                subtext="Versus ₦4,098 last week"
+                icon="lucide:credit-card"
               />
-              <KPICard 
-                title="CONSOLIDATION SAVINGS" 
-                value="₦1.86m" 
-                trend="↑ 14.8% this week" 
-                trendType="up" 
-                subtext="302 multi-seller orders bundled" 
-                icon="lucide:layers" 
+              <KPICard
+                title="CONSOLIDATION SAVINGS"
+                value="₦1.86m"
+                trend="↑ 14.8% this week"
+                trendType="up"
+                subtext="302 multi-seller orders bundled"
+                icon="lucide:layers"
                 isPrimary={true}
               />
             </section>
 
             {/* Charts Section */}
             <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
-              <DeliveryPerformanceChart 
-                timeframe={performanceTimeframe} 
-                onTimeframeChange={handlePerformanceTimeframeChange} 
+              <DeliveryPerformanceChart
+                timeframe={performanceTimeframe}
+                onTimeframeChange={handlePerformanceTimeframeChange}
               />
               <ShipmentStatusChart />
               <DeliveryCostTrendChart />
@@ -1130,10 +956,10 @@ export const LogisticsOverview: React.FC = () => {
 
             {/* Live Map & Today's Dispatch */}
             <section className="grid grid-cols-1 lg:grid-cols-5 gap-6 mt-6">
-              <LiveDeliveryMap 
-                zoom={mapZoom} 
-                onZoomIn={handleMapZoomIn} 
-                onZoomOut={handleMapZoomOut} 
+              <LiveDeliveryMap
+                zoom={mapZoom}
+                onZoomIn={handleMapZoomIn}
+                onZoomOut={handleMapZoomOut}
                 statusFilter={mapStatusFilter}
                 onStatusFilterChange={handleMapStatusFilterChange}
               />
@@ -1148,9 +974,9 @@ export const LogisticsOverview: React.FC = () => {
             </section>
 
             {/* Recent Shipments Table */}
-            <RecentShipmentsTable 
-              shipments={filteredShipments} 
-              onOpenDetails={handleOpenShipmentDetails} 
+            <RecentShipmentsTable
+              shipments={filteredShipments}
+              onOpenDetails={handleOpenShipmentDetails}
             />
 
           </div>
@@ -1169,7 +995,7 @@ export const LogisticsOverview: React.FC = () => {
       {selectedShipment && (
         <Modal onClose={() => setSelectedShipment(null)} label="Shipment Details">
           <div className="bg-card text-card-foreground rounded-xl border border-border max-w-md w-full p-6 shadow-xl relative">
-            <button 
+            <button
               onClick={() => setSelectedShipment(null)}
               className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
             >
@@ -1215,7 +1041,7 @@ export const LogisticsOverview: React.FC = () => {
               </div>
             </div>
             <div className="mt-6 flex gap-3">
-              <button 
+              <button
                 onClick={() => {
                   showToast(`Re-routing shipment ${selectedShipment.id}...`);
                   setSelectedShipment(null);
@@ -1224,7 +1050,7 @@ export const LogisticsOverview: React.FC = () => {
               >
                 Optimize Route
               </button>
-              <button 
+              <button
                 onClick={() => setSelectedShipment(null)}
                 className="flex-1 py-2 rounded-lg border border-border text-foreground font-semibold text-xs hover:bg-secondary transition-colors"
               >

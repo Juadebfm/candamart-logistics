@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Textarea, Select, Badge } from '../components/ui';
 import React, { useState, useEffect, useRef } from 'react';
@@ -64,51 +66,11 @@ interface AuditLogSectionProps {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const navItems = [
-    { name: 'Logistics settings', icon: 'lucide:settings' },
-    { name: 'Notification preferences', icon: 'lucide:mail' },
-    { name: 'Integrations & audit', icon: 'lucide:layers' },
-    { name: 'Roles & permissions', icon: 'lucide:shield' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onTabChange(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 text-left transition-colors ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-4 h-4" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onAddIntegration }) => {
   return (
-    <header className="flex justify-between items-start">
+    <PageHeader className="flex justify-between items-start">
       <div>
         <p className="text-sm text-muted-foreground">Configuration / Integrations &amp; audit</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Integrations &amp; Audit Logs</h1>
@@ -123,7 +85,7 @@ const Header: React.FC<HeaderProps> = ({ onAddIntegration }) => {
         <Icon icon="lucide:plus" className="w-4 h-4" />
         Add integration
       </button>
-    </header>
+    </PageHeader>
   );
 };
 

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Input, Select, Badge } from '../components/ui';
 import React, { useState, useMemo } from 'react';
@@ -210,103 +212,11 @@ const INITIAL_DRIVERS: Driver[] = [
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      
-      <nav className="space-y-1 text-sm flex-1">
-        <button
-          onClick={() => setActiveTab('Overview')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'Overview'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:layout-dashboard" className="w-4 h-4" />
-          Overview
-        </button>
-        <button
-          onClick={() => setActiveTab('Dispatch')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'Dispatch'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:send" className="w-4 h-4" />
-          Dispatch Management
-        </button>
-        <button
-          onClick={() => setActiveTab('Tracking')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'Tracking'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:activity" className="w-4 h-4" />
-          Live Tracking
-        </button>
-
-        <p className="px-3 pt-5 pb-2 text-xs font-semibold tracking-wider text-muted-foreground">RESOURCES</p>
-
-        <button
-          onClick={() => setActiveTab('Drivers')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'Drivers'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:user" className="w-4 h-4" />
-          Drivers
-        </button>
-        <button
-          onClick={() => setActiveTab('Fleet')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'Fleet'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:truck" className="w-4 h-4" />
-          Fleet Management
-        </button>
-        <button
-          onClick={() => setActiveTab('Weights')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-            activeTab === 'Weights'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:scale" className="w-4 h-4" />
-          Weight &amp; Dimensions
-        </button>
-      </nav>
-
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">RESOURCE STATUS</p>
-        <p className="mt-1 text-sm font-heading font-bold text-secondary-foreground">Illustrative Lagos fleet data</p>
-        <p className="mt-1 text-xs text-muted-foreground">Verify availability before dispatch.</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onAddDriverClick }) => {
   return (
-    <header className="h-20 px-7 border-b border-border bg-card flex items-center justify-between sticky top-0 z-10">
+    <PageHeader className="h-20 px-7 border-b border-border bg-card flex items-center justify-between sticky top-0 z-10">
       <div>
         <p className="text-xs text-muted-foreground">Resources / Drivers</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Driver Directory</h1>
@@ -330,7 +240,7 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onAddDrive
           Add driver
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

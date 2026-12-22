@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Textarea, Select } from '../components/ui';
 import React, { useState } from 'react';
@@ -100,46 +102,7 @@ interface SidebarProps {
   onTabChange: (tab: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const navItems = [
-    { id: 'exceptions', label: 'Exceptions', icon: 'lucide:circle-alert' },
-    { id: 'returns', label: 'Returns', icon: 'lucide:refresh-cw' },
-    { id: 'dispatch', label: 'Dispatch', icon: 'lucide:send' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onTabChange(item.id)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-semibold transition-colors ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground'
-                  : 'text-muted-foreground hover:bg-gray-50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 // Header Component
 interface HeaderProps {
@@ -152,7 +115,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ exceptionId, status, onBack, onRequestInfo, onResolve }) => {
   return (
-    <header className="flex justify-between items-start mb-7">
+    <PageHeader className="flex justify-between items-start mb-7">
       <div>
         <button
           onClick={onBack}
@@ -193,7 +156,7 @@ const Header: React.FC<HeaderProps> = ({ exceptionId, status, onBack, onRequestI
           </button>
         )}
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -768,19 +731,6 @@ const ExceptionDetails: React.FC = () => {
   return (
     <div style={themeStyles} className="min-h-screen w-full bg-background flex flex-col relative font-sans">
       {/* Custom Style Overrides for CSS Variables */}
-      <style>{`
-        .bg-background { background-color: var(--background); }
-        .text-foreground { color: var(--foreground); }
-        .bg-primary { background-color: var(--primary); color: var(--primary-foreground); }
-        .bg-secondary { background-color: var(--secondary); color: var(--secondary-foreground); }
-        .bg-muted { background-color: var(--muted); color: var(--muted-foreground); }
-        .bg-accent { background-color: var(--accent); color: var(--accent-foreground); }
-        .bg-card { background-color: var(--card); color: var(--card-foreground); }
-        .border-border { border-color: var(--border); }
-        .text-muted-foreground { color: var(--muted-foreground); }
-        .text-primary { color: var(--primary); }
-        .bg-destructive { background-color: var(--destructive); color: var(--destructive-foreground); }
-      `}</style>
 
       <div className="flex flex-1">
         {/* Sidebar */}

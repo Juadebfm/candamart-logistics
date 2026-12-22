@@ -113,7 +113,7 @@ const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) => {
   return (
     <Modal onClose={onClose} label="Support Request Sent">
       <div className="bg-card text-foreground rounded-2xl max-w-md w-full p-6 shadow-2xl border border-border relative animate-scale-up">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           aria-label="Close modal"
@@ -230,44 +230,6 @@ const SessionExpired: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative font-sans">
-      {/* Injecting CSS Variables and Animations */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-        }
-
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes scaleUp {
-          from { transform: scale(0.95); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        .animate-fade-in {
-          animation: fadeIn 0.2s ease-out forwards;
-        }
-        .animate-scale-up {
-          animation: scaleUp 0.2s ease-out forwards;
-        }
-      `}</style>
 
       {/* Success Toast Notification */}
       {showSuccessToast && (
@@ -304,7 +266,7 @@ const SessionExpired: React.FC = () => {
             </p>
 
             {/* Security Alert Card */}
-            <SecurityAlertCard 
+            <SecurityAlertCard
               title="Your workspace is protected"
               description="Previously authenticated operational data is not available after session expiry. Reauthentication is simulated in this prototype."
             />
@@ -328,7 +290,7 @@ const SessionExpired: React.FC = () => {
             {/* Support Link */}
             <p className="mt-5 text-center text-sm text-muted-foreground">
               Need help?{' '}
-              <button 
+              <button
                 onClick={handleContactSupport}
                 className="font-semibold text-primary hover:underline focus:outline-none cursor-pointer"
               >
@@ -339,13 +301,13 @@ const SessionExpired: React.FC = () => {
             {/* Footer Links */}
             <div className="mt-8 flex gap-4 text-xs text-muted-foreground border-t border-border/50 pt-6">
               <span>© 2025 CADNA MART</span>
-              <button 
+              <button
                 onClick={() => handleNavigate('Privacy Policy')}
                 className="hover:text-foreground transition-colors focus:outline-none cursor-pointer"
               >
                 Privacy
               </button>
-              <button 
+              <button
                 onClick={() => handleNavigate('Terms of Service')}
                 className="hover:text-foreground transition-colors focus:outline-none cursor-pointer"
               >
@@ -357,9 +319,9 @@ const SessionExpired: React.FC = () => {
       </div>
 
       {/* Support Modal */}
-      <SupportModal 
-        isOpen={showSupportModal} 
-        onClose={() => setShowSupportModal(false)} 
+      <SupportModal
+        isOpen={showSupportModal}
+        onClose={() => setShowSupportModal(false)}
       />
     </div>
   );

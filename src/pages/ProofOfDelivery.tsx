@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Select, Textarea, Badge } from '../components/ui';
 import React, { useState, useEffect } from 'react';
@@ -158,59 +160,11 @@ const DiscrepancyModal: React.FC<DiscrepancyModalProps> = ({ isOpen, onClose, on
   );
 };
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Dispatch Board', icon: 'lucide:send' },
-    { name: 'Live Tracking Map', icon: 'lucide:activity' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onTabChange(item.name)}
-              className={`w-full min-h-11 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">PRIVACY STANDARD</p>
-        <p className="mt-1 text-sm font-heading font-bold text-secondary-foreground">
-          Evidence by authorization
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Access controls apply to recipients, images and locations.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onReportDiscrepancy, onExportRecord, isExporting }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div className="text-sm text-muted-foreground flex items-center gap-1">
         <span className="text-primary font-semibold cursor-pointer hover:underline">Live tracking</span>
         <span className="px-1">/</span>
@@ -243,7 +197,7 @@ const Header: React.FC<HeaderProps> = ({ onReportDiscrepancy, onExportRecord, is
           )}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -584,39 +538,6 @@ const ProofOfDelivery: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative">
-      {/* Inject CSS variables to guarantee exact color mapping */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter, sans-serif;
-          --font-heading: Inter, sans-serif;
-        }
-        .bg-card { color: var(--card-foreground); }
-        .bg-primary { color: var(--primary-foreground); }
-        .bg-secondary { color: var(--secondary-foreground); }
-        .bg-accent { color: var(--accent-foreground); }
-        .bg-destructive { color: #FFFFFF; }
-        .shadow-theme {
-          box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.12);
-        }
-      `}</style>
 
       <div className="flex flex-1 flex-col md:flex-row">
         {/* Sidebar Component */}

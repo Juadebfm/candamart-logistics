@@ -181,7 +181,7 @@ const ResetPassword: React.FC = () => {
     const hasLength = newPassword.length >= 12;
     const hasMixedCase = /[a-z]/.test(newPassword) && /[A-Z]/.test(newPassword);
     const hasNumberOrSymbol = /[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword);
-    
+
     // Simple mock check for common passwords
     const commonPasswords = ['password', '12345678', 'qwerty', 'password123', 'admin123'];
     const isNotCommon = newPassword.length > 0 && !commonPasswords.includes(newPassword.toLowerCase());

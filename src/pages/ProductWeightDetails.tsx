@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Badge, Input, Textarea } from '../components/ui';
 import React, { useState, useEffect } from 'react';
@@ -82,7 +84,7 @@ const Toast: React.FC<ToastProps> = ({ message, type, onClose }) => {
     return () => clearTimeout(timer);
   }, [onClose]);
 
-  const bgClass = 
+  const bgClass =
     type === 'success' ? 'bg-emerald-500 text-white' :
     type === 'error' ? 'bg-rose-500 text-white' :
     'bg-blue-500 text-white';
@@ -98,66 +100,11 @@ const Toast: React.FC<ToastProps> = ({ message, type, onClose }) => {
   );
 };
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavigate }) => {
-  return (
-    <aside className="w-72 shrink-0 border-r border-border bg-card p-4 flex flex-col">
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-6 text-sm">
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">OPERATIONS</p>
-          <button
-            onClick={() => onNavigate('Overview')}
-            className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-              activeNavigation === 'Overview'
-                ? 'bg-secondary text-secondary-foreground font-semibold'
-                : 'text-muted-foreground hover:bg-muted/50'
-            }`}
-          >
-            <Icon icon="lucide:layout-dashboard" className="text-lg" />
-            Overview
-          </button>
-          <button
-            onClick={() => onNavigate('Orders & Shipments')}
-            className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-              activeNavigation === 'Orders & Shipments'
-                ? 'bg-secondary text-secondary-foreground font-semibold'
-                : 'text-muted-foreground hover:bg-muted/50'
-            }`}
-          >
-            <Icon icon="lucide:package" className="text-lg" />
-            Orders &amp; Shipments
-          </button>
-        </div>
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">RESOURCES</p>
-          <button
-            onClick={() => onNavigate('Weight Catalogue')}
-            className={`w-full min-h-11 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-              activeNavigation === 'Weight Catalogue'
-                ? 'bg-secondary text-secondary-foreground font-semibold'
-                : 'text-muted-foreground hover:bg-muted/50'
-            }`}
-          >
-            <Icon icon="lucide:scale" className="text-lg" />
-            Weight &amp; Dimensions
-          </button>
-        </div>
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onShare, onSubmitReview, isSubmittingReview }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-8 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-8 flex items-center justify-between">
       <p className="text-sm text-muted-foreground">
         <span className="text-primary font-medium cursor-pointer hover:underline">Weight Catalogue</span>
         <span className="px-2">/</span>
@@ -189,7 +136,7 @@ const Header: React.FC<HeaderProps> = ({ onShare, onSubmitReview, isSubmittingRe
           )}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -617,28 +564,6 @@ const ProductWeightDetails: React.FC = () => {
 
   // Toast notifications state
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
-
-  // Inject custom CSS variables to ensure theme colors are active
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty('--background', '#FFFFFF');
-    root.style.setProperty('--foreground', '#111827');
-    root.style.setProperty('--primary', '#5B35F5');
-    root.style.setProperty('--primary-foreground', '#FFFFFF');
-    root.style.setProperty('--secondary', '#F6F2FF');
-    root.style.setProperty('--secondary-foreground', '#24134F');
-    root.style.setProperty('--tertiary', '#16A34A');
-    root.style.setProperty('--muted', '#F3F4F6');
-    root.style.setProperty('--muted-foreground', '#617188');
-    root.style.setProperty('--accent', '#FCE7F3');
-    root.style.setProperty('--accent-foreground', '#24134F');
-    root.style.setProperty('--card', '#FFFFFF');
-    root.style.setProperty('--card-foreground', '#111827');
-    root.style.setProperty('--destructive', '#DC2626');
-    root.style.setProperty('--border', '#E5E7EB');
-    root.style.setProperty('--input', '#E5E7EB');
-    root.style.setProperty('--ring', '#5B35F5');
-  }, []);
 
   // Event Handlers
   const handleNavigation = (nav: string) => {

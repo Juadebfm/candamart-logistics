@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Badge, Textarea, Input, Select } from '../components/ui';
 import React, { useState } from 'react';
@@ -75,51 +77,11 @@ interface AssignDispatchModalProps {
 
 // --- SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavigate }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Drivers', icon: 'lucide:user' },
-    { name: 'Fleet Management', icon: 'lucide:truck' },
-    { name: 'Capacity Planning', icon: 'lucide:chart-bar' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        {navItems.map((item) => {
-          const isActive = activeNavigation === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigate(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-semibold transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onEdit, onAssign }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div className="text-sm text-muted-foreground">
         <span className="text-primary font-medium cursor-pointer hover:underline">Driver directory</span>
         <span className="px-2">/</span>
@@ -139,7 +101,7 @@ const Header: React.FC<HeaderProps> = ({ onEdit, onAssign }) => {
           Assign dispatch
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -185,7 +147,7 @@ const DriverHeroCard: React.FC<DriverHeroCardProps> = ({ profile, dispatch }) =>
               {dispatch.vehicle} · {dispatch.location}
             </p>
           </div>
-          <button 
+          <button
             onClick={() => alert(`Opening dispatch details for ${dispatch.id}`)}
             className="mt-3 text-sm font-semibold text-primary hover:underline text-left flex items-center gap-1"
           >
@@ -731,42 +693,6 @@ const DriverProfile: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
       {/* Custom CSS Variables & Utility Overrides */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter, sans-serif;
-          --font-heading: Inter, sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-          --shadow-offset-x: 0;
-          --shadow-offset-y: 10;
-          --shadow-blur: 30;
-          --shadow-spread: -8;
-          --shadow-color: rgba(15, 23, 42, 0.12);
-        }
-        .shadow-theme {
-          box-shadow:
-            calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
-            calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-            var(--shadow-color, rgba(15, 23, 42, 0.12));
-        }
-      `}</style>
 
       <div className="flex flex-1">
         {/* Sidebar Component */}

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Select, Textarea, Table, Badge } from '../components/ui';
 import React, { useState } from 'react';
@@ -100,65 +102,11 @@ const INITIAL_AUDIT_LOGS: AuditLog[] = [
 
 // --- HELPER SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        <button
-          onClick={() => onTabChange('logistics-settings')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            activeTab === 'logistics-settings'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:settings" className="w-4 h-4" />
-          Logistics settings
-        </button>
-        <button
-          onClick={() => onTabChange('integrations-audit')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            activeTab === 'integrations-audit'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:layers" className="w-4 h-4" />
-          Integrations &amp; audit
-        </button>
-        <button
-          onClick={() => onTabChange('roles-permissions')}
-          className={`w-full min-h-11 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            activeTab === 'roles-permissions'
-              ? 'bg-secondary text-secondary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-muted/50'
-          }`}
-        >
-          <Icon icon="lucide:shield" className="w-4 h-4" />
-          Roles &amp; permissions
-        </button>
-      </nav>
-      <div className="mt-auto rounded-xl bg-accent p-4 text-accent-foreground">
-        <p className="text-xs font-semibold tracking-wider">IDENTITY MODEL</p>
-        <p className="mt-1 text-sm font-heading font-bold">CADNA MART Admin</p>
-        <p className="mt-1 text-xs opacity-90">Shared authorization architecture</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onOpenAudit, onOpenRoleChange }) => {
   return (
-    <header className="flex flex-col md:flex-row justify-between items-start gap-4">
+    <PageHeader className="flex flex-col md:flex-row justify-between items-start gap-4">
       <div>
         <p className="text-sm text-muted-foreground">Administration / Authorization</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Roles &amp; Permissions</h1>
@@ -182,7 +130,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenAudit, onOpenRoleChange }) => {
           Request role change
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -442,7 +390,7 @@ const RolesPermissions: React.FC = () => {
         ...(visibleColumns.pickup ? [row.pickup] : []),
         ...(visibleColumns.analyst ? [row.analyst] : []),
       ]);
-      const csvContent = "data:text/csv;charset=utf-8," 
+      const csvContent = "data:text/csv;charset=utf-8,"
         + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
@@ -504,32 +452,6 @@ const RolesPermissions: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative text-foreground">
       {/* CSS Variables Injection to match original styling */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter,sans-serif;
-          --font-heading: Inter,sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-        }
-        .text-tertiary { color: #16A34A; }
-      `}} />
 
       {/* Toast Notification */}
       {toast && (

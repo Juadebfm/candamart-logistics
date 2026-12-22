@@ -148,7 +148,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle, activeLink, onLi
             <p className="text-xs text-[var(--muted-foreground)]">Logistics Portal</p>
           </div>
         )}
-        <button 
+        <button
           onClick={onToggle}
           className="ml-auto h-9 w-9 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:bg-[var(--secondary)] transition-colors"
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
@@ -240,7 +240,7 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, isProfileO
         </button>
 
         <div className="relative" ref={dropdownRef}>
-          <button 
+          <button
             onClick={onToggleProfile}
             className="h-11 px-3 rounded-lg border border-[var(--border)] flex items-center gap-2 hover:bg-[var(--secondary)] transition-colors"
           >
@@ -267,7 +267,7 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, isProfileO
                 <Icon icon="lucide:settings" /> Settings
               </button>
               <hr className="border-[var(--border)]" />
-              <button 
+              <button
                 onClick={onLogout}
                 className="w-full text-left px-4 py-2 text-sm text-[var(--destructive)] hover:bg-[var(--secondary)] flex items-center gap-2"
               >
@@ -296,28 +296,28 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, trend, trendColorClas
 const StatsGrid: React.FC<StatsGridProps> = ({ totalConsignments, onTimeRate, atRiskCount, capacity }) => {
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
-      <StatCard 
-        title="TOTAL CONSIGNMENTS" 
-        value={totalConsignments.toLocaleString()} 
-        trend="+12.4% this week" 
+      <StatCard
+        title="TOTAL CONSIGNMENTS"
+        value={totalConsignments.toLocaleString()}
+        trend="+12.4% this week"
         trendColorClass="text-[var(--foreground)]"
       />
-      <StatCard 
-        title="ON-TIME DELIVERY" 
-        value={onTimeRate} 
-        trend="Above 92% target" 
+      <StatCard
+        title="ON-TIME DELIVERY"
+        value={onTimeRate}
+        trend="Above 92% target"
         trendColorClass="text-[var(--foreground)]"
       />
-      <StatCard 
-        title="AT-RISK ROUTES" 
-        value={atRiskCount.toString().padStart(2, '0')} 
-        trend="Requires attention" 
+      <StatCard
+        title="AT-RISK ROUTES"
+        value={atRiskCount.toString().padStart(2, '0')}
+        trend="Requires attention"
         trendColorClass="text-[var(--destructive)]"
       />
-      <StatCard 
-        title="DISPATCH CAPACITY" 
-        value={capacity} 
-        trend="Across Lagos fleet" 
+      <StatCard
+        title="DISPATCH CAPACITY"
+        value={capacity}
+        trend="Across Lagos fleet"
         isPrimary={true}
       />
     </section>
@@ -352,7 +352,7 @@ const OperationalTable: React.FC<OperationalTableProps> = ({ shipments, currentP
       <div className="flex items-center justify-between mb-3">
         <p className="text-xs font-semibold text-[var(--muted-foreground)]">TABLE / DENSE OPERATIONAL ROW</p>
         <div className="flex gap-2">
-          <button 
+          <button
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
             className="h-8 px-3 rounded-lg border border-[var(--border)] text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--secondary)] transition-colors"
@@ -362,7 +362,7 @@ const OperationalTable: React.FC<OperationalTableProps> = ({ shipments, currentP
           <button className="h-8 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
             {currentPage}
           </button>
-          <button 
+          <button
             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
             className="h-8 px-3 rounded-lg border border-[var(--border)] text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--secondary)] transition-colors"
@@ -371,7 +371,7 @@ const OperationalTable: React.FC<OperationalTableProps> = ({ shipments, currentP
           </button>
         </div>
       </div>
-      
+
       <div className="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--card)]">
         <div className="grid grid-cols-5 bg-[var(--secondary)] px-4 py-3 text-xs font-semibold text-[var(--muted-foreground)]">
           <span>SHIPMENT</span>
@@ -380,7 +380,7 @@ const OperationalTable: React.FC<OperationalTableProps> = ({ shipments, currentP
           <span>STATUS</span>
           <span className="text-right">ACTION</span>
         </div>
-        
+
         {paginatedShipments.length === 0 ? (
           <div className="p-8 text-center text-sm text-[var(--muted-foreground)]">
             No shipments match the current filters.
@@ -397,7 +397,7 @@ const OperationalTable: React.FC<OperationalTableProps> = ({ shipments, currentP
                 </Badge>
               </div>
               <div className="text-right">
-                <button 
+                <button
                   onClick={() => onOpenShipment(shipment.id)}
                   className="text-[var(--primary)] font-semibold hover:underline text-sm"
                 >
@@ -433,7 +433,7 @@ const SystemFeedback: React.FC<SystemFeedbackProps> = ({ isLoadingCapacity, onRe
             </p>
           </div>
           {!isLoadingCapacity && (
-            <button 
+            <button
               onClick={onReloadCapacity}
               className="text-xs text-[var(--primary)] font-semibold hover:underline"
             >
@@ -457,14 +457,14 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({ isOpen, onConfi
         <p className="font-semibold text-sm text-[var(--foreground)]">Confirm dispatch?</p>
         <p className="text-xs text-[var(--muted-foreground)] mt-1">14 consignments will be assigned to Van 12.</p>
         <div className="flex gap-2 mt-4 justify-end">
-          <button 
+          <button
             onClick={onCancel}
             disabled={isProcessing}
             className="h-9 px-3 border border-[var(--border)] rounded-lg text-xs font-semibold hover:bg-white transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
-          <button 
+          <button
             onClick={onConfirm}
             disabled={isProcessing}
             className="h-9 px-3 bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1 disabled:opacity-50"
@@ -603,21 +603,21 @@ const DesignSystemApplicationShell: React.FC = () => {
 
   // Filter shipments based on search, date, and zone
   const filteredShipments = MOCK_SHIPMENTS.filter((shipment) => {
-    const matchesSearch = 
+    const matchesSearch =
       shipment.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
       shipment.route.toLowerCase().includes(searchQuery.toLowerCase()) ||
       shipment.assignee.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesDate = 
-      selectedDateFilter === 'All' || 
+    const matchesDate =
+      selectedDateFilter === 'All' ||
       shipment.date === selectedDateFilter;
 
-    const matchesZone = 
-      selectedZoneFilter === 'All zones' || 
+    const matchesZone =
+      selectedZoneFilter === 'All zones' ||
       shipment.zone === selectedZoneFilter;
 
-    const matchesRefInput = 
-      !shipmentReferenceInput || 
+    const matchesRefInput =
+      !shipmentReferenceInput ||
       shipment.id.toLowerCase().includes(shipmentReferenceInput.toLowerCase());
 
     return matchesSearch && matchesDate && matchesZone && matchesRefInput;
@@ -625,53 +625,11 @@ const DesignSystemApplicationShell: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-[var(--background)] flex flex-col relative text-[var(--foreground)] font-sans">
-      {/* CSS Variables Injection */}
-      <style dangerouslySetInnerHTML={{__html: `
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter,sans-serif;
-          --font-heading: Inter,sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-          --tertiary-foreground: #272727;
-          --destructive-foreground: #FFFFFF;
-          --secondary-text: #787580;
-          --accent-text: #84717C;
-          --destructive-text: #DC2626;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: var(--border);
-          border-radius: 2px;
-        }
-      `}} />
-
       {/* Toast Notification Container */}
       <div className="fixed top-4 right-4 z-50 space-y-2 max-w-sm">
         {toasts.map((toast) => (
-          <div 
-            key={toast.id} 
+          <div
+            key={toast.id}
             className={`p-4 rounded-lg shadow-lg flex items-center gap-3 text-sm border transition-all duration-300 animate-slide-in ${
               toast.type === 'success' ? 'bg-green-50 border-green-200 text-green-800' :
               toast.type === 'warning' ? 'bg-amber-50 border-amber-200 text-amber-800' :
@@ -690,20 +648,20 @@ const DesignSystemApplicationShell: React.FC = () => {
 
       <div className="flex flex-1">
         {/* Sidebar Component */}
-        <Sidebar 
-          collapsed={sidebarCollapsed} 
-          onToggle={toggleSidebar} 
-          activeLink={activeNavigationLink} 
-          onLinkClick={handleNavigationClick} 
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggle={toggleSidebar}
+          activeLink={activeNavigationLink}
+          onLinkClick={handleNavigationClick}
         />
 
         {/* Main Content Area */}
         <main className="flex-1 overflow-y-auto flex flex-col">
           {/* Header Component */}
-          <Header 
-            searchQuery={searchQuery} 
-            onSearchChange={handleSearchChange} 
-            isProfileOpen={isProfileDropdownOpen} 
+          <Header
+            searchQuery={searchQuery}
+            onSearchChange={handleSearchChange}
+            isProfileOpen={isProfileDropdownOpen}
             onToggleProfile={toggleProfileDropdown}
             onLogout={handleLogout}
           />
@@ -721,7 +679,7 @@ const DesignSystemApplicationShell: React.FC = () => {
                   A precise, reusable interface system for high-volume spare-parts fulfillment coordination.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => handleNavigationClick('Operations Overview')}
                 className="min-h-11 bg-[var(--primary)] text-[var(--primary-foreground)] px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 shadow-md hover:opacity-90 transition-opacity self-start md:self-auto"
               >
@@ -731,11 +689,11 @@ const DesignSystemApplicationShell: React.FC = () => {
             </div>
 
             {/* Stats Grid Component */}
-            <StatsGrid 
-              totalConsignments={1284} 
-              onTimeRate="94.8%" 
-              atRiskCount={8} 
-              capacity="76%" 
+            <StatsGrid
+              totalConsignments={1284}
+              onTimeRate="94.8%"
+              atRiskCount={8}
+              capacity="76%"
             />
 
             {/* Core Controls & Feedback Section */}
@@ -759,13 +717,13 @@ const DesignSystemApplicationShell: React.FC = () => {
                   <div className="space-y-3">
                     <p className="text-xs font-semibold text-[var(--muted-foreground)]">ACTIONS</p>
                     <div className="flex flex-wrap gap-2">
-                      <button 
+                      <button
                         onClick={handleCreateDispatch}
                         className="min-h-11 bg-[var(--primary)] text-[var(--primary-foreground)] px-4 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
                       >
                         Create dispatch
                       </button>
-                      <button 
+                      <button
                         onClick={handleSaveDraft}
                         disabled={isSavingDraft}
                         className="min-h-11 border border-[var(--border)] px-4 rounded-lg text-sm font-semibold hover:bg-[var(--secondary)] transition-colors flex items-center gap-2 disabled:opacity-50"
@@ -773,7 +731,7 @@ const DesignSystemApplicationShell: React.FC = () => {
                         {isSavingDraft && <Icon icon="lucide:loader" className="animate-spin" />}
                         {isSavingDraft ? 'Saving...' : 'Save draft'}
                       </button>
-                      <button 
+                      <button
                         onClick={handleDownload}
                         disabled={isDownloading}
                         className="h-11 w-11 border border-[var(--border)] rounded-lg flex items-center justify-center hover:bg-[var(--secondary)] transition-colors disabled:opacity-50"
@@ -801,7 +759,7 @@ const DesignSystemApplicationShell: React.FC = () => {
                     <p className="text-xs font-semibold text-[var(--muted-foreground)]">INPUTS &amp; FILTERS</p>
                     <label className="block text-xs font-semibold text-[var(--foreground)]">
                       Shipment reference
-                      <Input 
+                      <Input
                         type="text"
                         value={shipmentReferenceInput}
                         onChange={handleShipmentReferenceChange}
@@ -809,11 +767,11 @@ const DesignSystemApplicationShell: React.FC = () => {
                         placeholder="e.g. CM-LAG-2184"
                       />
                     </label>
-                    
+
                     <div className="flex gap-2 relative">
                       {/* Date Filter Dropdown */}
                       <div className="flex-1 relative">
-                        <button 
+                        <button
                           onClick={() => setIsDateDropdownOpen(!isDateDropdownOpen)}
                           className="w-full h-10 rounded-lg border border-[var(--input)] px-3 text-left text-sm text-[var(--foreground)] flex items-center justify-between hover:bg-slate-50"
                         >
@@ -837,7 +795,7 @@ const DesignSystemApplicationShell: React.FC = () => {
 
                       {/* Zone Filter Dropdown */}
                       <div className="flex-1 relative">
-                        <button 
+                        <button
                           onClick={() => setIsZoneDropdownOpen(!isZoneDropdownOpen)}
                           className="w-full h-10 rounded-lg border border-[var(--input)] px-3 text-left text-sm text-[var(--foreground)] flex items-center justify-between hover:bg-slate-50"
                         >
@@ -863,9 +821,9 @@ const DesignSystemApplicationShell: React.FC = () => {
                 </div>
 
                 {/* Operational Table Component */}
-                <OperationalTable 
-                  shipments={filteredShipments} 
-                  currentPage={currentPage} 
+                <OperationalTable
+                  shipments={filteredShipments}
+                  currentPage={currentPage}
                   onPageChange={handlePageChange}
                   onOpenShipment={(id) => showToast(`Opening shipment details for ${id}`, 'info')}
                 />
@@ -874,15 +832,15 @@ const DesignSystemApplicationShell: React.FC = () => {
               {/* Right Column: System Feedback & Overlay Pattern */}
               <div className="space-y-6">
                 {/* System Feedback Component */}
-                <SystemFeedback 
-                  isLoadingCapacity={isLoadingCapacity} 
-                  onReloadCapacity={handleReloadCapacity} 
+                <SystemFeedback
+                  isLoadingCapacity={isLoadingCapacity}
+                  onReloadCapacity={handleReloadCapacity}
                 />
 
                 {/* Confirmation Dialog Component */}
-                <ConfirmationDialog 
-                  isOpen={showConfirmDispatchModal} 
-                  onConfirm={handleConfirmDispatch} 
+                <ConfirmationDialog
+                  isOpen={showConfirmDispatchModal}
+                  onConfirm={handleConfirmDispatch}
                   onCancel={handleCancelDispatch}
                   isProcessing={isConfirmingDispatch}
                 />
@@ -891,7 +849,7 @@ const DesignSystemApplicationShell: React.FC = () => {
                 {!showConfirmDispatchModal && (
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-center">
                     <p className="text-sm text-[var(--muted-foreground)] mb-3">Confirmation dialog is hidden.</p>
-                    <button 
+                    <button
                       onClick={() => setShowConfirmDispatchModal(true)}
                       className="h-9 px-4 bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity"
                     >

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Input, Badge, Table, Select } from '../components/ui';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -187,90 +189,7 @@ interface SidebarProps {
   onItemClick: (item: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activeItem, onItemClick }) => {
-  const menuItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Orders & Shipments', icon: 'lucide:package' },
-    { name: 'Delivery Planning', icon: 'lucide:route' },
-    { name: 'Pickup Management', icon: 'lucide:map-pin' },
-    { name: 'Route Optimization', icon: 'lucide:map' },
-    { name: 'Dispatch Management', icon: 'lucide:send' },
-    { name: 'Live Tracking', icon: 'lucide:activity' }
-  ];
-
-  const resourceItems = [
-    { name: 'Drivers', icon: 'lucide:user' },
-    { name: 'Fleet Management', icon: 'lucide:truck' }
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-
-      <nav className="space-y-5 text-sm flex-1 overflow-y-auto">
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">OPERATIONS</p>
-          <div className="space-y-1">
-            {menuItems.map((item) => {
-              const isActive = activeItem === item.name;
-              return (
-                <button
-                  key={item.name}
-                  onClick={() => onItemClick(item.name)}
-                  className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                    isActive
-                      ? 'bg-secondary text-secondary-foreground font-semibold'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                  }`}
-                >
-                  <Icon icon={item.icon} className="text-lg" />
-                  {item.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">RESOURCES</p>
-          <div className="space-y-1">
-            {resourceItems.map((item) => {
-              const isActive = activeItem === item.name;
-              return (
-                <button
-                  key={item.name}
-                  onClick={() => onItemClick(item.name)}
-                  className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                    isActive
-                      ? 'bg-secondary text-secondary-foreground font-semibold'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                  }`}
-                >
-                  <Icon icon={item.icon} className="text-lg" />
-                  {item.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
-
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">DISPATCH WINDOW</p>
-        <p className="mt-1 text-lg font-heading font-bold text-secondary-foreground">14 releases today</p>
-        <p className="mt-1 text-xs text-muted-foreground">3 require exception review</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 // --- HEADER ---
 interface HeaderProps {
@@ -280,7 +199,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between sticky top-0 z-10">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between sticky top-0 z-10">
       <div className="text-sm text-muted-foreground flex items-center gap-2">
         <span>Operations</span>
         <span className="text-border">/</span>
@@ -304,19 +223,9 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
           <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-destructive rounded-full"></span>
         </button>
 
-        <div className="flex items-center gap-3 border-l border-border pl-4">
-          <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100"
-            alt="Ada Okafor"
-            className="h-9 w-9 rounded-full object-cover border border-border"
-          />
-          <div className="hidden md:block">
-            <p className="text-xs font-semibold text-foreground">Ada Okafor</p>
-            <p className="text-[10px] text-muted-foreground">Logistics Manager</p>
-          </div>
-        </div>
+
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Badge, Input } from '../components/ui';
 import React, { useState } from 'react';
@@ -68,122 +70,14 @@ interface ManageSessionsModalProps {
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, activeTab, onTabChange, onSignOut }) => {
-  const navItems = [
-    { id: 'personal-info', label: 'Personal Information', icon: 'lucide:user' },
-    { id: 'security', label: 'Account Security', icon: 'lucide:shield' },
-    { id: 'sessions', label: 'Active Sessions', icon: 'lucide:monitor' },
-    { id: 'notifications', label: 'Notification Preferences', icon: 'lucide:bell' },
-  ];
-
-  return (
-    <>
-      {/* Mobile Sidebar Overlay */}
-      {isOpen && (
-        <div 
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden transition-opacity"
-          onClick={onClose}
-        />
-      )}
-
-      {/* Sidebar Container */}
-      <aside className={`
-        fixed inset-y-0 left-0 z-50 w-72 shrink-0 border-r border-border bg-card px-4 py-5 flex flex-col transition-transform duration-300 lg:static lg:translate-x-0
-        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-      `}>
-        {/* Brand Header */}
-        <div className="flex items-center justify-between px-2 mb-8">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg shadow-md">
-              C
-            </div>
-            <div>
-              <p className="font-heading font-bold tracking-tight text-foreground">CADNA MART</p>
-              <p className="text-xs text-muted-foreground">Logistics Portal</p>
-            </div>
-          </div>
-          <button 
-            onClick={onClose}
-            className="lg:hidden h-8 w-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted"
-          >
-            <Icon icon="lucide:x" className="text-xl" />
-          </button>
-        </div>
-
-        {/* Navigation */}
-        <nav className="space-y-6 text-sm flex-1">
-          <div>
-            <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">Operations</p>
-            <div className="space-y-1">
-              <button className="w-full min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors text-left">
-                <Icon icon="lucide:layout-dashboard" className="text-lg" />
-                Overview
-              </button>
-              <button className="w-full min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors text-left">
-                <Icon icon="lucide:package" className="text-lg" />
-                Orders &amp; Shipments
-              </button>
-              <button className="w-full min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors text-left">
-                <Icon icon="lucide:calendar" className="text-lg" />
-                Delivery Planning
-              </button>
-              <button className="w-full min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors text-left">
-                <Icon icon="lucide:send" className="text-lg" />
-                Dispatch Management
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">Account Settings</p>
-            <div className="space-y-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    onTabChange(item.id);
-                    onClose();
-                  }}
-                  className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left font-medium ${
-                    activeTab === item.id 
-                      ? 'bg-secondary text-secondary-foreground' 
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Icon icon={item.icon} className="text-lg" />
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </nav>
-
-        {/* User Profile Summary */}
-        <div className="mt-auto rounded-xl bg-secondary p-4 flex flex-col gap-3">
-          <div>
-            <p className="text-xs font-semibold text-secondary-foreground">Signed in as</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">Ada Okafor</p>
-            <p className="text-xs text-muted-foreground">Logistics Manager</p>
-          </div>
-          <button 
-            onClick={onSignOut}
-            className="w-full min-h-9 rounded-lg border border-border bg-card hover:bg-muted text-xs font-semibold flex items-center justify-center gap-2 text-destructive transition-colors"
-          >
-            <Icon icon="lucide:log-out" className="text-sm" />
-            Sign out
-          </button>
-        </div>
-      </aside>
-    </>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   return (
-    <header className="min-h-20 px-5 md:px-8 border-b border-border bg-card flex items-center gap-4 sticky top-0 z-30">
-      <button 
+    <PageHeader className="min-h-20 px-5 md:px-8 border-b border-border bg-card flex items-center gap-4 sticky top-0 z-30">
+      <button
         onClick={onMenuToggle}
-        className="lg:hidden h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors" 
+        className="lg:hidden h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors"
         aria-label="Open navigation"
       >
         <Icon icon="lucide:menu" className="text-xl" />
@@ -193,8 +87,8 @@ const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
         <p className="text-sm font-semibold text-foreground">Account settings</p>
       </div>
       <div className="ml-auto flex items-center gap-3">
-        <button 
-          className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors relative" 
+        <button
+          className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors relative"
           aria-label="Notifications"
         >
           <Icon icon="lucide:bell" className="text-xl" />
@@ -204,7 +98,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
           AO
         </div>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -263,7 +157,7 @@ const PersonalInfoCard: React.FC<PersonalInfoCardProps> = ({
           </div>
         </div>
         {!isEditing && (
-          <button 
+          <button
             onClick={onEditToggle}
             className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-muted transition-colors flex items-center justify-center gap-2"
           >
@@ -277,38 +171,38 @@ const PersonalInfoCard: React.FC<PersonalInfoCardProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <label className="text-sm font-semibold text-foreground block">
             Full name
-            <Input 
+            <Input
               type="text"
-              value={fullName} 
+              value={fullName}
               disabled={!isEditing}
               onChange={(e) => onInputChange('fullName', e.target.value)}
               className={`mt-2 h-11 w-full rounded-lg border px-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 ${
-                isEditing 
-                  ? 'border-primary bg-background text-foreground' 
+                isEditing
+                  ? 'border-primary bg-background text-foreground'
                   : 'border-input bg-muted/50 text-muted-foreground cursor-not-allowed'
-              }`} 
+              }`}
             />
           </label>
 
           <label className="text-sm font-semibold text-foreground block">
             Phone number
-            <Input 
+            <Input
               type="text"
-              value={phoneNumber} 
+              value={phoneNumber}
               disabled={!isEditing}
               onChange={(e) => onInputChange('phoneNumber', e.target.value)}
               className={`mt-2 h-11 w-full rounded-lg border px-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 ${
-                isEditing 
-                  ? 'border-primary bg-background text-foreground' 
+                isEditing
+                  ? 'border-primary bg-background text-foreground'
                   : 'border-input bg-muted/50 text-muted-foreground cursor-not-allowed'
-              }`} 
+              }`}
             />
           </label>
 
           <div>
             <p className="text-sm font-semibold text-foreground">Work email</p>
             <div className="mt-2 h-11 rounded-lg bg-muted px-3 flex items-center text-sm text-muted-foreground border border-transparent">
-              ada.okafor@cadnamart.com 
+              ada.okafor@cadnamart.com
               <span className="ml-auto text-xs font-semibold bg-card px-2 py-0.5 rounded border border-border">Read-only</span>
             </div>
           </div>
@@ -316,7 +210,7 @@ const PersonalInfoCard: React.FC<PersonalInfoCardProps> = ({
           <div>
             <p className="text-sm font-semibold text-foreground">Assigned role</p>
             <div className="mt-2 h-11 rounded-lg bg-muted px-3 flex items-center text-sm text-muted-foreground border border-transparent">
-              Logistics Manager 
+              Logistics Manager
               <span className="ml-auto text-xs font-semibold bg-card px-2 py-0.5 rounded border border-border">Read-only</span>
             </div>
           </div>
@@ -338,7 +232,7 @@ const PersonalInfoCard: React.FC<PersonalInfoCardProps> = ({
 
         {isEditing && (
           <div className="mt-6 flex flex-wrap gap-3">
-            <button 
+            <button
               type="submit"
               disabled={isLoading}
               className="min-h-11 rounded-lg bg-primary text-primary-foreground px-5 text-sm font-semibold shadow-md hover:bg-primary/90 transition-colors flex items-center gap-2 disabled:opacity-70"
@@ -352,7 +246,7 @@ const PersonalInfoCard: React.FC<PersonalInfoCardProps> = ({
                 'Save changes'
               )}
             </button>
-            <button 
+            <button
               type="button"
               onClick={onCancel}
               disabled={isLoading}
@@ -375,7 +269,7 @@ const AccountSecurityCard: React.FC<AccountSecurityCardProps> = ({ onPasswordCli
           <h2 className="text-lg font-heading font-semibold text-foreground">Account security</h2>
           <p className="mt-1 text-sm text-muted-foreground">Sensitive actions shown as proposed prototype capabilities.</p>
         </div>
-        <button 
+        <button
           onClick={onPasswordClick}
           className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-muted transition-colors flex items-center justify-center gap-2"
         >
@@ -428,7 +322,7 @@ const ActiveSessionsCard: React.FC<ActiveSessionsCardProps> = ({ onManageClick }
     <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-lg font-heading font-semibold text-foreground">Active sessions</h2>
       <p className="mt-1 text-sm text-muted-foreground">Illustrative session management.</p>
-      
+
       <div className="mt-4 rounded-lg bg-muted p-4 border border-border">
         <div className="flex items-center gap-2">
           <Icon icon="lucide:monitor" className="text-primary text-lg" />
@@ -440,7 +334,7 @@ const ActiveSessionsCard: React.FC<ActiveSessionsCardProps> = ({ onManageClick }
         </Badge>
       </div>
 
-      <button 
+      <button
         onClick={onManageClick}
         className="mt-4 min-h-11 w-full rounded-lg border border-border text-sm font-semibold hover:bg-muted transition-colors flex items-center justify-center gap-2"
       >
@@ -465,14 +359,14 @@ const NotificationPreferencesCard: React.FC<NotificationPreferencesCardProps> = 
     <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-lg font-heading font-semibold text-foreground">Notification preferences</h2>
       <p className="mt-2 text-sm text-muted-foreground">Shipment, dispatch and fleet alerts are available in-app and by email where enabled.</p>
-      
+
       <div className="mt-5 space-y-4">
         <div className="flex items-center justify-between py-2 border-b border-border/50">
           <div>
             <p className="text-sm font-semibold text-foreground">Email Alerts</p>
             <p className="text-xs text-muted-foreground">Receive daily summaries and critical updates</p>
           </div>
-          <button 
+          <button
             onClick={() => setEmailAlerts(!emailAlerts)}
             className={`w-11 h-6 rounded-full transition-colors relative focus:outline-none ${
               emailAlerts ? 'bg-primary' : 'bg-muted border border-border'
@@ -489,7 +383,7 @@ const NotificationPreferencesCard: React.FC<NotificationPreferencesCardProps> = 
             <p className="text-sm font-semibold text-foreground">SMS Alerts</p>
             <p className="text-xs text-muted-foreground">Get instant dispatch notifications on your phone</p>
           </div>
-          <button 
+          <button
             onClick={() => setSmsAlerts(!smsAlerts)}
             className={`w-11 h-6 rounded-full transition-colors relative focus:outline-none ${
               smsAlerts ? 'bg-primary' : 'bg-muted border border-border'
@@ -506,7 +400,7 @@ const NotificationPreferencesCard: React.FC<NotificationPreferencesCardProps> = 
             <p className="text-sm font-semibold text-foreground">In-App Push Notifications</p>
             <p className="text-xs text-muted-foreground">Real-time alerts while using the portal</p>
           </div>
-          <button 
+          <button
             onClick={() => setPushNotifications(!pushNotifications)}
             className={`w-11 h-6 rounded-full transition-colors relative focus:outline-none ${
               pushNotifications ? 'bg-primary' : 'bg-muted border border-border'
@@ -519,7 +413,7 @@ const NotificationPreferencesCard: React.FC<NotificationPreferencesCardProps> = 
         </div>
       </div>
 
-      <button 
+      <button
         onClick={onSave}
         disabled={isLoading}
         className="mt-5 min-h-11 w-full rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
@@ -598,7 +492,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({ isOpen, onClose }) => {
   return (
     <Modal onClose={onClose} label="Change Password">
       <div className="bg-card border border-border rounded-xl w-full max-w-md p-6 shadow-xl relative">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
         >
@@ -617,8 +511,8 @@ const PasswordModal: React.FC<PasswordModalProps> = ({ isOpen, onClose }) => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="text-sm font-semibold text-foreground block mb-1">Current Password</label>
-              <Input 
-                type="password" 
+              <Input
+                type="password"
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -627,8 +521,8 @@ const PasswordModal: React.FC<PasswordModalProps> = ({ isOpen, onClose }) => {
             </div>
             <div>
               <label className="text-sm font-semibold text-foreground block mb-1">New Password</label>
-              <Input 
-                type="password" 
+              <Input
+                type="password"
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
@@ -637,8 +531,8 @@ const PasswordModal: React.FC<PasswordModalProps> = ({ isOpen, onClose }) => {
             </div>
             <div>
               <label className="text-sm font-semibold text-foreground block mb-1">Confirm New Password</label>
-              <Input 
-                type="password" 
+              <Input
+                type="password"
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
@@ -647,7 +541,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({ isOpen, onClose }) => {
             </div>
 
             <div className="flex gap-3 mt-6">
-              <button 
+              <button
                 type="submit"
                 disabled={isLoading}
                 className="flex-1 min-h-11 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
@@ -661,7 +555,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({ isOpen, onClose }) => {
                   'Update Password'
                 )}
               </button>
-              <button 
+              <button
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
@@ -698,7 +592,7 @@ const ManageSessionsModal: React.FC<ManageSessionsModalProps> = ({ isOpen, onClo
   return (
     <Modal onClose={onClose} label="Active Sessions">
       <div className="bg-card border border-border rounded-xl w-full max-w-lg p-6 shadow-xl relative">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
         >
@@ -712,9 +606,9 @@ const ManageSessionsModal: React.FC<ManageSessionsModalProps> = ({ isOpen, onClo
           {sessions.map((session) => (
             <div key={session.id} className="p-4 rounded-lg border border-border bg-muted/50 flex items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <Icon 
-                  icon={session.device.includes('iPhone') ? 'lucide:smartphone' : 'lucide:monitor'} 
-                  className="text-primary text-xl mt-0.5" 
+                <Icon
+                  icon={session.device.includes('iPhone') ? 'lucide:smartphone' : 'lucide:monitor'}
+                  className="text-primary text-xl mt-0.5"
                 />
                 <div>
                   <p className="text-sm font-semibold text-foreground">{session.device}</p>
@@ -751,7 +645,7 @@ const ManageSessionsModal: React.FC<ManageSessionsModalProps> = ({ isOpen, onClo
         </div>
 
         <div className="mt-6 flex justify-end">
-          <button 
+          <button
             onClick={onClose}
             className="min-h-11 px-5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
           >
@@ -861,9 +755,9 @@ const MyAccount: React.FC = () => {
 
       <div className="flex flex-1">
         {/* Sidebar */}
-        <Sidebar 
-          isOpen={isMobileMenuOpen} 
-          onClose={() => setIsMobileMenuOpen(false)} 
+        <Sidebar
+          isOpen={isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
           activeTab={activeTab}
           onTabChange={handleTabChange}
           onSignOut={handleSignOut}
@@ -872,8 +766,8 @@ const MyAccount: React.FC = () => {
         {/* Main Content Area */}
         <main className="flex-1 flex flex-col min-w-0">
           {/* Header */}
-          <Header 
-            onMenuToggle={toggleMobileMenu} 
+          <Header
+            onMenuToggle={toggleMobileMenu}
           />
 
           {/* Content Container */}
@@ -887,7 +781,7 @@ const MyAccount: React.FC = () => {
                   Manage your personal information, account security and notification preferences.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={handleSignOut}
                 className="min-h-11 rounded-lg border border-border px-4 flex items-center justify-center gap-2 text-sm font-semibold hover:bg-muted transition-colors text-destructive"
               >
@@ -901,11 +795,11 @@ const MyAccount: React.FC = () => {
 
             {/* Dynamic Content Grid based on Active Tab */}
             <div className="mt-6 grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
-              
+
               {/* Left/Main Column */}
               <section className="xl:col-span-2 space-y-6">
                 {activeTab === 'personal-info' && (
-                  <PersonalInfoCard 
+                  <PersonalInfoCard
                     fullName={fullName}
                     phoneNumber={phoneNumber}
                     isEditing={isEditingProfile}
@@ -918,15 +812,15 @@ const MyAccount: React.FC = () => {
                 )}
 
                 {activeTab === 'security' && (
-                  <AccountSecurityCard 
-                    onPasswordClick={() => setIsPasswordModalOpen(true)} 
+                  <AccountSecurityCard
+                    onPasswordClick={() => setIsPasswordModalOpen(true)}
                   />
                 )}
 
                 {activeTab === 'sessions' && (
                   <div className="space-y-6">
-                    <ActiveSessionsCard 
-                      onManageClick={() => setIsManageSessionsModalOpen(true)} 
+                    <ActiveSessionsCard
+                      onManageClick={() => setIsManageSessionsModalOpen(true)}
                     />
                     <div className="rounded-xl border border-border bg-card p-5 md:p-6 shadow-sm">
                       <h3 className="text-base font-heading font-semibold text-foreground mb-3">Session History</h3>
@@ -952,7 +846,7 @@ const MyAccount: React.FC = () => {
                 )}
 
                 {activeTab === 'notifications' && (
-                  <NotificationPreferencesCard 
+                  <NotificationPreferencesCard
                     emailAlerts={emailAlerts}
                     setEmailAlerts={setEmailAlerts}
                     smsAlerts={smsAlerts}
@@ -1010,7 +904,7 @@ const MyAccount: React.FC = () => {
                           Current session
                         </Badge>
                       </div>
-                      <button 
+                      <button
                         onClick={() => setIsManageSessionsModalOpen(true)}
                         className="mt-4 min-h-11 w-full rounded-lg border border-border text-sm font-semibold hover:bg-muted transition-colors flex items-center justify-center gap-2"
                       >
@@ -1055,14 +949,14 @@ const MyAccount: React.FC = () => {
       </div>
 
       {/* Modals */}
-      <PasswordModal 
-        isOpen={isPasswordModalOpen} 
-        onClose={() => setIsPasswordModalOpen(false)} 
+      <PasswordModal
+        isOpen={isPasswordModalOpen}
+        onClose={() => setIsPasswordModalOpen(false)}
       />
 
-      <ManageSessionsModal 
-        isOpen={isManageSessionsModalOpen} 
-        onClose={() => setIsManageSessionsModalOpen(false)} 
+      <ManageSessionsModal
+        isOpen={isManageSessionsModalOpen}
+        onClose={() => setIsManageSessionsModalOpen(false)}
       />
     </div>
   );

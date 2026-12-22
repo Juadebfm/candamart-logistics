@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Badge, Select, Input } from '../components/ui';
 import React, { useState } from 'react';
@@ -40,57 +42,7 @@ interface SidebarProps {
   setCurrentTab: (tab: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard', key: 'overview' },
-    { name: 'Orders & Shipments', icon: 'lucide:package', key: 'orders' },
-    { name: 'Delivery Planning', icon: 'lucide:route', key: 'planning' },
-    { name: 'Fleet Management', icon: 'lucide:truck', key: 'fleet' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col justify-between min-h-screen">
-      <div>
-        <div className="flex items-center gap-3 px-2 mb-7">
-          <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-            C
-          </div>
-          <div>
-            <p className="font-heading font-bold text-foreground">CADNA MART</p>
-            <p className="text-xs text-muted-foreground">Logistics Portal</p>
-          </div>
-        </div>
-        <nav className="space-y-1 text-sm">
-          {navItems.map((item) => (
-            <button
-              key={item.key}
-              onClick={() => setCurrentTab(item.key)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-semibold transition-colors ${
-                currentTab === item.key
-                  ? 'bg-secondary text-secondary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          ))}
-        </nav>
-      </div>
-      <div className="p-2 border-t border-border pt-4">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">
-            OO
-          </div>
-          <div className="overflow-hidden">
-            <p className="text-xs font-semibold text-foreground truncate">Oluwaseun O.</p>
-            <p className="text-[10px] text-muted-foreground truncate">Logistics Lead</p>
-          </div>
-        </div>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 interface HeaderProps {
   onSaveDraft: () => void;
@@ -101,7 +53,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ onSaveDraft, onConfirmPlan, isSaving, isConfirming }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div className="text-sm text-muted-foreground">
         Delivery planning <span className="px-2">/</span>
         <span className="font-medium text-foreground">Consolidated shipment builder</span>
@@ -124,7 +76,7 @@ const Header: React.FC<HeaderProps> = ({ onSaveDraft, onConfirmPlan, isSaving, i
           {isConfirming ? 'Reviewing...' : 'Review plan'}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

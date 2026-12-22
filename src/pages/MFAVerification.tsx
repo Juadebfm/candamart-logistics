@@ -37,7 +37,7 @@ const SecurityStateInfo: React.FC<SecurityStateInfoProps> = ({ onSelectDemoState
       <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
         Invalid, expired, and rate-limited challenges return safe guidance without revealing account details. Keyboard entry and paste are supported.
       </p>
-      
+
       {/* Interactive Demo Controller */}
       <div className="mt-4 pt-4 border-t border-border">
         <p className="text-[11px] font-medium text-muted-foreground mb-2">TEST DEMO SCENARIOS:</p>
@@ -241,13 +241,13 @@ const MFAVerification: React.FC = () => {
   // Handle recovery code input (alphanumeric, auto-uppercase, formatted with dash)
   const handleRecoveryCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    
+
     // Format as XXXX-XXXX
     let formatted = val;
     if (val.length > 4) {
       formatted = `${val.slice(0, 4)}-${val.slice(4, 8)}`;
     }
-    
+
     if (val.length <= 8) {
       setRecoveryCode(formatted);
       if (errorMessage) setErrorMessage(null);
@@ -272,7 +272,7 @@ const MFAVerification: React.FC = () => {
 
     setTimeout(() => {
       setIsLoading(false);
-      
+
       if (isRecoveryMode) {
         const cleanRecovery = recoveryCode.replace('-', '');
         if (cleanRecovery === 'RECOVERY8') {
@@ -298,7 +298,7 @@ const MFAVerification: React.FC = () => {
   const handleSelectDemoState = (state: 'success' | 'invalid' | 'expired' | 'rate-limit') => {
     setErrorMessage(null);
     setSuccessMessage(null);
-    
+
     if (state === 'success') {
       setIsRecoveryMode(false);
       setCode('123456');
@@ -334,8 +334,8 @@ const MFAVerification: React.FC = () => {
           <p className="mt-7 text-sm font-semibold text-primary tracking-wider">SECURITY CHECK</p>
           <h1 className="mt-2 text-2xl font-heading font-bold text-foreground">Verify your identity</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {isRecoveryMode 
-              ? 'Enter your emergency recovery code to access your account.' 
+            {isRecoveryMode
+              ? 'Enter your emergency recovery code to access your account.'
               : 'Enter the six-digit code from your authenticator application to continue.'}
           </p>
 
@@ -362,8 +362,8 @@ const MFAVerification: React.FC = () => {
           {/* Support Link */}
           <p className="mt-6 text-xs text-muted-foreground">
             Need assistance?{' '}
-            <button 
-              onClick={handleContactSupport} 
+            <button
+              onClick={handleContactSupport}
               className="text-primary font-semibold hover:underline focus:outline-none"
             >
               Contact support

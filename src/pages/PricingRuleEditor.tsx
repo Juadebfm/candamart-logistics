@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Badge, Input, Select } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
@@ -102,57 +104,11 @@ const Toast: React.FC<ToastProps> = ({ message, type, onClose }) => {
   );
 };
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavigate }) => {
-  const navItems = [
-    { name: 'Zone management', icon: 'lucide:map', key: 'Zone management' },
-    { name: 'Pricing rules', icon: 'lucide:credit-card', key: 'Pricing rules' },
-    { name: 'Rule editor', icon: 'lucide:pencil', key: 'Rule editor' },
-    { name: 'Quote simulator', icon: 'lucide:calculator', key: 'Delivery Quote Simulator' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        {navItems.map((item) => {
-          const isActive = activeNavigation === item.key;
-          return (
-            <button
-              key={item.key}
-              onClick={() => onNavigate(item.key)}
-              className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-4 h-4" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-accent p-4">
-        <p className="text-xs font-semibold text-accent-foreground">UNAPPROVED DRAFT</p>
-        <p className="mt-1 text-xs text-accent-foreground/80">
-          This version cannot be used to activate commercial pricing.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onSave, onSubmit, isSaving, isSubmitting }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div>
         <p className="text-xs text-muted-foreground">Configuration / Pricing rules / PR-LEK-011</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Pricing Rule Editor</h1>
@@ -175,7 +131,7 @@ const Header: React.FC<HeaderProps> = ({ onSave, onSubmit, isSaving, isSubmittin
           {isSubmitting ? 'Submitting...' : 'Submit for approval'}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal as SharedModal } from '../components/ui';
 import { Badge, Textarea, Select, Input } from '../components/ui';
 import React, { useState } from 'react';
@@ -42,60 +44,7 @@ interface SidebarProps {
   onNavClick: (item: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavClick }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Orders & Shipments', icon: 'lucide:package' },
-    { name: 'Route Optimization', icon: 'lucide:map' },
-    { name: 'Dispatch Management', icon: 'lucide:send' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold tracking-tight">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeNavigation === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavClick(item.name)}
-              className={`w-full min-h-11 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground tracking-wider uppercase">
-          Field Status
-        </p>
-        <p className="mt-1 text-lg font-heading font-bold text-secondary-foreground">
-          12 active runs
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Last reported update 10:24
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 // 2. Header Component
 interface HeaderProps {
@@ -112,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({
   onOpenComplete,
 }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between sticky top-0 z-10">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between sticky top-0 z-10">
       <div className="text-sm text-muted-foreground flex items-center gap-2">
         <span className="text-primary font-medium cursor-pointer hover:underline">
           Dispatch board
@@ -147,7 +96,7 @@ const Header: React.FC<HeaderProps> = ({
           Complete dispatch
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -827,52 +776,6 @@ const DispatchDetails: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative">
-      {/* Injecting CSS Variables & Custom Styles */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter,sans-serif;
-          --font-heading: Inter,sans-serif;
-          --font-mono: JetBrains Mono, monospace;
-          --tertiary-foreground: #272727;
-          --destructive-foreground: #FFFFFF;
-          --secondary-text: #787580;
-          --accent-text: #84717C;
-          --destructive-text: #DC2626;
-        }
-        .bg-card { color: var(--card-foreground); }
-        .bg-primary { color: var(--primary-foreground); }
-        .bg-secondary { color: var(--secondary-foreground); }
-        .bg-accent { color: var(--accent-foreground, var(--foreground)); }
-        .bg-destructive { color: var(--destructive-foreground, var(--primary-foreground)); }
-        .text-primary { color: var(--primary-text, var(--primary)); }
-        .text-secondary { color: var(--secondary-text, var(--secondary)); }
-        .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
-        .text-accent { color: var(--accent-text, var(--accent)); }
-        .text-destructive { color: var(--destructive-text, var(--destructive)); }
-        @keyframes dash {
-          to {
-            stroke-dashoffset: -40;
-          }
-        }
-      `}</style>
 
       <div className="flex flex-1">
         {/* Sidebar */}

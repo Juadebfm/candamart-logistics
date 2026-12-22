@@ -75,7 +75,7 @@ const BrandSidebar: React.FC = () => (
           <p className="text-sm opacity-80">Logistics Portal</p>
         </div>
       </div>
-      
+
       <div className="mt-24">
         <div className="h-14 w-14 rounded-xl bg-white/10 text-white flex items-center justify-center backdrop-blur-sm">
           <Icon icon="lucide:link-2-off" className="text-3xl" />
@@ -88,7 +88,7 @@ const BrandSidebar: React.FC = () => (
         </p>
       </div>
     </div>
-    
+
     <p className="text-xs opacity-75 relative z-10">
       Internal operations access · Illustrative prototype
     </p>
@@ -129,23 +129,23 @@ const ExpiredLinkAlert: React.FC<ExpiredLinkAlertProps> = ({
 }) => (
   <div className="w-full max-w-md">
     <MobileHeader />
-    
+
     <div className="h-14 w-14 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100">
       <Icon icon="lucide:circle-alert" className="text-3xl" />
     </div>
-    
+
     <p className="mt-6 text-sm font-semibold text-amber-600 tracking-wider uppercase">
       RECOVERY LINK UNAVAILABLE
     </p>
-    
+
     <h1 className="mt-2 text-2xl font-heading font-bold text-balance text-foreground">
       This reset link is no longer valid
     </h1>
-    
+
     <p className="mt-3 text-sm leading-6 text-muted-foreground">
       Your password reset link may have expired or already been used. Request a new reset link to continue.
     </p>
-    
+
     <SecurityNoticeBox />
 
     <button
@@ -159,24 +159,24 @@ const ExpiredLinkAlert: React.FC<ExpiredLinkAlertProps> = ({
         "Request New Reset Link"
       )}
     </button>
-    
+
     <button
       onClick={onBackToSignIn}
       className="mt-3 min-h-11 w-full rounded-lg border border-border bg-white text-foreground flex items-center justify-center text-sm font-semibold hover:bg-slate-50 transition-all cursor-pointer active:scale-[0.98]"
     >
       Back to Sign In
     </button>
-    
+
     <p className="mt-5 text-center text-sm text-muted-foreground">
       Need help?{" "}
-      <button 
-        onClick={onContactSupport} 
+      <button
+        onClick={onContactSupport}
         className="font-semibold text-primary hover:underline cursor-pointer focus:outline-none"
       >
         Contact support
       </button>
     </p>
-    
+
     <div className="mt-8 flex gap-4 text-xs text-muted-foreground">
       <span>© 2025 CADNA MART</span>
       <span className="hover:underline cursor-pointer">Privacy</span>
@@ -268,38 +268,6 @@ const ResetLinkNoLongerValid: React.FC = () => {
 
   return (
     <LogisticsPortalLayout>
-      {/* Injecting CSS Variables for custom theme compatibility */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-          --font-sans: Inter, sans-serif;
-          --font-heading: Inter, sans-serif;
-        }
-        @keyframes bounce-short {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-4px); }
-        }
-        .animate-bounce-short {
-          animation: bounce-short 2s infinite;
-        }
-      `}</style>
 
       <ExpiredLinkAlert
         onRequestNewLink={handleRequestNewLink}
@@ -322,7 +290,7 @@ const ResetLinkNoLongerValid: React.FC = () => {
                   <p className="text-xs text-muted-foreground">Enter your registered email address</p>
                 </div>
               </div>
-              <button 
+              <button
                 onClick={() => setShowRequestModal(false)}
                 className="text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-slate-100 transition-colors"
               >
@@ -385,7 +353,7 @@ const ResetLinkNoLongerValid: React.FC = () => {
                   <p className="text-xs text-muted-foreground">We typically respond within 15 minutes</p>
                 </div>
               </div>
-              <button 
+              <button
                 onClick={() => setShowSupportModal(false)}
                 className="text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-slate-100 transition-colors"
               >

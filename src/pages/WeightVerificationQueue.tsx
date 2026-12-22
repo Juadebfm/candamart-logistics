@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Input, Badge } from '../components/ui';
 import React, { useState, useEffect } from 'react';
@@ -223,56 +225,11 @@ const REVIEWERS = ['J. Adewale', 'Chiamaka O.', 'Tunde R.', 'Sarah K.'];
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ dueTodayCount }) => {
-  return (
-    <aside className="w-72 shrink-0 border-r border-border bg-card p-4 flex flex-col">
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-
-      <nav className="space-y-6 text-sm">
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">OPERATIONS</p>
-          <button className="w-full min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:bg-secondary/50 rounded-lg transition-colors text-left">
-            <Icon icon="lucide:layout-dashboard" className="text-lg" />
-            Overview
-          </button>
-        </div>
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">RESOURCES</p>
-          <button className="w-full min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:bg-secondary/50 rounded-lg transition-colors text-left">
-            <Icon icon="lucide:scale" className="text-lg" />
-            Weight &amp; Dimensions
-          </button>
-          <button className="w-full min-h-11 rounded-lg bg-secondary text-secondary-foreground px-3 flex items-center gap-3 font-semibold text-left">
-            <Icon icon="lucide:clipboard-check" className="text-lg" />
-            Verification Queue
-          </button>
-        </div>
-      </nav>
-
-      <div className="mt-auto rounded-xl bg-accent p-4">
-        <p className="text-xs font-semibold text-accent-foreground">REVIEW SLA</p>
-        <p className="mt-1 font-heading text-lg font-bold text-accent-foreground">
-          {dueTodayCount} items due today
-        </p>
-        <p className="mt-1 text-xs text-accent-foreground/80">
-          Prioritize heavy and oversized items.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onOpenAssignModal }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-8 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-8 flex items-center justify-between">
       <p className="text-sm text-muted-foreground">
         Resources <span className="px-2">/</span>
         <span className="text-foreground font-medium">Weight Verification Queue</span>
@@ -296,7 +253,7 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onOpenAssi
           Assign reviewer
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion } from '../components/ui';
 import { Input, Badge } from '../components/ui';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -114,53 +116,7 @@ interface DiscrepancyRegisterProps {
 
 // --- HELPER SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavigate }) => {
-  const navItems = [
-    { name: 'Analytics Overview', icon: 'lucide:chart-bar' },
-    { name: 'Consolidation Analytics', icon: 'lucide:layers' },
-    { name: 'Financial Logistics Analytics', icon: 'lucide:credit-card' },
-    { name: 'Pricing Rules', icon: 'lucide:tag' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeNavigation === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigate(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-medium transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name === 'Financial Logistics Analytics' ? 'Financial analytics' : item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-accent p-4 border border-pink-100">
-        <p className="text-xs font-semibold text-accent-foreground tracking-wider">COST PROVENANCE</p>
-        <p className="mt-1 text-xs text-accent-foreground/80 leading-relaxed">
-          Actual records only where captured; remaining values are estimated and visibly labelled.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({
   selectedDateRange,
@@ -200,7 +156,7 @@ const Header: React.FC<HeaderProps> = ({
   const vehicles = ['All vehicles', 'Motorcycle', 'Van', 'Light truck', 'Heavy truck'];
 
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between sticky top-0 z-10">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between sticky top-0 z-10">
       <div>
         <p className="text-xs text-muted-foreground">Reports &amp; analytics / Finance view</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Financial Logistics Analytics</h1>
@@ -330,7 +286,7 @@ const Header: React.FC<HeaderProps> = ({
           {isExporting ? 'Exporting...' : 'Export'}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -346,8 +302,8 @@ const AlertBanner: React.FC = () => (
 const KPICard: React.FC<KPICardProps> = ({ title, value, subtext, subtextColorClass = 'text-muted-foreground', isPrimary = false }) => {
   return (
     <div className={`rounded-xl p-5 transition-all border ${
-      isPrimary 
-        ? 'bg-primary text-primary-foreground border-primary shadow-md' 
+      isPrimary
+        ? 'bg-primary text-primary-foreground border-primary shadow-md'
         : 'bg-card text-foreground border-border hover:border-muted-foreground/30'
     }`}>
       <p className={`text-xs font-semibold tracking-wider ${isPrimary ? 'opacity-80' : 'text-muted-foreground'}`}>
@@ -917,28 +873,6 @@ const FinancialLogisticsAnalytics: React.FC = () => {
       )}
 
       {/* CSS Variables Injection */}
-      <style>{`
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-        }
-      `}</style>
 
       <div className="flex flex-1">
         {/* Sidebar */}

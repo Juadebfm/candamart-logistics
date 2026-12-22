@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Badge, Input, Select } from '../components/ui';
 import React, { useState, useCallback } from 'react';
@@ -76,51 +78,7 @@ interface SidebarProps {
   onNavigate: (nav: string) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activeNavigation, onNavigate }) => {
-  const navItems = [
-    { name: 'Drivers', icon: 'lucide:user' },
-    { name: 'Fleet Management', icon: 'lucide:truck' },
-    { name: 'Capacity Planning', icon: 'lucide:chart-bar' },
-    { name: 'Dispatch Management', icon: 'lucide:send' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold tracking-tight">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeNavigation === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigate(item.name)}
-              className={`w-full min-h-11 px-3 rounded-lg flex items-center gap-3 font-medium transition-colors ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-accent p-4">
-        <p className="text-xs font-semibold text-accent-foreground tracking-wider">FIT-SAFE PLANNING</p>
-        <p className="mt-1 text-sm font-heading font-bold text-foreground">Do not approve on volume alone.</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 // Header Component
 interface HeaderProps {
@@ -131,7 +89,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ onSaveScenario, onOpenReview, isSaving }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div>
         <p className="text-xs text-muted-foreground">Resources / Fleet management</p>
         <h1 className="mt-1 text-2xl font-heading font-bold">Capacity Planning</h1>
@@ -162,7 +120,7 @@ const Header: React.FC<HeaderProps> = ({ onSaveScenario, onOpenReview, isSaving 
           Review assignment
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

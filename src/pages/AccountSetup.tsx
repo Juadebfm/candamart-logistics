@@ -42,18 +42,18 @@ const BrandSidebar: React.FC<BrandSidebarProps> = ({ step }) => {
 
       <div className="my-auto py-12">
         <div className="inline-flex p-3 bg-white/10 rounded-2xl mb-6 backdrop-blur-sm">
-          <Icon 
+          <Icon
             icon={
-              step === 'profile' 
-                ? "lucide:user-check" 
-                : step === 'mfa' 
-                ? "lucide:shield-check" 
+              step === 'profile'
+                ? "lucide:user-check"
+                : step === 'mfa'
+                ? "lucide:shield-check"
                 : "lucide:party-popper"
-            } 
-            className="text-4xl text-white" 
+            }
+            className="text-4xl text-white"
           />
         </div>
-        
+
         {step === 'profile' && (
           <>
             <h1 className="text-3xl font-heading font-bold leading-tight">Your role is ready.</h1>
@@ -195,8 +195,8 @@ const MFASetupStep: React.FC<MFASetupStepProps> = ({ onBack, onVerify }) => {
   return (
     <div className="w-full max-w-md">
       <MobileHeader />
-      
-      <button 
+
+      <button
         onClick={onBack}
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors"
       >
@@ -211,7 +211,7 @@ const MFASetupStep: React.FC<MFASetupStepProps> = ({ onBack, onVerify }) => {
 
       <div className="mt-5 rounded-lg bg-secondary p-3 text-sm flex items-center gap-2">
         <Icon icon="lucide:smartphone" className="text-primary w-4 h-4" />
-        <span className="text-muted-foreground">Device:</span> 
+        <span className="text-muted-foreground">Device:</span>
         <span className="font-semibold">Work iPhone (•••• 9012)</span>
       </div>
 
@@ -262,8 +262,8 @@ const MFASetupStep: React.FC<MFASetupStepProps> = ({ onBack, onVerify }) => {
       </form>
 
       <div className="mt-6 text-center">
-        <button 
-          type="button" 
+        <button
+          type="button"
           onClick={() => alert('A new code has been sent to your device.')}
           className="text-xs text-primary font-semibold hover:underline"
         >
@@ -328,7 +328,7 @@ const AccountSetup: React.FC = () => {
   const [password, setPassword] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
   const [termsAccepted, setTermsAccepted] = useState<boolean>(false);
-  
+
   // UI & Validation States
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [step, setStep] = useState<'profile' | 'mfa' | 'success'>('profile');
@@ -362,7 +362,7 @@ const AccountSetup: React.FC = () => {
 
     if (!firstName.trim()) errors.firstName = 'First name is required';
     if (!lastName.trim()) errors.lastName = 'Last name is required';
-    
+
     // Password validation
     if (!password) {
       errors.password = 'Password is required';
@@ -404,17 +404,17 @@ const AccountSetup: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
       <main className="flex-1 grid md:grid-cols-2">
-        
+
         {/* Left Brand Sidebar */}
         <BrandSidebar step={step} />
 
         {/* Right Form / Onboarding Content Area */}
         <section className="p-6 md:p-12 flex items-center justify-center bg-background">
-          
+
           {step === 'profile' && (
             <div className="w-full max-w-md">
               <MobileHeader />
-              
+
               <h1 className="text-2xl font-heading font-bold text-foreground">Set up your account</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 Complete your profile and create a secure password to get started.
@@ -568,9 +568,9 @@ const AccountSetup: React.FC = () => {
           )}
 
           {step === 'mfa' && (
-            <MFASetupStep 
-              onBack={() => setStep('profile')} 
-              onVerify={() => setStep('success')} 
+            <MFASetupStep
+              onBack={() => setStep('profile')}
+              onVerify={() => setStep('success')}
             />
           )}
 

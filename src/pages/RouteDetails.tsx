@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Badge, Textarea } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
@@ -75,69 +77,7 @@ interface Notification {
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) => {
-  return (
-    <aside className="w-64 shrink-0 border-r border-gray-200 bg-white p-4 flex flex-col justify-between min-h-screen">
-      <div>
-        <div className="flex items-center gap-3 px-2 mb-7">
-          <div className="h-10 w-10 rounded-xl bg-[#5B35F5] text-white flex items-center justify-center font-sans font-bold text-lg">
-            C
-          </div>
-          <div>
-            <p className="font-sans font-bold text-gray-900">CADNA MART</p>
-            <p className="text-xs text-gray-500">Logistics Portal</p>
-          </div>
-        </div>
-        <nav className="space-y-1 text-sm">
-          <button
-            onClick={() => setCurrentTab('Overview')}
-            className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-              currentTab === 'Overview'
-                ? 'bg-[#F6F2FF] text-[#24134F] font-semibold'
-                : 'text-gray-500 hover:bg-gray-50'
-            }`}
-          >
-            <Icon icon="lucide:layout-dashboard" className="w-4 h-4" />
-            Overview
-          </button>
-          <button
-            onClick={() => setCurrentTab('Route Optimization')}
-            className={`w-full min-h-11 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-              currentTab === 'Route Optimization'
-                ? 'bg-[#F6F2FF] text-[#24134F] font-semibold'
-                : 'text-gray-500 hover:bg-gray-50'
-            }`}
-          >
-            <Icon icon="lucide:map" className="w-4 h-4" />
-            Route Optimization
-          </button>
-          <button
-            onClick={() => setCurrentTab('Live Tracking')}
-            className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors ${
-              currentTab === 'Live Tracking'
-                ? 'bg-[#F6F2FF] text-[#24134F] font-semibold'
-                : 'text-gray-500 hover:bg-gray-50'
-            }`}
-          >
-            <Icon icon="lucide:activity" className="w-4 h-4" />
-            Live Tracking
-          </button>
-        </nav>
-      </div>
-      <div className="p-2 border-t border-gray-100 pt-4">
-        <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-700">
-            DS
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-gray-900">Dispatcher Station</p>
-            <p className="text-[10px] text-gray-500">Ikeja Hub #4</p>
-          </div>
-        </div>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({
   onRecalculate,
@@ -147,7 +87,7 @@ const Header: React.FC<HeaderProps> = ({
   routeStatus,
 }) => {
   return (
-    <header className="h-20 border-b border-gray-200 bg-white px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-gray-200 bg-white px-7 flex items-center justify-between">
       <div className="text-sm text-gray-500">
         <span className="text-[#5B35F5] font-medium cursor-pointer hover:underline">Route optimization</span>
         <span className="px-2">/</span>
@@ -182,7 +122,7 @@ const Header: React.FC<HeaderProps> = ({
           {routeStatus.includes('Approved') || routeStatus.includes('Dispatched') ? 'Approved' : 'Approve route'}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -245,10 +185,10 @@ const RouteMap: React.FC<RouteMapProps> = ({ isRecalculating, stops }) => {
             <p className="text-sm font-semibold text-gray-700">Recalculating optimal path...</p>
           </div>
         )}
-        
+
         {/* Simulated Map Background Grid */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#5B35F5_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        
+
         {/* Map Path Lines */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none">
           <path
@@ -335,7 +275,7 @@ const StopTimeline: React.FC<StopTimelineProps> = ({ stops }) => {
               <div className={`absolute -left-[29px] top-0 h-8 w-8 rounded-full flex items-center justify-center font-bold text-sm shadow-sm transition-transform group-hover:scale-110 ${getCircleColor(stop.badgeColor)}`}>
                 {index}
               </div>
-              
+
               <div className="flex-1 pb-2">
                 <div className="flex justify-between items-start">
                   <p className="text-sm font-semibold text-gray-900 group-hover:text-[#5B35F5] transition-colors">
@@ -581,7 +521,7 @@ const RouteDetails: React.FC = () => {
   const handleRecalculate = () => {
     setIsRecalculating(true);
     showNotification('Recalculating optimal route based on live traffic...', 'info');
-    
+
     setTimeout(() => {
       setIsRecalculating(false);
       // Update Maryland ETA to be resolved

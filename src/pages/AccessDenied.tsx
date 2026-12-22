@@ -1,5 +1,5 @@
 import { Input, Select, Textarea } from '../components/ui';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 
 // --- TYPES & INTERFACES ---
@@ -75,8 +75,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, currentRoute, onNavi
           </div>
         </div>
         {/* Close button for mobile drawer */}
-        <button 
-          onClick={onClose} 
+        <button
+          onClick={onClose}
           className="lg:hidden p-1 rounded-lg hover:bg-secondary text-muted-foreground"
           aria-label="Close navigation"
         >
@@ -102,8 +102,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, currentRoute, onNavi
                       onClose();
                     }}
                     className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-                      isActive 
-                        ? 'bg-primary text-primary-foreground font-medium' 
+                      isActive
+                        ? 'bg-primary text-primary-foreground font-medium'
                         : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
                     }`}
                   >
@@ -136,7 +136,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, currentRoute, onNavi
       {isOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           {/* Backdrop */}
-          <div 
+          <div
             className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
             onClick={onClose}
           />
@@ -153,18 +153,18 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, currentRoute, onNavi
 const Header: React.FC<HeaderProps> = ({ onMenuClick, onNavigate }) => {
   return (
     <header className="min-h-20 px-5 md:px-8 border-b border-border bg-card flex items-center justify-between gap-4">
-      <button 
+      <button
         onClick={onMenuClick}
-        className="lg:hidden h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-secondary transition-colors" 
+        className="lg:hidden h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-secondary transition-colors"
         aria-label="Open navigation"
       >
         <Icon icon="lucide:menu" className="text-xl text-foreground" />
       </button>
-      
+
       <div className="ml-auto flex items-center gap-3">
-        <button 
+        <button
           onClick={() => onNavigate('notifications')}
-          className="h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-secondary transition-colors relative" 
+          className="h-11 w-11 rounded-lg border border-border flex items-center justify-center hover:bg-secondary transition-colors relative"
           aria-label="Notifications"
         >
           <Icon icon="lucide:bell" className="text-xl text-foreground" />
@@ -190,7 +190,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate API request
     setTimeout(() => {
       setIsSubmitting(false);
@@ -209,10 +209,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      
+
       {/* Modal Box */}
       <div className="relative bg-card w-full max-w-md rounded-2xl border border-border p-6 shadow-2xl animate-in zoom-in-95 duration-150">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1 rounded-lg hover:bg-secondary text-muted-foreground transition-colors"
         >
@@ -242,8 +242,8 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-foreground mb-1">Subject</label>
-                <Input 
-                  type="text" 
+                <Input
+                  type="text"
                   required
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
@@ -254,7 +254,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-foreground mb-1">Urgency</label>
-                <Select 
+                <Select
                   value={urgency}
                   onChange={(e) => setUrgency(e.target.value)}
                   className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary"
@@ -267,7 +267,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-foreground mb-1">Message / Justification</label>
-                <Textarea 
+                <Textarea
                   required
                   rows={4}
                   value={message}
@@ -278,14 +278,14 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
               </div>
 
               <div className="flex gap-3 pt-2">
-                <button 
+                <button
                   type="button"
                   onClick={onClose}
                   className="flex-1 min-h-10 rounded-lg border border-border text-sm font-semibold hover:bg-secondary transition-colors"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
                   disabled={isSubmitting}
                   className="flex-1 min-h-10 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
@@ -329,50 +329,13 @@ const AccessDenied: React.FC = () => {
     setIsContactModalOpen(true);
   };
 
-  // Inject CSS Variables for Tailwind v4 compatibility and custom styles
-  useEffect(() => {
-    const style = document.createElement('style');
-    style.innerHTML = `
-      :root {
-        --background: #FFFFFF;
-        --foreground: #111827;
-        --primary: #5B35F5;
-        --primary-foreground: #FFFFFF;
-        --secondary: #F6F2FF;
-        --secondary-foreground: #24134F;
-        --tertiary: #16A34A;
-        --muted: #F6F2FF;
-        --muted-foreground: #617188;
-        --accent: #FCE7F3;
-        --accent-foreground: #24134F;
-        --card: #FFFFFF;
-        --card-foreground: #111827;
-        --destructive: #DC2626;
-        --border: #E5E7EB;
-        --input: #E5E7EB;
-        --ring: #5B35F5;
-        --radius: 0.75rem;
-        --font-sans: Inter, sans-serif;
-        --font-heading: Inter, sans-serif;
-      }
-      .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-      .text-primary { color: var(--primary); }
-      .text-secondary { color: var(--secondary-foreground); }
-      .text-destructive { color: var(--destructive); }
-    `;
-    document.head.appendChild(style);
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
-
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative font-sans">
       <div className="flex flex-1">
         {/* Sidebar */}
-        <Sidebar 
-          isOpen={isSidebarOpen} 
-          onClose={() => setIsSidebarOpen(false)} 
+        <Sidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
           currentRoute={currentRoute}
           onNavigate={handleNavigation}
         />
@@ -380,8 +343,8 @@ const AccessDenied: React.FC = () => {
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col">
           {/* Header */}
-          <Header 
-            onMenuClick={toggleSidebar} 
+          <Header
+            onMenuClick={toggleSidebar}
             onNavigate={handleNavigation}
           />
 
@@ -411,12 +374,12 @@ const AccessDenied: React.FC = () => {
 
                 {/* Guidance Cards */}
                 <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                  <GuidanceCard 
+                  <GuidanceCard
                     icon="lucide:shield"
                     title="Your authorized workspace remains available"
                     description="Navigation only exposes the operational areas assigned to your role. Backend authorization remains authoritative."
                   />
-                  <GuidanceCard 
+                  <GuidanceCard
                     icon="lucide:info"
                     title="Restricted action state"
                     description="Use this compact guidance when a role cannot perform a sensitive operational action."
@@ -425,14 +388,14 @@ const AccessDenied: React.FC = () => {
 
                 {/* Action Buttons */}
                 <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
-                  <button 
+                  <button
                     onClick={() => handleNavigation('overview')}
                     className="min-h-11 rounded-lg bg-primary text-primary-foreground px-5 flex items-center justify-center gap-2 text-sm font-semibold shadow-md hover:opacity-90 transition-opacity"
                   >
                     <Icon icon="lucide:layout-dashboard" className="text-lg" />
                     Back to Dashboard
                   </button>
-                  <button 
+                  <button
                     onClick={handleContactAdmin}
                     className="min-h-11 rounded-lg border border-border px-5 text-sm font-semibold hover:bg-secondary transition-colors text-foreground"
                   >
@@ -465,7 +428,7 @@ const AccessDenied: React.FC = () => {
                     <p className="text-sm text-muted-foreground max-w-md mx-auto mt-1">
                       You have successfully navigated to the <strong className="text-foreground capitalize">{currentRoute}</strong> section. In a production environment, this would load live operational data.
                     </p>
-                    <button 
+                    <button
                       onClick={() => handleNavigation('access-denied')}
                       className="mt-5 min-h-10 px-4 rounded-lg bg-destructive text-destructive-foreground text-sm font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-2"
                     >
@@ -481,9 +444,9 @@ const AccessDenied: React.FC = () => {
       </div>
 
       {/* Contact Administrator Modal */}
-      <ContactModal 
-        isOpen={isContactModalOpen} 
-        onClose={() => setIsContactModalOpen(false)} 
+      <ContactModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
       />
     </div>
   );

@@ -1,3 +1,4 @@
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion } from '../components/ui';
 import { Badge, Input, Table } from '../components/ui';
 import React, { useState } from 'react';
@@ -44,56 +45,7 @@ interface PlaceholderViewProps {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate }) => {
-  return (
-    <aside className="w-64 shrink-0 border-r border-[#E5E7EB] bg-white p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-[#5B35F5] text-white flex items-center justify-center font-sans font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-sans font-bold text-[#111827] tracking-wide">CADNA MART</p>
-          <p className="text-xs text-[#6B7280]">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        <button
-          onClick={() => onNavigate('notification-detail')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            currentView === 'notification-detail' || currentView === 'notifications-list'
-              ? 'bg-[#F6F2FF] text-[#5B35F5] font-semibold'
-              : 'text-[#6B7280] hover:bg-gray-50 hover:text-[#111827]'
-          }`}
-        >
-          <Icon icon="lucide:bell" className="w-4 h-4" />
-          Notifications
-        </button>
-        <button
-          onClick={() => onNavigate('settings')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            currentView === 'settings'
-              ? 'bg-[#F6F2FF] text-[#5B35F5] font-semibold'
-              : 'text-[#6B7280] hover:bg-gray-50 hover:text-[#111827]'
-          }`}
-        >
-          <Icon icon="lucide:settings" className="w-4 h-4" />
-          Settings
-        </button>
-      </nav>
-      <div className="border-t border-[#E5E7EB] pt-4 px-2">
-        <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-700">
-            AO
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-[#111827]">Ada Okafor</p>
-            <p className="text-[10px] text-[#6B7280]">Logistics Lead</p>
-          </div>
-        </div>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const NotificationHeader: React.FC<NotificationHeaderProps> = ({
   isAcknowledged,

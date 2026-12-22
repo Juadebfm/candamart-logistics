@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Badge, Select, Input } from '../components/ui';
 import React, { useState } from 'react';
@@ -65,51 +67,11 @@ interface QuietHoursModalProps {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onNavigate }) => {
-  const menuItems = [
-    { name: 'Notification Centre', icon: 'lucide:bell' },
-    { name: 'Logistics Settings', icon: 'lucide:settings' },
-    { name: 'Notification Preferences', icon: 'lucide:mail' },
-    { name: 'Integrations & Audit Logs', icon: 'lucide:layers' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm">
-        {menuItems.map((item) => {
-          const isActive = activeTab === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigate(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 text-left transition-colors ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ isSaving, onSave }) => {
   return (
-    <header className="flex justify-between items-start">
+    <PageHeader className="flex justify-between items-start">
       <div>
         <p className="text-sm text-muted-foreground">Configuration / Notifications</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Notification Preferences</h1>
@@ -134,7 +96,7 @@ const Header: React.FC<HeaderProps> = ({ isSaving, onSave }) => {
           </>
         )}
       </button>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -145,7 +107,7 @@ const PreferenceRow: React.FC<PreferenceRowProps> = ({ preference, onChange }) =
         <p className="font-semibold text-foreground">{preference.alertType}</p>
         <p className="text-xs text-muted-foreground mt-1">{preference.subtext}</p>
       </div>
-      
+
       {/* In-App Channel (Locked to Enabled for critical alerts) */}
       <div className="col-span-2 flex items-center">
         <Badge className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">

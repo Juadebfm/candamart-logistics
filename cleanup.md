@@ -37,10 +37,18 @@ Mark an item `[x]` once it is complete and verified. Add a short dated note bene
 
 ## 2. Establish shared layouts, navigation and components
 
-- [ ] 2.1 Replace the page index in [App.tsx](src/App.tsx) with the agreed application navigation and entry route.
-- [ ] 2.2 Share the sidebar, header and account menu across operational pages. Connect navigation actions to the router.
-- [ ] 2.3 Consolidate repeated form controls, tables, filters, dialogs, status badges and notifications.
-- [ ] 2.4 Centralize theme styles and remove conflicting page overrides. Check layout and keyboard navigation across screen sizes.
+- [x] 2.1 Replace the page index in [App.tsx](src/App.tsx) with the agreed application navigation and entry route.
+  - 2026-12-22 — The user selected Login for `/`. Replaced the 62-link page index with a compact router-based menu using the Design System sidebar groups; the Login demo's Dashboard action now opens Operations Overview. Confirmed all 17 primary links match routes in source; TypeScript and the production build passed. Live layout checking was skipped at the user's request.
+- [x] 2.2a Share the sidebar across operational pages and connect its navigation to the router.
+  - 2026-12-22 — Selected the Design System groups because they cover the operational, configuration, service and insight routes already present. Migrated 48 operational sidebars to one router-based component. Confirmed all 17 primary links match routes; TypeScript and the production build passed.
+- [x] 2.2b Share the header and account menu across operational pages.
+  - 2026-12-22 — The application header now supplies one account menu across operational routes. Migrated 47 page headers to a shared header component while retaining their page-specific actions, and removed 11 duplicate account controls. Checked the remaining operational header source for account menus; TypeScript and the production build passed.
+- [x] 2.3 Consolidate repeated form controls, tables, filters, dialogs, status badges and notifications.
+  - 2026-12-22 — Added shared input, select, textarea, table, badge, notification region and native dialog components; migrated repeated controls across the page set. Source search found no remaining raw input, select, textarea, table or dialog tags in pages. TypeScript and the production build passed.
+- [x] 2.4a Centralize theme styles and remove conflicting page overrides.
+  - 2026-12-22 — Moved shared tokens, colors, opacity variants and animations into [index.css](src/index.css) and [tailwind.config.js](tailwind.config.js). Source search found no page-injected styles or root overrides. TypeScript and the production build passed.
+- [ ] 2.4b Check layout and keyboard navigation across screen sizes.
+  - 2026-12-22 — The user asked to skip further live layout checks. A pass before the navigation changes found horizontal overflow; the current layout remains unverified.
 
 ## 3. Define logistics rules and data relationships
 

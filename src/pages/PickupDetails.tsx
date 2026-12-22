@@ -1,6 +1,8 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Badge, Table, Textarea, Select } from '../components/ui';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 
 // --- TYPES & INTERFACES ---
@@ -71,63 +73,11 @@ interface ConfirmationDrawerProps {
 
 // --- SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) => {
-  const menuItems = [
-    { id: 'overview', label: 'Overview', icon: 'lucide:layout-dashboard' },
-    { id: 'orders', label: 'Orders & Shipments', icon: 'lucide:package' },
-    { id: 'delivery', label: 'Delivery Planning', icon: 'lucide:route' },
-    { id: 'pickup', label: 'Pickup Management', icon: 'lucide:map-pin' },
-    { id: 'tracking', label: 'Live Tracking', icon: 'lucide:activity' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-5 text-sm flex-1">
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground tracking-wider">OPERATIONS</p>
-          <div className="space-y-1">
-            {menuItems.map((item) => {
-              const isActive = currentTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setCurrentTab(item.id)}
-                  className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-                    isActive
-                      ? 'bg-secondary text-secondary-foreground font-semibold'
-                      : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                  }`}
-                >
-                  <Icon icon={item.icon} className="text-lg" />
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">EVIDENCE RULE</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Photo and authorized confirmation required for collection completion.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center gap-5 sticky top-0 z-10">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center gap-5 sticky top-0 z-10">
       <div className="text-sm text-muted-foreground">
         <span className="text-primary font-medium cursor-pointer hover:underline">Pickup management</span>
         <span className="px-2">/</span>
@@ -147,18 +97,8 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
         <Icon icon="lucide:bell" className="text-xl text-foreground" />
         <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-destructive rounded-full"></span>
       </button>
-      <div className="flex items-center gap-2 border-l border-border pl-4">
-        <img
-          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100"
-          alt="Ada Okafor"
-          className="h-9 w-9 rounded-full object-cover"
-        />
-        <div>
-          <p className="text-xs font-semibold text-foreground">Ada Okafor</p>
-          <p className="text-xs text-muted-foreground">Logistics Manager</p>
-        </div>
-      </div>
-    </header>
+
+    </PageHeader>
   );
 };
 
@@ -715,40 +655,6 @@ const PickupDetails: React.FC = () => {
   const handleEditChecklist = () => {
     showToast('Checklist edit mode enabled (Simulated)', 'info');
   };
-
-  // Inject custom CSS variables to guarantee theme colors render correctly
-  useEffect(() => {
-    const style = document.createElement('style');
-    style.innerHTML = `
-      :root {
-        --background: #FFFFFF;
-        --foreground: #111827;
-        --primary: #5B35F5;
-        --primary-foreground: #FFFFFF;
-        --secondary: #F6F2FF;
-        --secondary-foreground: #24134F;
-        --tertiary: #16A34A;
-        --muted: #F6F2FF;
-        --muted-foreground: #617188;
-        --accent: #FCE7F3;
-        --accent-foreground: #24134F;
-        --card: #FFFFFF;
-        --card-foreground: #111827;
-        --destructive: #DC2626;
-        --border: #E5E7EB;
-        --input: #E5E7EB;
-        --ring: #5B35F5;
-        --radius: 0.75rem;
-        --font-sans: Inter,sans-serif;
-        --font-heading: Inter,sans-serif;
-        --font-mono: JetBrains Mono, monospace;
-      }
-    `;
-    document.head.appendChild(style);
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative font-sans">

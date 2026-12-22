@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion } from '../components/ui';
 import { Badge } from '../components/ui';
 import React, { useState } from 'react';
@@ -136,54 +138,11 @@ const MATRIX_ROWS = [
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ currentNavigation, onNavigate }) => {
-  const navItems = [
-    { name: 'Operations Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Orders & Shipments', icon: 'lucide:package' },
-    { name: 'Delivery Planning Workspace', icon: 'lucide:route' },
-    { name: 'Fleet Management', icon: 'lucide:truck' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = currentNavigation === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigate(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-medium transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5 shrink-0" />
-              <span>{item.name}</span>
-            </button>
-          );
-        })}
-      </nav>
-      <div className="pt-4 border-t border-border text-xs text-muted-foreground px-2">
-        <p>v2.4.1-prod</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ isExporting, onExport }) => {
   return (
-    <header className="h-20 border-b border-border px-7 bg-card flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border px-7 bg-card flex items-center justify-between">
       <div className="text-sm text-muted-foreground flex items-center gap-2">
         <span>Delivery planning</span>
         <span className="text-border">/</span>
@@ -211,7 +170,7 @@ const Header: React.FC<HeaderProps> = ({ isExporting, onExport }) => {
           AO
         </div>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -491,35 +450,6 @@ const DeliveryStrategyComparison: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
-      {/* Theme Styles Injection */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        :root {
-          --background: #FFFFFF;
-          --foreground: #111827;
-          --primary: #5B35F5;
-          --primary-foreground: #FFFFFF;
-          --secondary: #F6F2FF;
-          --secondary-foreground: #24134F;
-          --tertiary: #16A34A;
-          --muted: #F6F2FF;
-          --muted-foreground: #617188;
-          --accent: #FCE7F3;
-          --accent-foreground: #24134F;
-          --card: #FFFFFF;
-          --card-foreground: #111827;
-          --destructive: #DC2626;
-          --border: #E5E7EB;
-          --input: #E5E7EB;
-          --ring: #5B35F5;
-          --radius: 0.75rem;
-        }
-        .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-        .text-primary { color: var(--primary); }
-        .text-secondary { color: var(--secondary-foreground); }
-        .text-tertiary { color: var(--tertiary); }
-        .text-accent { color: var(--accent-foreground); }
-        .text-destructive { color: var(--destructive); }
-      `}} />
 
       {/* Toast Notification */}
       {notification && (

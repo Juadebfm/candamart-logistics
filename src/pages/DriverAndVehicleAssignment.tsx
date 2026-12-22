@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Badge, Input, Select } from '../components/ui';
 import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
@@ -191,55 +193,11 @@ const Toast: React.FC<ToastProps> = ({ message, type, onClose }) => {
   );
 };
 
-const Sidebar: React.FC<SidebarProps> = ({ activeLink, onLinkClick }) => {
-  const links = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Orders & Shipments', icon: 'lucide:package' },
-    { name: 'Route Optimization', icon: 'lucide:map' },
-    { name: 'Dispatch Board', icon: 'lucide:send' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-[var(--border)] bg-[var(--card)] p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-[var(--foreground)]">CADNA MART</p>
-          <p className="text-xs text-[var(--muted-foreground)]">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {links.map((link) => {
-          const isActive = activeLink === link.name;
-          return (
-            <button
-              key={link.name}
-              onClick={() => onLinkClick(link.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-medium transition-all text-left ${
-                isActive
-                  ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold'
-                  : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)]'
-              }`}
-            >
-              <Icon icon={link.icon} className="w-5 h-5" />
-              {link.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-[var(--secondary)] p-4">
-        <p className="text-xs font-semibold text-[var(--secondary-foreground)]">ASSIGNMENT SAFETY</p>
-        <p className="mt-1 text-sm font-semibold text-[var(--secondary-foreground)]">Validation required before release</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onSaveDraft, onReviewAssignment, isSaving, isReviewing }) => {
   return (
-    <header className="h-20 border-b border-[var(--border)] bg-[var(--card)] px-7 flex items-center justify-between sticky top-0 z-10">
+    <PageHeader className="h-20 border-b border-[var(--border)] bg-[var(--card)] px-7 flex items-center justify-between sticky top-0 z-10">
       <div className="text-sm text-[var(--muted-foreground)]">
         <span className="text-[var(--primary)] font-medium cursor-pointer hover:underline">Dispatch board</span>
         <span className="px-2">/</span>
@@ -263,7 +221,7 @@ const Header: React.FC<HeaderProps> = ({ onSaveDraft, onReviewAssignment, isSavi
           {isReviewing ? 'Reviewing...' : 'Review assignment'}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -540,37 +498,6 @@ const DriverAndVehicleAssignment: React.FC = () => {
   // Filter criteria states
   const [driverFilter, setDriverFilter] = useState<string>('all');
   const [vehicleFilter, setVehicleFilter] = useState<string>('all');
-
-  // Inject CSS variables to ensure styling matches the design tokens
-  useEffect(() => {
-    const style = document.createElement('style');
-    style.innerHTML = `
-      :root {
-        --background: #FFFFFF;
-        --foreground: #111827;
-        --primary: #5B35F5;
-        --primary-foreground: #FFFFFF;
-        --secondary: #F6F2FF;
-        --secondary-foreground: #24134F;
-        --tertiary: #16A34A;
-        --muted: #F6F2FF;
-        --muted-foreground: #617188;
-        --accent: #FCE7F3;
-        --accent-foreground: #24134F;
-        --card: #FFFFFF;
-        --card-foreground: #111827;
-        --destructive: #DC2626;
-        --border: #E5E7EB;
-        --input: #E5E7EB;
-        --ring: #5B35F5;
-        --radius: 0.75rem;
-      }
-    `;
-    document.head.appendChild(style);
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
 
   // Event Handlers
   const currentDriver = DRIVERS_DATA.find((d) => d.id === selectedDriverId);

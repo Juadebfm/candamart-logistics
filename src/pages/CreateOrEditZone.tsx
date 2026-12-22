@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion } from '../components/ui';
 import { Badge, Input, Select, Textarea } from '../components/ui';
 import React, { useState, useEffect } from 'react';
@@ -68,58 +70,11 @@ interface ToastState {
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const menuItems = [
-    { name: 'Zone management', icon: 'lucide:map', id: 'Zone management' },
-    { name: 'Edit zone', icon: 'lucide:pencil', id: 'Edit zone' },
-    { name: 'Pricing rules', icon: 'lucide:credit-card', id: 'Pricing rules' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-
-      <nav className="space-y-1 text-sm flex-1">
-        {menuItems.map((item) => {
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onTabChange(item.id)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-4 h-4" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="mt-auto rounded-xl bg-accent p-4">
-        <p className="text-xs font-semibold text-accent-foreground">ACTIVATION GATE</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Draft changes do not alter live delivery coverage.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onCancel, onSaveDraft, isSaving }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div>
         <p className="text-xs text-muted-foreground">Configuration / Zones / Draft</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Create or Edit Zone</h1>
@@ -140,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({ onCancel, onSaveDraft, isSaving }) => {
           {isSaving ? 'Saving...' : 'Save draft'}
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

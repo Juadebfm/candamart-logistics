@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 
@@ -28,121 +30,13 @@ interface RouteComparisonTableProps {
   onSelectRoute: (routeId: string) => void;
 }
 
-// --- STYLES INJECTION ---
-const Styles: React.FC = () => (
-  <style>{`
-    :root {
-      --background: #FFFFFF;
-      --foreground: #111827;
-      --primary: #5B35F5;
-      --primary-foreground: #FFFFFF;
-      --secondary: #F6F2FF;
-      --secondary-foreground: #24134F;
-      --tertiary: #16A34A;
-      --muted: #F6F2FF;
-      --muted-foreground: #617188;
-      --accent: #FCE7F3;
-      --accent-foreground: #24134F;
-      --card: #FFFFFF;
-      --card-foreground: #111827;
-      --destructive: #DC2626;
-      --border: #E5E7EB;
-      --input: #E5E7EB;
-      --ring: #5B35F5;
-      --radius: 0.75rem;
-      --font-sans: Inter, sans-serif;
-      --font-heading: Inter, sans-serif;
-      --font-mono: JetBrains Mono, monospace;
-      --shadow-offset-x: 0;
-      --shadow-offset-y: 10;
-      --shadow-blur: 30;
-      --shadow-spread: -8;
-      --shadow-color: rgba(15, 23, 42, 0.12);
-      --tertiary-foreground: #272727;
-      --destructive-foreground: #FFFFFF;
-      --secondary-text: #787580;
-      --accent-text: #84717C;
-      --destructive-text: #DC2626;
-      --info: #2563EB;
-      --info-foreground: #FFFFFF;
-      --warning: #D97706;
-      --warning-foreground: #FFFFFF;
-      --success: #16A34A;
-      --success-foreground: #FFFFFF;
-      --inactive: #617188;
-      --focus-ring: #5B35F5;
-    }
-
-    .bg-card { color: var(--card-foreground); background-color: var(--card); }
-    .bg-primary { color: var(--primary-foreground); background-color: var(--primary); }
-    .bg-secondary { color: var(--secondary-foreground); background-color: var(--secondary); }
-    .bg-accent { color: var(--accent-foreground); background-color: var(--accent); }
-    .bg-destructive { color: var(--destructive-foreground); background-color: var(--destructive); }
-    .bg-muted { background-color: var(--muted); }
-
-    .text-primary { color: var(--primary-text, var(--primary)); }
-    .text-secondary { color: var(--secondary-text, var(--secondary)); }
-    .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
-    .text-accent { color: var(--accent-text, var(--accent)); }
-    .text-destructive { color: var(--destructive-text, var(--destructive)); }
-
-    .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-    .shadow-theme {
-      box-shadow:
-        calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
-        calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-        var(--shadow-color, rgba(15, 23, 42, 0.12));
-    }
-  `}</style>
-);
-
 // --- SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onNavigate }) => {
-  const menuItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Delivery Planning', icon: 'lucide:route' },
-    { name: 'Route Optimization', icon: 'lucide:map' },
-    { name: 'Live Tracking', icon: 'lucide:activity' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {menuItems.map((item) => {
-          const isActive = activeTab === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onNavigate(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-medium transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onExport, onOpenRecommended, isExporting }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div className="text-sm text-muted-foreground">
         <span className="text-primary font-medium cursor-pointer hover:underline">Route optimization</span>
         <span className="px-2">/</span>
@@ -170,7 +64,7 @@ const Header: React.FC<HeaderProps> = ({ onExport, onOpenRecommended, isExportin
           Open recommended route
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -442,7 +336,6 @@ const RouteComparison: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
-      <Styles />
       <div className="flex flex-1">
         {/* Sidebar */}
         <Sidebar activeTab={activeTab} onNavigate={handleNavigation} />

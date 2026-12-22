@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Input, Badge } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
@@ -33,8 +35,6 @@ interface SidebarProps {
 interface HeaderProps {
   globalSearchQuery: string;
   onGlobalSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  isProfileDropdownOpen: boolean;
-  onToggleProfileDropdown: () => void;
 }
 
 interface ShipmentTabsProps {
@@ -268,112 +268,14 @@ const MOCK_SHIPMENTS: Shipment[] = [
 
 // --- SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggle }) => {
-  return (
-    <aside className={`${isCollapsed ? 'w-20' : 'w-72'} shrink-0 border-r border-border bg-card px-4 py-5 flex flex-col transition-all duration-300`}>
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg shadow-md shrink-0">
-          C
-        </div>
-        {!isCollapsed && (
-          <div>
-            <p className="font-heading font-bold tracking-tight text-foreground">CADNA MART</p>
-            <p className="text-xs text-muted-foreground">Logistics Portal</p>
-          </div>
-        )}
-        <button 
-          onClick={onToggle}
-          className="ml-auto h-9 w-9 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
-        >
-          <Icon icon={isCollapsed ? "lucide:panel-left-open" : "lucide:panel-left-close"} className="text-lg" />
-        </button>
-      </div>
-
-      <nav className="space-y-6 text-sm flex-1 overflow-y-auto">
-        <div>
-          {!isCollapsed && <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">OPERATIONS</p>}
-          <div className="space-y-1">
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:layout-dashboard" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Overview</span>}
-            </a>
-            <a href="#" className="min-h-11 rounded-lg bg-secondary text-secondary-foreground px-3 flex items-center gap-3 font-semibold">
-              <Icon icon="lucide:package" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Orders &amp; Shipments</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:calendar" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Delivery Planning</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:map-pin" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Pickup Management</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:route" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Route Optimization</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:send" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Dispatch Management</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:activity" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Live Tracking</span>}
-            </a>
-          </div>
-        </div>
-
-        <div>
-          {!isCollapsed && <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">RESOURCES</p>}
-          <div className="space-y-1 text-muted-foreground">
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:user" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Drivers</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:truck" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Fleet Management</span>}
-            </a>
-          </div>
-        </div>
-
-        <div>
-          {!isCollapsed && <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">SERVICE MANAGEMENT</p>}
-          <div className="space-y-1 text-muted-foreground">
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:circle-alert" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Delivery Exceptions</span>}
-            </a>
-            <a href="#" className="min-h-10 px-3 flex items-center gap-3 hover:text-foreground rounded-lg hover:bg-muted transition-colors">
-              <Icon icon="lucide:refresh-cw" className="text-lg shrink-0" />
-              {!isCollapsed && <span>Returns &amp; Reverse Logistics</span>}
-            </a>
-          </div>
-        </div>
-      </nav>
-
-      {!isCollapsed && (
-        <div className="mt-auto rounded-xl bg-secondary p-4">
-          <p className="text-xs text-secondary-foreground font-semibold">PLANNING WINDOW</p>
-          <p className="font-heading text-lg font-bold text-secondary-foreground mt-1">Closes in 2h 18m</p>
-          <button className="mt-3 text-sm font-semibold text-primary flex items-center gap-1 hover:underline">
-            View capacity <Icon icon="lucide:arrow-right" className="text-base" />
-          </button>
-        </div>
-      )}
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({
   globalSearchQuery,
   onGlobalSearchChange,
-  isProfileDropdownOpen,
-  onToggleProfileDropdown,
 }) => {
   return (
-    <header className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 relative z-10">
+    <PageHeader className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 relative z-10">
       <div className="text-sm text-muted-foreground flex items-center gap-2">
         <span>Operations</span>
         <span className="text-border">/</span>
@@ -400,29 +302,8 @@ const Header: React.FC<HeaderProps> = ({
         <span className="absolute top-2 right-2 h-2 w-2 bg-destructive rounded-full"></span>
       </button>
 
-      <div className="relative">
-        <button 
-          onClick={onToggleProfileDropdown}
-          className="h-11 px-3 rounded-lg border border-border flex items-center gap-2 hover:bg-muted transition-colors"
-        >
-          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ada Okafor" className="h-7 w-7 rounded-full object-cover" />
-          <div className="text-left hidden md:block">
-            <p className="text-xs font-semibold text-foreground">Ada Okafor</p>
-            <p className="text-xs text-muted-foreground">Logistics Manager</p>
-          </div>
-          <Icon icon="lucide:chevron-down" className="text-muted-foreground" />
-        </button>
 
-        {isProfileDropdownOpen && (
-          <div className="absolute right-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-lg py-1 text-sm text-foreground z-50">
-            <a href="#" className="block px-4 py-2 hover:bg-muted">My Profile</a>
-            <a href="#" className="block px-4 py-2 hover:bg-muted">Settings</a>
-            <hr className="border-border my-1" />
-            <a href="#" className="block px-4 py-2 text-destructive hover:bg-muted">Sign Out</a>
-          </div>
-        )}
-      </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -448,8 +329,8 @@ const ShipmentTabs: React.FC<ShipmentTabsProps> = ({ activeTab, onTabChange, cou
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
               className={`pb-4 border-b-2 transition-all font-medium flex items-center gap-1.5 ${
-                isActive 
-                  ? 'border-primary text-primary font-semibold' 
+                isActive
+                  ? 'border-primary text-primary font-semibold'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -505,7 +386,7 @@ const ShipmentFilters: React.FC<ShipmentFiltersProps> = ({
 
         <div className="flex flex-wrap gap-2">
           {/* Date Range Selector */}
-          <button 
+          <button
             onClick={() => {
               const start = prompt("Enter start date (YYYY-MM-DD):", dateRange.start);
               if (start === null) return;
@@ -525,7 +406,7 @@ const ShipmentFilters: React.FC<ShipmentFiltersProps> = ({
 
           {/* Seller Dropdown */}
           <div className="relative">
-            <button 
+            <button
               onClick={() => setIsSellerOpen(!isSellerOpen)}
               className="h-11 px-3 rounded-lg border border-border text-sm flex items-center gap-2 hover:bg-muted transition-colors text-foreground"
             >
@@ -551,7 +432,7 @@ const ShipmentFilters: React.FC<ShipmentFiltersProps> = ({
 
           {/* Zone Dropdown */}
           <div className="relative">
-            <button 
+            <button
               onClick={() => setIsZoneOpen(!isZoneOpen)}
               className="h-11 px-3 rounded-lg border border-border text-sm flex items-center gap-2 hover:bg-muted transition-colors text-foreground"
             >
@@ -577,7 +458,7 @@ const ShipmentFilters: React.FC<ShipmentFiltersProps> = ({
 
           {/* Priority Dropdown */}
           <div className="relative">
-            <button 
+            <button
               onClick={() => setIsPriorityOpen(!isPriorityOpen)}
               className="h-11 px-3 rounded-lg border border-border text-sm flex items-center gap-2 hover:bg-muted transition-colors text-foreground"
             >
@@ -621,8 +502,8 @@ const ShipmentFilters: React.FC<ShipmentFiltersProps> = ({
               key={filter.id}
               onClick={() => onQuickFilterToggle(filter.id)}
               className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                isActive 
-                  ? 'bg-secondary text-secondary-foreground' 
+                isActive
+                  ? 'bg-secondary text-secondary-foreground'
                   : 'bg-muted text-muted-foreground hover:bg-border'
               }`}
             >
@@ -644,23 +525,23 @@ const BulkActionBanner: React.FC<BulkActionBannerProps> = ({
 
   return (
     <div className="mx-5 mt-5 rounded-lg bg-secondary px-4 py-3 flex items-center gap-3 animate-fade-in">
-      <Input 
-        type="checkbox" 
-        checked={true} 
-        readOnly 
-        className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" 
+      <Input
+        type="checkbox"
+        checked={true}
+        readOnly
+        className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
       />
       <p className="text-sm text-secondary-foreground">
         <span className="font-semibold">{selectedCount} shipments selected.</span> All are eligible for the Lekki afternoon consolidation wave.
       </p>
       <div className="ml-auto flex gap-2">
-        <button 
+        <button
           onClick={onBulkPlan}
           className="h-9 rounded-lg bg-primary text-primary-foreground px-3 text-sm font-semibold hover:bg-primary/90 transition-colors"
         >
           Bulk plan
         </button>
-        <button 
+        <button
           onClick={onClearSelection}
           className="h-9 rounded-lg border border-border bg-card px-3 text-sm font-semibold hover:bg-muted transition-colors text-foreground"
         >
@@ -692,11 +573,11 @@ const ShipmentRow: React.FC<ShipmentRowProps> = ({ shipment, isSelected, onSelec
   return (
     <div className="grid grid-cols-12 gap-3 items-center px-5 py-4 text-xs border-t border-border hover:bg-muted/50 transition-colors">
       <span>
-        <Input 
-          type="checkbox" 
+        <Input
+          type="checkbox"
           checked={isSelected}
           onChange={() => onSelect(shipment.id)}
-          className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" 
+          className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
         />
       </span>
       <div>
@@ -720,7 +601,7 @@ const ShipmentRow: React.FC<ShipmentRowProps> = ({ shipment, isSelected, onSelec
         {getStatusBadge(shipment.status)}
       </div>
       <div className="text-right">
-        <button 
+        <button
           onClick={() => alert(`Opening shipment details for ${shipment.id}`)}
           className="text-primary font-semibold hover:underline"
         >
@@ -744,11 +625,11 @@ const ShipmentTable: React.FC<ShipmentTableProps> = ({
       <div className="min-w-[1000px]">
         <div className="grid grid-cols-12 gap-3 bg-muted px-5 py-3 text-xs font-semibold text-muted-foreground">
           <span>
-            <Input 
-              type="checkbox" 
+            <Input
+              type="checkbox"
               checked={allSelected}
               onChange={(e) => onSelectAllShipments(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" 
+              className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
             />
           </span>
           <span>SHIPMENT / ORDER</span>
@@ -799,7 +680,7 @@ const Pagination: React.FC<PaginationProps> = ({
         Showing {totalItems === 0 ? 0 : startItem}–{endItem} of {totalItems} shipments
       </p>
       <div className="flex gap-2">
-        <button 
+        <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
           className="h-9 px-3 rounded-lg border border-border text-sm font-semibold hover:bg-muted disabled:opacity-50 disabled:hover:bg-transparent transition-colors text-foreground"
@@ -811,15 +692,15 @@ const Pagination: React.FC<PaginationProps> = ({
             key={page}
             onClick={() => onPageChange(page)}
             className={`h-9 w-9 rounded-lg text-sm font-semibold transition-colors ${
-              currentPage === page 
-                ? 'bg-primary text-primary-foreground' 
+              currentPage === page
+                ? 'bg-primary text-primary-foreground'
                 : 'border border-border hover:bg-muted text-foreground'
             }`}
           >
             {page}
           </button>
         ))}
-        <button 
+        <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           className="h-9 px-3 rounded-lg border border-border text-sm font-semibold hover:bg-muted disabled:opacity-50 disabled:hover:bg-transparent transition-colors text-foreground"
@@ -852,7 +733,7 @@ const StatusCards: React.FC<StatusCardsProps> = ({ onRetrySync, isSyncing }) => 
           <h2 className="mt-4 text-lg font-heading font-semibold text-foreground">Sync issue</h2>
           <p className="mt-1 text-sm text-muted-foreground">Driver assignment data is delayed for 3 shipments.</p>
         </div>
-        <button 
+        <button
           onClick={onRetrySync}
           disabled={isSyncing}
           className="mt-4 text-sm font-semibold text-primary hover:underline self-start flex items-center gap-1"
@@ -889,7 +770,6 @@ const OrdersShipments: React.FC = () => {
   const [activeQuickFilters, setActiveQuickFilters] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
-  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState<boolean>(false);
 
   // Simulated Async States
   const [isPlanning, setIsPlanning] = useState<boolean>(false);
@@ -975,10 +855,6 @@ const OrdersShipments: React.FC = () => {
 
   const toggleSidebar = () => {
     setIsSidebarCollapsed(!isSidebarCollapsed);
-  };
-
-  const toggleProfileDropdown = () => {
-    setIsProfileDropdownOpen(!isProfileDropdownOpen);
   };
 
   // Filter Logic
@@ -1097,8 +973,6 @@ const OrdersShipments: React.FC = () => {
           <Header
             globalSearchQuery={globalSearchQuery}
             onGlobalSearchChange={handleGlobalSearchChange}
-            isProfileDropdownOpen={isProfileDropdownOpen}
-            onToggleProfileDropdown={toggleProfileDropdown}
           />
 
           {/* Content Body */}
@@ -1113,14 +987,14 @@ const OrdersShipments: React.FC = () => {
                 </p>
               </div>
               <div className="flex gap-3">
-                <button 
+                <button
                   onClick={handleExport}
                   className="min-h-11 px-4 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 hover:bg-muted transition-colors text-foreground"
                 >
                   <Icon icon="lucide:download" className="text-lg" />
                   Export
                 </button>
-                <button 
+                <button
                   onClick={handlePlanEligible}
                   disabled={isPlanning}
                   className="min-h-11 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md flex items-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50"

@@ -5,22 +5,45 @@
 @layer base {
   :root {
         --background: #FFFFFF;
+        --background-rgb: 255 255 255;
         --foreground: #111827;
+        --foreground-rgb: 17 24 39;
         --primary: #5B35F5;
+        --primary-rgb: 91 53 245;
         --primary-foreground: #FFFFFF;
+        --primary-foreground-rgb: 255 255 255;
         --secondary: #F6F2FF;
+        --secondary-rgb: 246 242 255;
         --secondary-foreground: #24134F;
+        --secondary-foreground-rgb: 36 19 79;
         --tertiary: #16A34A;
+        --tertiary-rgb: 22 163 74;
+        --tertiary-foreground: #272727;
+        --tertiary-foreground-rgb: 39 39 39;
         --muted: #F6F2FF;
+        --muted-rgb: 246 242 255;
         --muted-foreground: #617188;
+        --muted-foreground-rgb: 97 113 136;
         --accent: #FCE7F3;
+        --accent-rgb: 252 231 243;
         --accent-foreground: #24134F;
+        --accent-foreground-rgb: 36 19 79;
         --card: #FFFFFF;
+        --card-rgb: 255 255 255;
         --card-foreground: #111827;
+        --card-foreground-rgb: 17 24 39;
+        --popover: #FFFFFF;
+        --popover-rgb: 255 255 255;
+        --popover-foreground: #111827;
+        --popover-foreground-rgb: 17 24 39;
         --destructive: #DC2626;
+        --destructive-rgb: 220 38 38;
         --border: #E5E7EB;
+        --border-rgb: 229 231 235;
         --input: #E5E7EB;
+        --input-rgb: 229 231 235;
         --ring: #5B35F5;
+        --ring-rgb: 91 53 245;
         --radius: 0.75rem;
         --font-sans: Inter,sans-serif;
         --font-heading: Inter,sans-serif;
@@ -30,42 +53,68 @@
         --shadow-blur: 30;
         --shadow-spread: -8;
         --shadow-color: rgba(15, 23, 42, 0.12);
-        --tertiary-foreground: #272727;
         --destructive-foreground: #FFFFFF;
+        --destructive-foreground-rgb: 255 255 255;
         --contrast-exempt: --background,--border,--foreground,--primary,--tertiary;
         --secondary-text: #787580;
         --accent-text: #84717C;
         --destructive-text: #DC2626;
         --info: #2563EB;
+        --info-rgb: 37 99 235;
         --info-foreground: #FFFFFF;
+        --info-foreground-rgb: 255 255 255;
         --warning: #D97706;
+        --warning-rgb: 217 119 6;
         --warning-foreground: #FFFFFF;
+        --warning-foreground-rgb: 255 255 255;
         --success: #16A34A;
+        --success-rgb: 22 163 74;
         --success-foreground: #FFFFFF;
+        --success-foreground-rgb: 255 255 255;
         --inactive: #617188;
+        --inactive-rgb: 97 113 136;
         --focus-ring: #5B35F5;
         }
 
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 263.4 70% 50.4%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 263.4 70% 50.4%;
+    --background: hsl(224 71.4% 4.1%);
+    --background-rgb: 3 7 18;
+    --foreground: hsl(210 20% 98%);
+    --foreground-rgb: 249 250 251;
+    --card: hsl(224 71.4% 4.1%);
+    --card-rgb: 3 7 18;
+    --card-foreground: hsl(210 20% 98%);
+    --card-foreground-rgb: 249 250 251;
+    --popover: hsl(224 71.4% 4.1%);
+    --popover-rgb: 3 7 18;
+    --popover-foreground: hsl(210 20% 98%);
+    --popover-foreground-rgb: 249 250 251;
+    --primary: hsl(263.4 70% 50.4%);
+    --primary-rgb: 109 40 217;
+    --primary-foreground: hsl(210 20% 98%);
+    --primary-foreground-rgb: 249 250 251;
+    --secondary: hsl(215 27.9% 16.9%);
+    --secondary-rgb: 31 41 55;
+    --secondary-foreground: hsl(210 20% 98%);
+    --secondary-foreground-rgb: 249 250 251;
+    --muted: hsl(215 27.9% 16.9%);
+    --muted-rgb: 31 41 55;
+    --muted-foreground: hsl(217.9 10.6% 64.9%);
+    --muted-foreground-rgb: 156 163 175;
+    --accent: hsl(215 27.9% 16.9%);
+    --accent-rgb: 31 41 55;
+    --accent-foreground: hsl(210 20% 98%);
+    --accent-foreground-rgb: 249 250 251;
+    --destructive: hsl(0 62.8% 30.6%);
+    --destructive-rgb: 127 29 29;
+    --destructive-foreground: hsl(210 20% 98%);
+    --destructive-foreground-rgb: 249 250 251;
+    --border: hsl(215 27.9% 16.9%);
+    --border-rgb: 31 41 55;
+    --input: hsl(215 27.9% 16.9%);
+    --input-rgb: 31 41 55;
+    --ring: hsl(263.4 70% 50.4%);
+    --ring-rgb: 109 40 217;
   }
 }
 
@@ -83,6 +132,34 @@
     min-height: 100vh;
   }
 }
+
+@layer components {
+  /* Surface colors also provide readable text when no explicit text utility is set. */
+  .bg-card { color: var(--card-foreground); }
+  .bg-popover { color: var(--popover-foreground); }
+  .bg-primary { color: var(--primary-foreground); }
+  .bg-secondary { color: var(--secondary-foreground); }
+  .bg-tertiary { color: var(--tertiary-foreground); }
+  .bg-accent { color: var(--accent-foreground); }
+  .bg-destructive { color: var(--destructive-foreground); }
+}
+
+.brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.shadow-theme {
+  box-shadow: calc(var(--shadow-offset-x) * 1px) calc(var(--shadow-offset-y) * 1px)
+    calc(var(--shadow-blur) * 1px) calc(var(--shadow-spread) * 1px) var(--shadow-color);
+}
+
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bounce-short { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+.animate-scale-up { animation: scaleUp 0.2s ease-out forwards; }
+.animate-bounce-short { animation: bounce-short 2s infinite; }
 
 .shared-modal {
   border: 0;

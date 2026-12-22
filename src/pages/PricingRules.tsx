@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Input, Badge, Select } from '../components/ui';
 import React, { useState, useEffect } from 'react';
@@ -72,66 +74,11 @@ interface SimulatorModalProps {
 
 // --- HELPER SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) => {
-  return (
-    <aside className="w-64 shrink-0 border-r border-gray-200 bg-white p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-[#5B35F5] text-white flex items-center justify-center font-sans font-bold text-lg">
-          C
-        </div>
-        <div>
-          <p className="font-sans font-bold text-gray-900 tracking-tight">CADNA MART</p>
-          <p className="text-xs text-gray-500">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        <button
-          onClick={() => onViewChange('zone-management')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            currentView === 'zone-management'
-              ? 'bg-[#F6F2FF] text-[#24134F] font-semibold'
-              : 'text-gray-600 hover:bg-gray-50'
-          }`}
-        >
-          <Icon icon="lucide:map" className="w-4 h-4" />
-          Zone management
-        </button>
-        <button
-          onClick={() => onViewChange('pricing-rules')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            currentView === 'pricing-rules'
-              ? 'bg-[#F6F2FF] text-[#24134F] font-semibold'
-              : 'text-gray-600 hover:bg-gray-50'
-          }`}
-        >
-          <Icon icon="lucide:credit-card" className="w-4 h-4" />
-          Pricing rules
-        </button>
-        <button
-          onClick={() => onViewChange('quote-simulator')}
-          className={`w-full min-h-10 px-3 flex items-center gap-3 rounded-lg transition-colors text-left ${
-            currentView === 'quote-simulator'
-              ? 'bg-[#F6F2FF] text-[#24134F] font-semibold'
-              : 'text-gray-600 hover:bg-gray-50'
-          }`}
-        >
-          <Icon icon="lucide:calculator" className="w-4 h-4" />
-          Quote simulator
-        </button>
-      </nav>
-      <div className="mt-auto rounded-xl bg-[#FCE7F3] p-4">
-        <p className="text-xs font-semibold text-[#24134F]">COMMERCIAL SAFEGUARD</p>
-        <p className="mt-1 text-xs text-[#24134F]/80">
-          All listed rates are illustrative, unapproved tariffs.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onSimulateClick, onCreateClick }) => {
   return (
-    <header className="h-20 border-b border-gray-200 bg-white px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-gray-200 bg-white px-7 flex items-center justify-between">
       <div>
         <p className="text-xs text-gray-500">Configuration / Delivery pricing</p>
         <h1 className="mt-1 text-2xl font-sans font-bold text-gray-900">Pricing Rules</h1>
@@ -152,7 +99,7 @@ const Header: React.FC<HeaderProps> = ({ onSimulateClick, onCreateClick }) => {
           Create pricing rule
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

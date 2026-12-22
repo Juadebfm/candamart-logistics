@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Badge, Input, Select } from '../components/ui';
 import React, { useState } from 'react';
@@ -66,57 +68,11 @@ interface CreateZoneModalProps {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard' },
-    { name: 'Delivery planning', icon: 'lucide:route' },
-    { name: 'Zones & pricing', icon: 'lucide:map' },
-    { name: 'Dispatch management', icon: 'lucide:send' },
-  ];
-
-  return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-7">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-1 text-sm flex-1">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.name;
-          return (
-            <button
-              key={item.name}
-              onClick={() => onTabChange(item.name)}
-              className={`w-full min-h-11 rounded-lg px-3 flex items-center gap-3 font-medium transition-colors text-left ${
-                isActive
-                  ? 'bg-secondary text-secondary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
-            >
-              <Icon icon={item.icon} className="w-5 h-5" />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">CONFIGURATION CONTROL</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Zone changes require an operational review before activation.
-        </p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onExport, onCreateClick, isExporting }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-7 flex items-center justify-between">
       <div>
         <p className="text-xs text-muted-foreground">Configuration / Delivery coverage</p>
         <h1 className="mt-1 text-2xl font-heading font-bold text-foreground">Zone Management</h1>
@@ -147,7 +103,7 @@ const Header: React.FC<HeaderProps> = ({ onExport, onCreateClick, isExporting })
           Create zone
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 

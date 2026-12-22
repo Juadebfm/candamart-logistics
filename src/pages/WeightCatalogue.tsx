@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { Modal, NotificationRegion } from '../components/ui';
 import { Input, Select } from '../components/ui';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -34,7 +36,6 @@ interface HeaderProps {
   globalSearchQuery: string;
   onGlobalSearchChange: (query: string) => void;
   onNotificationClick: () => void;
-  onProfileClick: () => void;
 }
 
 interface StatCardProps {
@@ -217,129 +218,16 @@ const ALL_FLAGS = ['Heavy items', 'Oversized', 'Fragile', 'Special handling'];
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const ThemeStyles: React.FC = () => (
-  <style dangerouslySetInnerHTML={{ __html: `
-    :root {
-      --background: #FFFFFF;
-      --foreground: #111827;
-      --primary: #5B35F5;
-      --primary-foreground: #FFFFFF;
-      --secondary: #F6F2FF;
-      --secondary-foreground: #24134F;
-      --tertiary: #16A34A;
-      --muted: #F6F2FF;
-      --muted-foreground: #617188;
-      --accent: #FCE7F3;
-      --accent-foreground: #24134F;
-      --card: #FFFFFF;
-      --card-foreground: #111827;
-      --destructive: #DC2626;
-      --border: #E5E7EB;
-      --input: #E5E7EB;
-      --ring: #5B35F5;
-      --radius: 0.75rem;
-      --font-sans: Inter,sans-serif;
-      --font-heading: Inter,sans-serif;
-      --font-mono: JetBrains Mono, monospace;
-      --shadow-offset-x: 0;
-      --shadow-offset-y: 10;
-      --shadow-blur: 30;
-      --shadow-spread: -8;
-      --shadow-color: rgba(15, 23, 42, 0.12);
-      --tertiary-foreground: #FFFFFF;
-      --destructive-foreground: #FFFFFF;
-      --secondary-text: #787580;
-      --accent-text: #84717C;
-      --destructive-text: #DC2626;
-    }
-    .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
-    .shadow-theme {
-      box-shadow:
-        calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
-        calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
-        var(--shadow-color, rgba(15, 23, 42, 0.12));
-    }
-    .bg-card { color: var(--card-foreground); background-color: var(--card); }
-    .bg-secondary { color: var(--secondary-foreground); background-color: var(--secondary); }
-    .bg-primary { color: var(--primary-foreground); background-color: var(--primary); }
-    .bg-accent { color: var(--accent-foreground); background-color: var(--accent); }
-    .bg-muted { color: var(--muted-foreground); background-color: var(--muted); }
-    .border-border { border-color: var(--border); }
-    .text-muted-foreground { color: var(--muted-foreground); }
-    .text-primary { color: var(--primary); }
-    .text-secondary { color: var(--secondary-text); }
-    .text-tertiary { color: var(--tertiary); }
-    .text-accent { color: var(--accent-text); }
-    .text-destructive { color: var(--destructive-text); }
-  `}} />
-);
 
-const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
-  const navItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard', group: 'OPERATIONS' },
-    { name: 'Orders & Shipments', icon: 'lucide:package', group: 'OPERATIONS' },
-    { name: 'Fleet Management', icon: 'lucide:truck', group: 'RESOURCES' },
-    { name: 'Weight & Dimensions', icon: 'lucide:scale', group: 'RESOURCES' },
-  ];
-
-  return (
-    <aside className="w-72 shrink-0 border-r border-border bg-card p-4 flex flex-col min-h-screen">
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-
-      <nav className="space-y-6 text-sm flex-1">
-        {['OPERATIONS', 'RESOURCES'].map((group) => (
-          <div key={group}>
-            <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">{group}</p>
-            <div className="space-y-1">
-              {navItems
-                .filter((item) => item.group === group)
-                .map((item) => {
-                  const isActive = activeTab === item.name;
-                  return (
-                    <button
-                      key={item.name}
-                      onClick={() => onTabChange(item.name)}
-                      className={`w-full min-h-11 px-3 rounded-lg flex items-center gap-3 text-left transition-colors ${
-                        isActive
-                          ? 'bg-secondary text-secondary-foreground font-semibold'
-                          : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                      }`}
-                    >
-                      <Icon icon={item.icon} className="text-lg" />
-                      {item.name}
-                    </button>
-                  );
-                })}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      <div className="mt-auto rounded-xl bg-secondary p-4">
-        <p className="text-xs font-semibold text-secondary-foreground">DATA QUALITY</p>
-        <p className="mt-1 font-heading text-lg font-bold text-secondary-foreground">92% catalogue coverage</p>
-        <p className="mt-1 text-xs text-muted-foreground">Illustrative data requires source review.</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({
   globalSearchQuery,
   onGlobalSearchChange,
   onNotificationClick,
-  onProfileClick,
 }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-8 flex items-center gap-5">
+    <PageHeader className="h-20 border-b border-border bg-card px-8 flex items-center gap-5">
       <p className="text-sm text-muted-foreground">
         Resources <span className="px-2">/</span>
         <span className="text-foreground font-medium">Weight & Dimensions</span>
@@ -364,16 +252,8 @@ const Header: React.FC<HeaderProps> = ({
         <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-destructive rounded-full"></span>
       </button>
 
-      <button
-        onClick={onProfileClick}
-        className="h-11 px-3 border border-border rounded-lg flex items-center gap-2 hover:bg-muted/50 transition-colors"
-      >
-        <div className="h-7 w-7 rounded-full bg-accent flex items-center justify-center text-xs font-bold text-accent-foreground">
-          AO
-        </div>
-        <span className="text-xs font-semibold text-foreground">Ada Okafor</span>
-      </button>
-    </header>
+
+    </PageHeader>
   );
 };
 
@@ -985,7 +865,6 @@ const WeightCatalogue: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
-      <ThemeStyles />
 
       {/* Toast Notification */}
       {toastMessage && (
@@ -1005,7 +884,6 @@ const WeightCatalogue: React.FC = () => {
             globalSearchQuery={globalSearchQuery}
             onGlobalSearchChange={handleGlobalSearch}
             onNotificationClick={() => showToast('No new notifications')}
-            onProfileClick={() => showToast('Profile settings coming soon')}
           />
 
           <div className="p-8 max-w-[1440px]">

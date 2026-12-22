@@ -1,5 +1,5 @@
 import { Input } from '../components/ui';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 
 // --- Interfaces ---
@@ -198,37 +198,6 @@ const RecoveryCodes: React.FC = () => {
   const [isVerifying, setIsVerifying] = useState<boolean>(false);
   const [verificationResult, setVerificationResult] = useState<{ success: boolean; message: string } | null>(null);
   const [isContinuing, setIsContinuing] = useState<boolean>(false);
-
-  // Inject custom CSS variables to match the original design tokens
-  useEffect(() => {
-    const style = document.createElement('style');
-    style.innerHTML = `
-      :root {
-        --background: #FFFFFF;
-        --foreground: #111827;
-        --primary: #5B35F5;
-        --primary-foreground: #FFFFFF;
-        --secondary: #F6F2FF;
-        --secondary-foreground: #24134F;
-        --tertiary: #16A34A;
-        --muted: #F6F2FF;
-        --muted-foreground: #617188;
-        --accent: #FCE7F3;
-        --accent-foreground: #24134F;
-        --card: #FFFFFF;
-        --card-foreground: #111827;
-        --destructive: #DC2626;
-        --border: #E5E7EB;
-        --input: #E5E7EB;
-        --ring: #5B35F5;
-        --radius: 0.75rem;
-      }
-    `;
-    document.head.appendChild(style);
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
 
   const handleCopyCodes = () => {
     navigator.clipboard.writeText(codes.join('\n'))

@@ -36,57 +36,6 @@ interface RecoveryFormProps {
 // HELPER SUB-COMPONENTS
 // ==========================================
 
-const ThemeStyles: React.FC = () => (
-  <style>{`
-    :root {
-      --background: #FFFFFF;
-      --foreground: #111827;
-      --primary: #5B35F5;
-      --primary-foreground: #FFFFFF;
-      --secondary: #F6F2FF;
-      --secondary-foreground: #24134F;
-      --tertiary: #16A34A;
-      --muted: #F6F2FF;
-      --muted-foreground: #617188;
-      --accent: #FCE7F3;
-      --accent-foreground: #24134F;
-      --card: #FFFFFF;
-      --card-foreground: #111827;
-      --destructive: #DC2626;
-      --border: #E5E7EB;
-      --input: #E5E7EB;
-      --ring: #5B35F5;
-      --radius: 0.75rem;
-      --font-sans: Inter, sans-serif;
-      --font-heading: Inter, sans-serif;
-      --font-mono: JetBrains Mono, monospace;
-      --shadow-offset-x: 0;
-      --shadow-offset-y: 10;
-      --shadow-blur: 30;
-      --shadow-spread: -8;
-      --shadow-color: rgba(15, 23, 42, 0.12);
-      --tertiary-foreground: #272727;
-      --destructive-foreground: #FFFFFF;
-      --secondary-text: #787580;
-      --accent-text: #84717C;
-      --destructive-text: #DC2626;
-      --info: #2563EB;
-      --info-foreground: #FFFFFF;
-      --warning: #D97706;
-      --warning-foreground: #FFFFFF;
-      --success: #16A34A;
-      --success-foreground: #FFFFFF;
-      --inactive: #617188;
-      --focus-ring: #5B35F5;
-    }
-    .bg-card { color: var(--card-foreground); background-color: var(--card); }
-    .bg-primary { color: var(--primary-foreground); background-color: var(--primary); }
-    .bg-secondary { color: var(--secondary-foreground); background-color: var(--secondary); }
-    .text-primary { color: var(--primary-text, var(--primary)); }
-    .text-secondary { color: var(--secondary-text, var(--secondary)); }
-    .text-destructive { color: var(--destructive-text, var(--destructive)); }
-  `}</style>
-);
 
 const BrandPanel: React.FC = () => {
   return (
@@ -334,7 +283,6 @@ const ForgotPassword: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans antialiased">
-      <ThemeStyles />
       <main className="flex-1 grid md:grid-cols-2">
         {/* Left Panel - Brand Showcase */}
         <BrandPanel />

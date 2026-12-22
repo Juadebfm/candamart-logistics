@@ -146,7 +146,7 @@ const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) => {
   return (
     <Modal onClose={onClose} label="Inquiry Submitted">
       <div className="bg-card w-full max-w-md rounded-xl border border-border p-6 shadow-xl relative">
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Close modal"

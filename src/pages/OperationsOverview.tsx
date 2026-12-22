@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Table, Select } from '../components/ui';
 import React, { useState, useEffect, useRef } from 'react';
@@ -40,8 +42,6 @@ interface HeaderProps {
   searchRef: React.RefObject<HTMLInputElement | null>;
   notificationsOpen: boolean;
   onToggleNotifications: () => void;
-  userMenuOpen: boolean;
-  onToggleUserMenu: () => void;
   notifications: Array<{ id: number; text: string; time: string; unread: boolean }>;
   onMarkAllRead: () => void;
 }
@@ -88,92 +88,7 @@ interface LiveFleetMapProps {
 
 // --- HELPER SUB-COMPONENTS ---
 
-const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle, activeTab, setActiveTab }) => {
-  const menuItems = [
-    { name: 'Overview', icon: 'lucide:layout-dashboard', section: 'OPERATIONS' },
-    { name: 'Orders & Shipments', icon: 'lucide:package', section: 'OPERATIONS' },
-    { name: 'Delivery Planning', icon: 'lucide:calendar', section: 'OPERATIONS' },
-    { name: 'Pickup Management', icon: 'lucide:map-pin', section: 'OPERATIONS' },
-    { name: 'Route Optimization', icon: 'lucide:route', section: 'OPERATIONS' },
-    { name: 'Dispatch Management', icon: 'lucide:send', section: 'OPERATIONS' },
-    { name: 'Live Tracking', icon: 'lucide:activity', section: 'OPERATIONS' },
-    { name: 'Drivers', icon: 'lucide:user', section: 'RESOURCES' },
-    { name: 'Fleet Management', icon: 'lucide:truck', section: 'RESOURCES' },
-    { name: 'Weight & Dimensions', icon: 'lucide:scale', section: 'RESOURCES' },
-    { name: 'Reports & Analytics', icon: 'lucide:chart-bar', section: 'INSIGHTS' },
-    { name: 'Design system', icon: 'lucide:settings', section: 'INSIGHTS' },
-  ];
-
-  const sections = ['OPERATIONS', 'RESOURCES', 'INSIGHTS'];
-
-  return (
-    <aside className={`${collapsed ? 'w-20' : 'w-72'} shrink-0 border-r border-border bg-card px-4 py-5 flex flex-col transition-all duration-300 ease-in-out`}>
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold text-lg shadow-md shrink-0">
-          C
-        </div>
-        {!collapsed && (
-          <div className="transition-opacity duration-200">
-            <p className="font-heading font-bold tracking-tight text-foreground">CADNA MART</p>
-            <p className="text-xs text-muted-foreground">Logistics Portal</p>
-          </div>
-        )}
-        <button 
-          onClick={onToggle}
-          className="ml-auto h-9 w-9 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-          title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-        >
-          <Icon icon={collapsed ? "lucide:panel-left-open" : "lucide:panel-left-close"} className="text-lg" />
-        </button>
-      </div>
-
-      <nav className="space-y-6 text-sm flex-1 overflow-y-auto pr-1">
-        {sections.map((section) => {
-          const sectionItems = menuItems.filter(item => item.section === section);
-          return (
-            <div key={section}>
-              {!collapsed && (
-                <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">
-                  {section}
-                </p>
-              )}
-              <div className="space-y-1">
-                {sectionItems.map((item) => {
-                  const isActive = activeTab === item.name;
-                  return (
-                    <button
-                      key={item.name}
-                      onClick={() => setActiveTab(item.name)}
-                      className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 font-medium transition-all ${
-                        isActive 
-                          ? 'bg-secondary text-secondary-foreground font-semibold' 
-                          : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
-                      }`}
-                      title={collapsed ? item.name : undefined}
-                    >
-                      <Icon icon={item.icon} className="text-lg shrink-0" />
-                      {!collapsed && <span className="truncate">{item.name}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </nav>
-
-      {!collapsed && (
-        <div className="mt-auto rounded-xl bg-secondary p-4 transition-all duration-200">
-          <p className="text-xs text-muted-foreground">TODAY'S DISPATCH WINDOW</p>
-          <p className="font-heading text-lg font-bold mt-1 text-foreground">12:00 – 18:00 WAT</p>
-          <button className="mt-3 text-sm font-semibold text-primary flex items-center gap-1 hover:gap-2 transition-all">
-            Manage capacity <Icon icon="lucide:arrow-right" className="text-base" />
-          </button>
-        </div>
-      )}
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({
   searchQuery,
@@ -181,15 +96,13 @@ const Header: React.FC<HeaderProps> = ({
   searchRef,
   notificationsOpen,
   onToggleNotifications,
-  userMenuOpen,
-  onToggleUserMenu,
   notifications,
   onMarkAllRead
 }) => {
   const unreadCount = notifications.filter(n => n.unread).length;
 
   return (
-    <header className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 relative z-30">
+    <PageHeader className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 relative z-30">
       <div className="text-sm text-muted-foreground">
         <span>Operations</span>
         <span className="px-2">/</span>
@@ -215,7 +128,7 @@ const Header: React.FC<HeaderProps> = ({
 
       {/* Notifications Dropdown */}
       <div className="relative">
-        <button 
+        <button
           onClick={onToggleNotifications}
           className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors relative"
         >
@@ -254,39 +167,8 @@ const Header: React.FC<HeaderProps> = ({
         )}
       </div>
 
-      {/* User Profile Dropdown */}
-      <div className="relative">
-        <button 
-          onClick={onToggleUserMenu}
-          className="h-11 px-3 rounded-lg border border-border flex items-center gap-2 hover:bg-secondary transition-colors"
-        >
-          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ada Okafor" className="h-7 w-7 rounded-full object-cover" />
-          <div className="text-left hidden md:block">
-            <p className="text-xs font-semibold">Ada Okafor</p>
-            <p className="text-xs text-muted-foreground">Logistics Manager</p>
-          </div>
-          <Icon icon="lucide:chevron-down" className="text-muted-foreground" />
-        </button>
 
-        {userMenuOpen && (
-          <div className="absolute right-0 mt-2 w-48 rounded-xl border border-border bg-card shadow-theme py-1 z-50">
-            <div className="px-4 py-2 border-b border-border md:hidden">
-              <p className="text-xs font-semibold">Ada Okafor</p>
-              <p className="text-[10px] text-muted-foreground">Logistics Manager</p>
-            </div>
-            <button className="w-full text-left px-4 py-2 text-xs hover:bg-secondary text-foreground flex items-center gap-2">
-              <Icon icon="lucide:user" /> Profile Settings
-            </button>
-            <button className="w-full text-left px-4 py-2 text-xs hover:bg-secondary text-foreground flex items-center gap-2">
-              <Icon icon="lucide:shield" /> Security
-            </button>
-            <button className="w-full text-left px-4 py-2 text-xs hover:bg-secondary text-destructive flex items-center gap-2 border-t border-border">
-              <Icon icon="lucide:log-out" /> Log Out
-            </button>
-          </div>
-        )}
-      </div>
-    </header>
+    </PageHeader>
   );
 };
 
@@ -386,7 +268,7 @@ const ShipmentHealth: React.FC<ShipmentHealthProps> = ({
           <p className="mt-1 text-sm text-muted-foreground">Live status distribution for active consolidated orders.</p>
         </div>
         <div className="relative">
-          <button 
+          <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
             className="h-9 px-3 rounded-lg border border-border text-sm font-semibold flex items-center gap-1 hover:bg-secondary transition-colors"
           >
@@ -493,7 +375,7 @@ const ActionQueue: React.FC<ActionQueueProps> = ({ onViewAll, onResolveAction })
                   }`}>
                     {action.type}
                   </span>
-                  <button 
+                  <button
                     onClick={() => handleResolve(action.id, action.title)}
                     className="opacity-0 group-hover:opacity-100 text-xs text-primary hover:underline font-medium transition-opacity"
                   >
@@ -506,7 +388,7 @@ const ActionQueue: React.FC<ActionQueueProps> = ({ onViewAll, onResolveAction })
         </div>
       </div>
       {actions.length > 0 && (
-        <button 
+        <button
           onClick={onViewAll}
           className="w-full mt-4 py-2.5 border border-border rounded-lg text-xs font-semibold text-foreground hover:bg-secondary transition-colors"
         >
@@ -536,7 +418,7 @@ const DispatchBoard: React.FC<DispatchBoardProps> = ({
 
   const filteredDispatches = dispatches.filter(item => {
     const matchesZone = selectedZone === "All Zones" || item.zone === selectedZone;
-    const matchesSearch = searchQuery === "" || 
+    const matchesSearch = searchQuery === "" ||
       item.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.zone.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.vehicle.toLowerCase().includes(searchQuery.toLowerCase());
@@ -567,7 +449,7 @@ const DispatchBoard: React.FC<DispatchBoardProps> = ({
             <p className="mt-1 text-sm text-muted-foreground">Next departures requiring confirmed handover.</p>
           </div>
           <div className="relative">
-            <button 
+            <button
               onClick={onToggleFilter}
               className={`h-9 px-3 rounded-lg border border-border text-sm font-semibold flex gap-2 items-center hover:bg-secondary transition-colors ${filterOpen ? 'bg-secondary' : ''}`}
             >
@@ -627,14 +509,14 @@ const DispatchBoard: React.FC<DispatchBoardProps> = ({
                     <td className="px-6 py-4 text-sm">
                       <p className="font-medium text-foreground">{item.load}%</p>
                       <div className="mt-2 h-1.5 w-24 rounded-full bg-muted overflow-hidden">
-                        <div 
-                          className={`h-full rounded-full ${item.load > 90 ? 'bg-destructive' : 'bg-primary'}`} 
+                        <div
+                          className={`h-full rounded-full ${item.load > 90 ? 'bg-destructive' : 'bg-primary'}`}
                           style={{ width: `${item.load}%` }}
                         ></div>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm">
-                      <button 
+                      <button
                         onClick={() => handleStatusCycle(item.id)}
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer hover:opacity-80 transition-opacity ${item.statusClass}`}
                         title="Click to cycle status"
@@ -670,7 +552,7 @@ const LiveFleetMap: React.FC<LiveFleetMapProps> = ({ onExpand }) => {
       { x: 'right-[40%]', y: 'top-[40%]' },
       { x: 'right-[30%]', y: 'top-[50%]' }
     ];
-    
+
     setVehicles(prev => prev.map((v) => {
       const randomPos = positions[Math.floor(Math.random() * positions.length)];
       return { ...v, x: randomPos.x, y: randomPos.y };
@@ -685,14 +567,14 @@ const LiveFleetMap: React.FC<LiveFleetMapProps> = ({ onExpand }) => {
           <p className="mt-1 text-sm text-muted-foreground">22 vehicles reporting.</p>
         </div>
         <div className="flex gap-2">
-          <button 
+          <button
             onClick={handleRefresh}
             className="h-9 w-9 rounded-lg border border-border flex items-center justify-center hover:bg-secondary transition-colors text-muted-foreground"
             title="Refresh positions"
           >
             <Icon icon="lucide:refresh-cw" className="text-lg" />
           </button>
-          <button 
+          <button
             onClick={onExpand}
             className="h-9 w-9 rounded-lg border border-border flex items-center justify-center hover:bg-secondary transition-colors text-muted-foreground"
             title="Expand Map"
@@ -715,8 +597,8 @@ const LiveFleetMap: React.FC<LiveFleetMapProps> = ({ onExpand }) => {
 
         {/* Dynamic Vehicles */}
         {vehicles.map((v) => (
-          <div 
-            key={v.id} 
+          <div
+            key={v.id}
             className={`absolute ${v.x} ${v.y} h-9 w-9 rounded-full ${v.color} flex items-center justify-center shadow-md transition-all duration-1000 ease-in-out`}
           >
             <Icon icon={v.type === 'truck' ? "lucide:truck" : "lucide:package"} className="text-lg" />
@@ -739,7 +621,6 @@ const OperationsOverview: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTimeRange, setSelectedTimeRange] = useState("Last 7 days");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Overview");
   const [dispatchFilterOpen, setDispatchFilterOpen] = useState(false);
   const [selectedZone, setSelectedZone] = useState("All Zones");
@@ -801,19 +682,13 @@ const OperationsOverview: React.FC = () => {
 
   // Event Handlers
   const toggleSidebar = () => setSidebarCollapsed(!sidebarCollapsed);
-  
+
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
   };
 
   const toggleNotifications = () => {
     setNotificationsOpen(!notificationsOpen);
-    if (userMenuOpen) setUserMenuOpen(false);
-  };
-
-  const toggleUserMenu = () => {
-    setUserMenuOpen(!userMenuOpen);
-    if (notificationsOpen) setNotificationsOpen(false);
   };
 
   const handleMarkAllRead = () => {
@@ -842,7 +717,7 @@ const OperationsOverview: React.FC = () => {
   const handleTimeRangeChange = (range: string) => {
     setSelectedTimeRange(range);
     setIsLoadingChart(true);
-    
+
     // Simulate API refetch
     setTimeout(() => {
       setIsLoadingChart(false);
@@ -878,9 +753,9 @@ const OperationsOverview: React.FC = () => {
       {/* Toast Notification */}
       {toast && (
         <NotificationRegion className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-card border border-border px-4 py-3 rounded-xl shadow-theme animate-bounce">
-          <Icon 
-            icon={toast.type === 'success' ? "lucide:check-circle" : "lucide:info"} 
-            className={toast.type === 'success' ? "text-tertiary text-lg" : "text-primary text-lg"} 
+          <Icon
+            icon={toast.type === 'success' ? "lucide:check-circle" : "lucide:info"}
+            className={toast.type === 'success' ? "text-tertiary text-lg" : "text-primary text-lg"}
           />
           <span className="text-sm font-medium">{toast.message}</span>
         </NotificationRegion>
@@ -970,31 +845,29 @@ const OperationsOverview: React.FC = () => {
 
       <div className="flex flex-1">
         {/* Sidebar */}
-        <Sidebar 
-          collapsed={sidebarCollapsed} 
-          onToggle={toggleSidebar} 
-          activeTab={activeTab} 
-          setActiveTab={setActiveTab} 
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggle={toggleSidebar}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
         />
 
         {/* Main Content Area */}
         <main className="flex-1 overflow-hidden flex flex-col">
           {/* Header */}
-          <Header 
+          <Header
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
             searchRef={searchRef}
             notificationsOpen={notificationsOpen}
             onToggleNotifications={toggleNotifications}
-            userMenuOpen={userMenuOpen}
-            onToggleUserMenu={toggleUserMenu}
             notifications={notifications}
             onMarkAllRead={handleMarkAllRead}
           />
 
           {/* Dashboard Body */}
           <div className="p-8 max-w-[1440px] w-full mx-auto overflow-y-auto flex-1 space-y-6">
-            
+
             {/* Welcome & Actions */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
@@ -1003,7 +876,7 @@ const OperationsOverview: React.FC = () => {
                 <p className="mt-2 text-sm text-muted-foreground">Monitor consolidated deliveries, pickup readiness and exceptions across Nigeria.</p>
               </div>
               <div className="flex gap-3">
-                <button 
+                <button
                   onClick={handleExportReport}
                   disabled={isExporting}
                   className="min-h-11 px-4 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 hover:bg-secondary transition-colors disabled:opacity-50"
@@ -1011,7 +884,7 @@ const OperationsOverview: React.FC = () => {
                   <Icon icon={isExporting ? "lucide:loader-2" : "lucide:download"} className={`text-lg ${isExporting ? 'animate-spin' : ''}`} />
                   {isExporting ? 'Exporting...' : 'Export report'}
                 </button>
-                <button 
+                <button
                   onClick={() => setIsCreatingDispatch(true)}
                   className="min-h-11 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md flex items-center gap-2 hover:opacity-90 transition-opacity"
                 >
@@ -1023,51 +896,51 @@ const OperationsOverview: React.FC = () => {
 
             {/* Stats Grid */}
             <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <StatCard 
-                title="ACTIVE SHIPMENTS" 
-                value="1,284" 
-                trend="↑ 12.4% vs last week" 
-                trendType="up" 
-                icon="lucide:package" 
-                iconColorClass="text-primary" 
+              <StatCard
+                title="ACTIVE SHIPMENTS"
+                value="1,284"
+                trend="↑ 12.4% vs last week"
+                trendType="up"
+                icon="lucide:package"
+                iconColorClass="text-primary"
               />
-              <StatCard 
-                title="PICKUPS DUE TODAY" 
-                value="86" 
-                trend="11 overdue · 75 scheduled" 
-                trendType="down" 
-                icon="lucide:map-pin" 
-                iconColorClass="text-primary" 
+              <StatCard
+                title="PICKUPS DUE TODAY"
+                value="86"
+                trend="11 overdue · 75 scheduled"
+                trendType="down"
+                icon="lucide:map-pin"
+                iconColorClass="text-primary"
               />
-              <StatCard 
-                title="ON-TIME DELIVERY" 
-                value="94.8%" 
-                trend="↑ 2.1% above target" 
-                trendType="up" 
-                icon="lucide:circle-check" 
-                iconColorClass="text-tertiary" 
+              <StatCard
+                title="ON-TIME DELIVERY"
+                value="94.8%"
+                trend="↑ 2.1% above target"
+                trendType="up"
+                icon="lucide:circle-check"
+                iconColorClass="text-tertiary"
               />
-              <StatCard 
-                title="EXCEPTIONS" 
-                value="18" 
-                trend="6 need immediate triage" 
-                trendType="alert" 
-                icon="lucide:circle-alert" 
-                iconColorClass="text-white" 
+              <StatCard
+                title="EXCEPTIONS"
+                value="18"
+                trend="6 need immediate triage"
+                trendType="alert"
+                icon="lucide:circle-alert"
+                iconColorClass="text-white"
                 bgClass="bg-primary text-primary-foreground"
               />
             </section>
 
             {/* Shipment Health & Action Queue */}
             <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <ShipmentHealth 
+              <ShipmentHealth
                 selectedTimeRange={selectedTimeRange}
                 onTimeRangeChange={handleTimeRangeChange}
                 stats={healthStats}
                 chartData={chartData}
                 isLoading={isLoadingChart}
               />
-              <ActionQueue 
+              <ActionQueue
                 onViewAll={() => showToast("Navigating to full action queue...", "info")}
                 onResolveAction={handleResolveAction}
               />
@@ -1075,14 +948,14 @@ const OperationsOverview: React.FC = () => {
 
             {/* Dispatch Board & Live Fleet Map */}
             <section className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-              <DispatchBoard 
+              <DispatchBoard
                 filterOpen={dispatchFilterOpen}
                 onToggleFilter={() => setDispatchFilterOpen(!dispatchFilterOpen)}
                 selectedZone={selectedZone}
                 onSelectZone={setSelectedZone}
                 searchQuery={searchQuery}
               />
-              <LiveFleetMap 
+              <LiveFleetMap
                 onExpand={() => setIsMapExpanded(true)}
               />
             </section>

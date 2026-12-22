@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/AppNavigation';
+import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Badge, Table } from '../components/ui';
 import React, { useState, useRef } from 'react';
@@ -105,69 +107,11 @@ const CATALOGUE_PARTS: CataloguePart[] = [
 // SUB-COMPONENTS
 // ==========================================
 
-const Sidebar: React.FC<SidebarProps> = ({ currentView, setCurrentView }) => {
-  return (
-    <aside className="w-72 shrink-0 border-r border-border bg-card p-4 flex flex-col h-screen sticky top-0">
-      <div className="flex items-center gap-3 px-2 mb-8">
-        <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-heading font-bold">
-          C
-        </div>
-        <div>
-          <p className="font-heading font-bold text-foreground">CADNA MART</p>
-          <p className="text-xs text-muted-foreground">Logistics Portal</p>
-        </div>
-      </div>
-      <nav className="space-y-6 text-sm flex-1">
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">OPERATIONS</p>
-          <button
-            onClick={() => setCurrentView('overview')}
-            className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-              currentView === 'overview'
-                ? 'bg-secondary text-secondary-foreground font-semibold'
-                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-            }`}
-          >
-            <Icon icon="lucide:layout-dashboard" className="text-lg" />
-            Overview
-          </button>
-        </div>
-        <div>
-          <p className="px-3 mb-2 text-xs font-semibold tracking-wider text-muted-foreground">RESOURCES</p>
-          <button
-            onClick={() => setCurrentView('catalogue')}
-            className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left mb-1 ${
-              currentView === 'catalogue'
-                ? 'bg-secondary text-secondary-foreground font-semibold'
-                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-            }`}
-          >
-            <Icon icon="lucide:scale" className="text-lg" />
-            Weight &amp; Dimensions
-          </button>
-          <button
-            onClick={() => setCurrentView('calculator')}
-            className={`w-full min-h-10 px-3 rounded-lg flex items-center gap-3 transition-colors text-left ${
-              currentView === 'calculator'
-                ? 'bg-secondary text-secondary-foreground font-semibold'
-                : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-            }`}
-          >
-            <Icon icon="lucide:calculator" className="text-lg" />
-            Weight Calculator
-          </button>
-        </div>
-      </nav>
-      <div className="border-t border-border pt-4 text-xs text-muted-foreground">
-        <p className="px-2">v2.4.1-production</p>
-      </div>
-    </aside>
-  );
-};
+const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ onReset, onSaveScenario }) => {
   return (
-    <header className="h-20 border-b border-border bg-card px-8 flex items-center justify-between">
+    <PageHeader className="h-20 border-b border-border bg-card px-8 flex items-center justify-between">
       <p className="text-sm text-muted-foreground">
         Resources <span className="px-2">/</span>
         <span className="text-foreground font-medium">Shipping Weight Calculator</span>
@@ -188,7 +132,7 @@ const Header: React.FC<HeaderProps> = ({ onReset, onSaveScenario }) => {
           Save illustrative scenario
         </button>
       </div>
-    </header>
+    </PageHeader>
   );
 };
 
