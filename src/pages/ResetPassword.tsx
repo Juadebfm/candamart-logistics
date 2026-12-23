@@ -1,6 +1,7 @@
 import { Input } from '../components/ui';
 import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
+import { Link, useNavigate } from 'react-router-dom';
 
 // --- TYPES & INTERFACES ---
 
@@ -160,6 +161,7 @@ const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({ strength,
 // --- MAIN COMPONENT ---
 
 const ResetPassword: React.FC = () => {
+  const navigate = useNavigate();
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -323,17 +325,13 @@ const ResetPassword: React.FC = () => {
                 </form>
 
                 <div className="mt-6 space-y-4">
-                  <a
-                    href="#signin"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert('Redirecting to Sign In page...');
-                    }}
+                  <Link
+                    to="/login"
                     className="flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline transition-all"
                   >
                     <Icon icon="lucide:arrow-left" className="w-4 h-4" />
                     Back to Sign In
-                  </a>
+                  </Link>
                   <p className="text-xs text-muted-foreground leading-relaxed text-center md:text-left">
                     Expired, invalid or previously used reset links require a new request; tokens are never displayed.
                   </p>
@@ -353,7 +351,7 @@ const ResetPassword: React.FC = () => {
 
                 <div className="mt-8 space-y-3">
                   <button
-                    onClick={() => alert('Redirecting to Sign In page...')}
+                    onClick={() => navigate('/login')}
                     className="min-h-11 w-full rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all"
                   >
                     Go to Sign In

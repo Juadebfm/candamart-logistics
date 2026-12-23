@@ -2,36 +2,10 @@ import { PageHeader } from '../components/AppNavigation';
 import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Select, Badge, Table } from '../components/ui';
+import { SampleReportPanel } from '../components/SharedSampleReport';
+import { MOCK_SHIPMENTS } from '../sampleShipments';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-} from 'chart.js';
-import { Line, Doughnut, Bar } from 'react-chartjs-2';
-
-// Register ChartJS components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-);
 
 // --- TYPES & INTERFACES ---
 
@@ -43,7 +17,7 @@ interface Shipment {
   sellers: number;
   weight: string;
   driver: string;
-  status: 'In transit' | 'Awaiting pickup' | 'Delayed' | 'Delivered';
+  status: (typeof MOCK_SHIPMENTS)[number]['status'];
   eta: string;
 }
 
@@ -56,21 +30,6 @@ interface HeaderProps {
   searchQuery: string;
   onSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onNotificationClick: () => void;
-}
-
-interface KPICardProps {
-  title: string;
-  value: string;
-  trend: string;
-  trendType: 'up' | 'down' | 'neutral';
-  subtext: string;
-  icon: string;
-  isPrimary?: boolean;
-}
-
-interface DeliveryPerformanceChartProps {
-  timeframe: string;
-  onTimeframeChange: (timeframe: string) => void;
 }
 
 interface LiveDeliveryMapProps {
@@ -88,52 +47,11 @@ interface RecentShipmentsTableProps {
 
 // --- MOCK DATA ---
 
-const INITIAL_SHIPMENTS: Shipment[] = [
-  {
-    id: 'CM-LAG-2184',
-    orderId: '#CM-98421',
-    customer: 'Chinwe Nwosu',
-    destination: 'Lekki Phase 1',
-    sellers: 3,
-    weight: '126 kg',
-    driver: 'Michael Eze',
-    status: 'In transit',
-    eta: '12:45',
-  },
-  {
-    id: 'CM-LAG-2191',
-    orderId: '#CM-98438',
-    customer: 'Oluwaseun Ajayi',
-    destination: 'Yaba',
-    sellers: 2,
-    weight: '48 kg',
-    driver: 'Sadiq Bello',
-    status: 'Awaiting pickup',
-    eta: '13:10',
-  },
-  {
-    id: 'CM-LAG-2197',
-    orderId: '#CM-98465',
-    customer: 'Ifunanya Obi',
-    destination: 'Ajah',
-    sellers: 4,
-    weight: '214 kg',
-    driver: 'Tunde Musa',
-    status: 'Delayed',
-    eta: '14:20',
-  },
-  {
-    id: 'CM-LAG-2172',
-    orderId: '#CM-98379',
-    customer: 'Femi Adeyemi',
-    destination: 'Surulere',
-    sellers: 2,
-    weight: '72 kg',
-    driver: 'Chidera Okoro',
-    status: 'Delivered',
-    eta: '10:58',
-  },
-];
+const INITIAL_SHIPMENTS: Shipment[] = MOCK_SHIPMENTS.map((item) => ({
+  id: item.id, orderId: item.orderId, customer: item.customerName,
+  destination: item.destination, sellers: item.sellersCount,
+  weight: item.packedWeight, driver: item.driver, status: item.status, eta: item.eta,
+}));
 
 // --- SUB-COMPONENTS ---
 
@@ -141,17 +59,18 @@ const Sidebar: React.FC<SidebarProps> = () => <SharedSidebar />;
 
 const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onNotificationClick }) => {
   return (
-    <PageHeader className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 sticky top-0 z-10">
+    <PageHeader className="min-h-20 px-4 py-3 md:px-8 border-b border-border bg-card flex flex-wrap items-center gap-3 md:gap-6 sticky top-0 z-10">
       <div className="text-sm text-muted-foreground">
         <span>Operations</span>
         <span className="px-2">/</span>
         <span className="text-foreground font-medium">Logistics Overview</span>
       </div>
 
-      <div className="ml-auto w-80 h-11 rounded-lg border border-input px-3 flex items-center gap-2 text-muted-foreground bg-background focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+      <div className="ml-auto w-full sm:w-80 h-11 rounded-lg border border-input px-3 flex items-center gap-2 text-muted-foreground bg-background focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
         <Icon icon="lucide:search" className="text-lg" />
         <Input
           type="text"
+          aria-label="Search recent shipments"
           placeholder="Search shipments, drivers, routes…"
           value={searchQuery}
           onChange={onSearchChange}
@@ -160,11 +79,9 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onNotifica
         <span className="ml-auto text-xs border border-border rounded px-1.5 py-0.5 shrink-0">⌘ K</span>
       </div>
 
-      <button className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-secondary hover:text-primary transition-colors">
-        <Icon icon="lucide:circle-help" className="text-xl" />
-      </button>
-
       <button
+        type="button"
+        aria-label="Check notifications"
         onClick={onNotificationClick}
         className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground relative hover:bg-secondary hover:text-primary transition-colors"
       >
@@ -174,258 +91,6 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange, onNotifica
 
 
     </PageHeader>
-  );
-};
-
-const KPICard: React.FC<KPICardProps> = ({ title, value, trend, trendType, subtext, icon, isPrimary = false }) => {
-  const trendColor = trendType === 'up' ? 'text-tertiary' : trendType === 'down' ? 'text-destructive' : 'text-muted-foreground';
-
-  return (
-    <div className={`rounded-xl border border-border p-4 shadow-sm transition-all hover:shadow-md ${isPrimary ? 'bg-primary text-primary-foreground' : 'bg-card text-card-foreground'}`}>
-      <div className="flex justify-between items-start">
-        <p className={`text-xs font-semibold ${isPrimary ? 'opacity-80' : 'text-muted-foreground'}`}>{title}</p>
-        <Icon icon={icon} className={`text-xl ${isPrimary ? 'text-primary-foreground' : 'text-primary'}`} />
-      </div>
-      <p className="mt-3 text-2xl font-heading font-bold">{value}</p>
-      <p className={`mt-2 text-xs font-semibold ${isPrimary ? 'opacity-90' : trendColor}`}>
-        {trend}
-      </p>
-      <p className={`mt-1 text-xs ${isPrimary ? 'opacity-75' : 'text-muted-foreground'}`}>{subtext}</p>
-    </div>
-  );
-};
-
-const DeliveryPerformanceChart: React.FC<DeliveryPerformanceChartProps> = ({ timeframe, onTimeframeChange }) => {
-  const data = {
-    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    datasets: [
-      {
-        label: 'Delivered',
-        data: [288, 334, 310, 368, 401, 436, 412],
-        borderColor: '#5B35F5',
-        backgroundColor: 'rgba(91,53,245,0.10)',
-        fill: true,
-        tension: 0.38,
-        pointRadius: 3,
-      },
-      {
-        label: 'On time',
-        data: [265, 311, 287, 349, 379, 414, 390],
-        borderColor: '#16A34A',
-        backgroundColor: 'transparent',
-        fill: false,
-        tension: 0.38,
-        pointRadius: 3,
-      }
-    ]
-  };
-
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'top' as const,
-        align: 'end' as const,
-        labels: {
-          boxWidth: 10,
-          usePointStyle: true,
-        }
-      },
-      tooltip: {
-        mode: 'index' as const,
-        intersect: false,
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        grid: {
-          color: '#E5E7EB',
-        },
-        ticks: {
-          font: {
-            size: 11,
-          }
-        }
-      },
-      x: {
-        grid: {
-          display: false,
-        },
-        ticks: {
-          font: {
-            size: 11,
-          }
-        }
-      }
-    }
-  };
-
-  return (
-    <div className="col-span-1 lg:col-span-2 rounded-xl border border-border bg-card p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <h2 className="text-lg font-heading font-semibold text-foreground">Delivery performance</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Completed versus on-time deliveries, daily.</p>
-        </div>
-        <div className="relative">
-          <Select
-            value={timeframe}
-            onChange={(e) => onTimeframeChange(e.target.value)}
-            className="h-9 px-3 rounded-lg border border-border text-xs font-semibold bg-background text-foreground outline-none cursor-pointer"
-          >
-            <option value="Last 7 days">Last 7 days</option>
-            <option value="Last 30 days">Last 30 days</option>
-            <option value="This Month">This Month</option>
-          </Select>
-        </div>
-      </div>
-      <div className="mt-5 h-52">
-        <Line data={data} options={options} />
-      </div>
-    </div>
-  );
-};
-
-const ShipmentStatusChart: React.FC = () => {
-  const data = {
-    labels: ['In transit', 'Delivered', 'Pending pickup', 'Exception'],
-    datasets: [
-      {
-        data: [348, 412, 86, 18],
-        backgroundColor: ['#5B35F5', '#16A34A', '#FCE7F3', '#DC2626'],
-        borderWidth: 0,
-      }
-    ]
-  };
-
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    cutout: '70%',
-    plugins: {
-      legend: {
-        display: false,
-      }
-    }
-  };
-
-  return (
-    <div className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between">
-      <div>
-        <h2 className="text-lg font-heading font-semibold text-foreground">Shipment status</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Active network mix.</p>
-      </div>
-      <div className="mt-3 h-40">
-        <Doughnut data={data} options={options} />
-      </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-2 mt-3 text-xs text-foreground">
-        <span className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-primary"></i>In transit · 348</span>
-        <span className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-tertiary"></i>Delivered · 412</span>
-        <span className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-accent"></i>Pickup · 86</span>
-        <span className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-destructive"></i>Exception · 18</span>
-      </div>
-    </div>
-  );
-};
-
-const DeliveryCostTrendChart: React.FC = () => {
-  const data = {
-    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    datasets: [
-      {
-        label: 'Average cost (₦)',
-        data: [4120, 3980, 4050, 3910, 3840, 3760, 3840],
-        backgroundColor: '#5B35F5',
-        borderRadius: 6,
-      }
-    ]
-  };
-
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: false,
-      }
-    },
-    scales: {
-      y: {
-        grid: {
-          color: '#E5E7EB',
-        },
-        ticks: {
-          callback: function(value: any) {
-            return '₦' + (value / 1000) + 'k';
-          },
-          font: {
-            size: 11,
-          }
-        }
-      },
-      x: {
-        grid: {
-          display: false,
-        },
-        ticks: {
-          font: {
-            size: 11,
-          }
-        }
-      }
-    }
-  };
-
-  return (
-    <div className="col-span-1 lg:col-span-2 rounded-xl border border-border bg-card p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <h2 className="text-lg font-heading font-semibold text-foreground">Delivery cost trend</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Average cost per fulfilled shipment.</p>
-        </div>
-        <Badge className="rounded-full bg-secondary text-secondary-foreground px-3 py-1 text-xs font-semibold">₦3,840 avg.</Badge>
-      </div>
-      <div className="mt-5 h-44">
-        <Bar data={data} options={options} />
-      </div>
-    </div>
-  );
-};
-
-const ConsolidationImpact: React.FC = () => {
-  return (
-    <div className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between">
-      <div>
-        <h2 className="text-lg font-heading font-semibold text-foreground">Consolidation impact</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Cost per order, today.</p>
-      </div>
-      <div className="mt-5 space-y-5">
-        <div>
-          <div className="flex justify-between text-sm text-foreground">
-            <span>Individual delivery</span>
-            <span className="font-semibold">₦5,120</span>
-          </div>
-          <div className="mt-2 h-2 rounded-full bg-muted overflow-hidden">
-            <div className="h-full w-full bg-accent rounded-full"></div>
-          </div>
-        </div>
-        <div>
-          <div className="flex justify-between text-sm text-foreground">
-            <span>Consolidated delivery</span>
-            <span className="font-semibold text-tertiary">₦3,840</span>
-          </div>
-          <div className="mt-2 h-2 rounded-full bg-muted overflow-hidden">
-            <div className="h-full w-3/4 bg-tertiary rounded-full"></div>
-          </div>
-        </div>
-      </div>
-      <div className="mt-5 rounded-lg bg-secondary p-3">
-        <p className="text-xs text-secondary-foreground">Average saving per bundled order</p>
-        <p className="mt-1 font-heading text-xl font-bold text-secondary-foreground">₦1,280 <span className="text-xs font-normal">/ 25.0%</span></p>
-      </div>
-    </div>
   );
 };
 
@@ -733,9 +398,6 @@ export const LogisticsOverview: React.FC = () => {
   // State variables
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedDateRange, setSelectedDateRange] = useState<string>('18–24 Nov');
-  const [selectedZone, setSelectedZone] = useState<string>('All Lagos zones');
-  const [performanceTimeframe, setPerformanceTimeframe] = useState<string>('Last 7 days');
   const [mapZoom, setMapZoom] = useState<number>(12);
   const [mapStatusFilter, setMapStatusFilter] = useState<string>('All statuses');
   const [shipments] = useState<Shipment[]>(INITIAL_SHIPMENTS);
@@ -743,7 +405,6 @@ export const LogisticsOverview: React.FC = () => {
   // UI States
   const [selectedShipment, setSelectedShipment] = useState<Shipment | null>(null);
   const [isPlanning, setIsPlanning] = useState<boolean>(false);
-  const [isExporting, setIsExporting] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Event Handlers
@@ -753,39 +414,12 @@ export const LogisticsOverview: React.FC = () => {
     setSearchQuery(e.target.value);
   };
 
-  const handleDateRangeSelect = () => {
-    const ranges = ['18–24 Nov', '25–30 Nov', '1–7 Dec'];
-    const nextIndex = (ranges.indexOf(selectedDateRange) + 1) % ranges.length;
-    setSelectedDateRange(ranges[nextIndex]);
-    showToast(`Date range updated to ${ranges[nextIndex]}`);
-  };
-
-  const handleZoneSelect = () => {
-    const zones = ['All Lagos zones', 'Ikeja Zone', 'Lekki Zone', 'Yaba Zone'];
-    const nextIndex = (zones.indexOf(selectedZone) + 1) % zones.length;
-    setSelectedZone(zones[nextIndex]);
-    showToast(`Zone filter updated to ${zones[nextIndex]}`);
-  };
-
-  const handleExportReport = () => {
-    setIsExporting(true);
-    setTimeout(() => {
-      setIsExporting(false);
-      showToast('Report exported successfully as PDF!');
-    }, 1200);
-  };
-
   const handlePlanDelivery = () => {
     setIsPlanning(true);
     setTimeout(() => {
       setIsPlanning(false);
       showToast('Delivery planning wizard initialized.');
     }, 1500);
-  };
-
-  const handlePerformanceTimeframeChange = (timeframe: string) => {
-    setPerformanceTimeframe(timeframe);
-    showToast(`Performance timeframe changed to ${timeframe}`);
   };
 
   const handleMapZoomIn = () => setMapZoom(prev => Math.min(prev + 1, 18));
@@ -832,7 +466,7 @@ export const LogisticsOverview: React.FC = () => {
           />
 
           {/* Dashboard Body */}
-          <div className="p-8 max-w-[1440px] mx-auto">
+          <div className="p-4 md:p-8 max-w-[1440px] mx-auto">
 
             {/* Top Bar / Filters */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
@@ -842,27 +476,6 @@ export const LogisticsOverview: React.FC = () => {
                 <p className="mt-1 text-sm text-muted-foreground">Monitor and manage your delivery operations.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={handleDateRangeSelect}
-                  className="min-h-11 px-3 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 bg-card text-foreground hover:bg-secondary transition-colors"
-                >
-                  <Icon icon="lucide:calendar" className="text-lg" />
-                  {selectedDateRange}
-                </button>
-                <button
-                  onClick={handleZoneSelect}
-                  className="min-h-11 px-3 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 bg-card text-foreground hover:bg-secondary transition-colors"
-                >
-                  {selectedZone} <Icon icon="lucide:chevron-down" className="text-lg" />
-                </button>
-                <button
-                  onClick={handleExportReport}
-                  disabled={isExporting}
-                  className="min-h-11 px-4 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 bg-card text-foreground hover:bg-secondary transition-colors disabled:opacity-50"
-                >
-                  <Icon icon={isExporting ? "lucide:loader-2" : "lucide:download"} className={`text-lg ${isExporting && 'animate-spin'}`} />
-                  {isExporting ? 'Exporting...' : 'Export report'}
-                </button>
                 <button
                   onClick={handlePlanDelivery}
                   disabled={isPlanning}
@@ -874,85 +487,7 @@ export const LogisticsOverview: React.FC = () => {
               </div>
             </div>
 
-            {/* KPI Cards Grid */}
-            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <KPICard
-                title="TOTAL SHIPMENTS"
-                value="1,284"
-                trend="↑ 12.4% vs last week"
-                trendType="up"
-                subtext="Across 38 delivery zones"
-                icon="lucide:package"
-              />
-              <KPICard
-                title="PENDING PICKUPS"
-                value="86"
-                trend="11 overdue since 09:00"
-                trendType="down"
-                subtext="75 scheduled for this shift"
-                icon="lucide:map-pin"
-              />
-              <KPICard
-                title="ACTIVE DELIVERIES"
-                value="348"
-                trend="↑ 8.2% from morning wave"
-                trendType="up"
-                subtext="97 vehicles reporting live"
-                icon="lucide:truck"
-              />
-              <KPICard
-                title="DELIVERED TODAY"
-                value="412"
-                trend="↑ 6.7% vs Monday avg."
-                trendType="up"
-                subtext="₦8.42m order value fulfilled"
-                icon="lucide:circle-check"
-              />
-              <KPICard
-                title="ON-TIME DELIVERY"
-                value="94.8%"
-                trend="↑ 2.1pp above target"
-                trendType="up"
-                subtext="Target: 92.0% on-time"
-                icon="lucide:clock"
-              />
-              <KPICard
-                title="FAILED DELIVERIES"
-                value="18"
-                trend="6 require triage this hour"
-                trendType="down"
-                subtext="1.4% of completed attempts"
-                icon="lucide:circle-x"
-              />
-              <KPICard
-                title="AVG. DELIVERY COST"
-                value="₦3,840"
-                trend="↓ 6.3% per shipment"
-                trendType="up"
-                subtext="Versus ₦4,098 last week"
-                icon="lucide:credit-card"
-              />
-              <KPICard
-                title="CONSOLIDATION SAVINGS"
-                value="₦1.86m"
-                trend="↑ 14.8% this week"
-                trendType="up"
-                subtext="302 multi-seller orders bundled"
-                icon="lucide:layers"
-                isPrimary={true}
-              />
-            </section>
-
-            {/* Charts Section */}
-            <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
-              <DeliveryPerformanceChart
-                timeframe={performanceTimeframe}
-                onTimeframeChange={handlePerformanceTimeframeChange}
-              />
-              <ShipmentStatusChart />
-              <DeliveryCostTrendChart />
-              <ConsolidationImpact />
-            </section>
+            <SampleReportPanel view="logistics" />
 
             {/* Live Map & Today's Dispatch */}
             <section className="grid grid-cols-1 lg:grid-cols-5 gap-6 mt-6">

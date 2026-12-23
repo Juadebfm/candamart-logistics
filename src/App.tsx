@@ -1,72 +1,74 @@
+import { lazy, Suspense } from 'react';
 import AppNavigation from './components/AppNavigation';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import DesignSystemApplicationShell from './pages/DesignSystemApplicationShell';
-import OperationsOverview from './pages/OperationsOverview';
-import LogisticsOverview from './pages/LogisticsOverview';
-import OrdersShipments from './pages/OrdersShipments';
-import ShipmentRecord from './pages/ShipmentRecord';
-import WeightCatalogue from './pages/WeightCatalogue';
-import MyAccount from './pages/MyAccount';
-import ProductWeightDetails from './pages/ProductWeightDetails';
-import SessionExpired from './pages/SessionExpired';
-import ShippingWeightCalculator from './pages/ShippingWeightCalculator';
-import AccessDenied from './pages/AccessDenied';
-import WeightVerificationQueue from './pages/WeightVerificationQueue';
-import ResetLinkNoLongerValid from './pages/ResetLinkNoLongerValid';
-import DeliveryPlanningWorkspace from './pages/DeliveryPlanningWorkspace';
-import DeliveryStrategyComparison from './pages/DeliveryStrategyComparison';
-import ConsolidatedShipmentBuilder from './pages/ConsolidatedShipmentBuilder';
-import DeliveryPlanDetails from './pages/DeliveryPlanDetails';
-import PickupOverview from './pages/PickupOverview';
-import PickupScheduling from './pages/PickupScheduling';
-import PickupDetails from './pages/PickupDetails';
-import RoutePlanningWorkspace from './pages/RoutePlanningWorkspace';
-import RouteComparison from './pages/RouteComparison';
-import RouteDetails from './pages/RouteDetails';
-import DispatchBoard from './pages/DispatchBoard';
-import DriverAndVehicleAssignment from './pages/DriverAndVehicleAssignment';
-import DispatchDetails from './pages/DispatchDetails';
-import LiveTrackingMap from './pages/LiveTrackingMap';
-import ShipmentTrackingDetails from './pages/ShipmentTrackingDetails';
-import ProofOfDelivery from './pages/ProofOfDelivery';
-import DriverDirectory from './pages/DriverDirectory';
-import ExceptionManagement from './pages/ExceptionManagement';
-import DriverProfile from './pages/DriverProfile';
-import ExceptionDetails from './pages/ExceptionDetails';
-import VehicleDirectory from './pages/VehicleDirectory';
-import ReturnsManagement from './pages/ReturnsManagement';
-import VehicleDetails from './pages/VehicleDetails';
-import ReturnDetails from './pages/ReturnDetails';
-import CapacityPlanning from './pages/CapacityPlanning';
-import AnalyticsOverview from './pages/AnalyticsOverview';
-import ZoneManagement from './pages/ZoneManagement';
-import ConsolidationAnalytics from './pages/ConsolidationAnalytics';
-import CreateOrEditZone from './pages/CreateOrEditZone';
-import FinancialLogisticsAnalytics from './pages/FinancialLogisticsAnalytics';
-import PricingRules from './pages/PricingRules';
-import NotificationCentre from './pages/NotificationCentre';
-import PricingRuleEditor from './pages/PricingRuleEditor';
-import NotificationDetails from './pages/NotificationDetails';
-import DeliveryQuoteSimulator from './pages/DeliveryQuoteSimulator';
-import LogisticsSettings from './pages/LogisticsSettings';
-import NotificationPreferences from './pages/NotificationPreferences';
-import IntegrationsAuditLogs from './pages/IntegrationsAuditLogs';
-import RolesPermissions from './pages/RolesPermissions';
+const DesignSystemApplicationShell = lazy(() => import('./pages/DesignSystemApplicationShell'));
+const OperationsOverview = lazy(() => import('./pages/OperationsOverview'));
+const LogisticsOverview = lazy(() => import('./pages/LogisticsOverview'));
+const OrdersShipments = lazy(() => import('./pages/OrdersShipments'));
+const ShipmentRecord = lazy(() => import('./pages/ShipmentRecord'));
+const WeightCatalogue = lazy(() => import('./pages/WeightCatalogue'));
+const MyAccount = lazy(() => import('./pages/MyAccount'));
+const ProductWeightDetails = lazy(() => import('./pages/ProductWeightDetails'));
+const SessionExpired = lazy(() => import('./pages/SessionExpired'));
+const ShippingWeightCalculator = lazy(() => import('./pages/ShippingWeightCalculator'));
+const AccessDenied = lazy(() => import('./pages/AccessDenied'));
+const WeightVerificationQueue = lazy(() => import('./pages/WeightVerificationQueue'));
+const ResetLinkNoLongerValid = lazy(() => import('./pages/ResetLinkNoLongerValid'));
+const DeliveryPlanningWorkspace = lazy(() => import('./pages/DeliveryPlanningWorkspace'));
+const DeliveryStrategyComparison = lazy(() => import('./pages/DeliveryStrategyComparison'));
+const ConsolidatedShipmentBuilder = lazy(() => import('./pages/ConsolidatedShipmentBuilder'));
+const DeliveryPlanDetails = lazy(() => import('./pages/DeliveryPlanDetails'));
+const PickupOverview = lazy(() => import('./pages/PickupOverview'));
+const PickupScheduling = lazy(() => import('./pages/PickupScheduling'));
+const PickupDetails = lazy(() => import('./pages/PickupDetails'));
+const RoutePlanningWorkspace = lazy(() => import('./pages/RoutePlanningWorkspace'));
+const RouteComparison = lazy(() => import('./pages/RouteComparison'));
+const RouteDetails = lazy(() => import('./pages/RouteDetails'));
+const DispatchBoard = lazy(() => import('./pages/DispatchBoard'));
+const DriverAndVehicleAssignment = lazy(() => import('./pages/DriverAndVehicleAssignment'));
+const DispatchDetails = lazy(() => import('./pages/DispatchDetails'));
+const LiveTrackingMap = lazy(() => import('./pages/LiveTrackingMap'));
+const ShipmentTrackingDetails = lazy(() => import('./pages/ShipmentTrackingDetails'));
+const ProofOfDelivery = lazy(() => import('./pages/ProofOfDelivery'));
+const DriverDirectory = lazy(() => import('./pages/DriverDirectory'));
+const ExceptionManagement = lazy(() => import('./pages/ExceptionManagement'));
+const DriverProfile = lazy(() => import('./pages/DriverProfile'));
+const ExceptionDetails = lazy(() => import('./pages/ExceptionDetails'));
+const VehicleDirectory = lazy(() => import('./pages/VehicleDirectory'));
+const ReturnsManagement = lazy(() => import('./pages/ReturnsManagement'));
+const VehicleDetails = lazy(() => import('./pages/VehicleDetails'));
+const ReturnDetails = lazy(() => import('./pages/ReturnDetails'));
+const CapacityPlanning = lazy(() => import('./pages/CapacityPlanning'));
+const AnalyticsOverview = lazy(() => import('./pages/AnalyticsOverview'));
+const ZoneManagement = lazy(() => import('./pages/ZoneManagement'));
+const ConsolidationAnalytics = lazy(() => import('./pages/ConsolidationAnalytics'));
+const CreateOrEditZone = lazy(() => import('./pages/CreateOrEditZone'));
+const FinancialLogisticsAnalytics = lazy(() => import('./pages/FinancialLogisticsAnalytics'));
+const PricingRules = lazy(() => import('./pages/PricingRules'));
+const NotificationCentre = lazy(() => import('./pages/NotificationCentre'));
+const PricingRuleEditor = lazy(() => import('./pages/PricingRuleEditor'));
+const NotificationDetails = lazy(() => import('./pages/NotificationDetails'));
+const DeliveryQuoteSimulator = lazy(() => import('./pages/DeliveryQuoteSimulator'));
+const LogisticsSettings = lazy(() => import('./pages/LogisticsSettings'));
+const NotificationPreferences = lazy(() => import('./pages/NotificationPreferences'));
+const IntegrationsAuditLogs = lazy(() => import('./pages/IntegrationsAuditLogs'));
+const RolesPermissions = lazy(() => import('./pages/RolesPermissions'));
 import Login from './pages/Login';
-import AcceptInvitation from './pages/AcceptInvitation';
-import AccountSetup from './pages/AccountSetup';
-import MFASetup from './pages/MFASetup';
-import MFAVerification from './pages/MFAVerification';
-import RecoveryCodes from './pages/RecoveryCodes';
-import ForgotPassword from './pages/ForgotPassword';
-import CheckYourEmail from './pages/CheckYourEmail';
-import ResetPassword from './pages/ResetPassword';
-import PasswordResetSuccessful from './pages/PasswordResetSuccessful';
+const AcceptInvitation = lazy(() => import('./pages/AcceptInvitation'));
+const AccountSetup = lazy(() => import('./pages/AccountSetup'));
+const MFASetup = lazy(() => import('./pages/MFASetup'));
+const MFAVerification = lazy(() => import('./pages/MFAVerification'));
+const RecoveryCodes = lazy(() => import('./pages/RecoveryCodes'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const CheckYourEmail = lazy(() => import('./pages/CheckYourEmail'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const PasswordResetSuccessful = lazy(() => import('./pages/PasswordResetSuccessful'));
 
 export default function App() {
   return (
     <BrowserRouter>
       <AppNavigation />
+      <Suspense fallback={<main role="status" className="p-8 text-sm text-muted-foreground">Loading page…</main>}>
       <Routes>
         <Route path="/design-system-&-application-shell" element={<DesignSystemApplicationShell />} />
         <Route path="/operations-overview" element={<OperationsOverview />} />
@@ -132,6 +134,7 @@ export default function App() {
         <Route path="/password-reset-successful" element={<PasswordResetSuccessful />} />
         <Route path="/" element={<Login />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

@@ -147,5 +147,13 @@ export function SharedSidebar() {
 }
 
 export function PageHeader({ className, ...props }: ComponentProps<'header'>) {
-  return <header {...props} className={twMerge('flex items-center border-b border-border bg-card', className)} />;
+  return (
+    <header
+      {...props}
+      className={twMerge(
+        'flex min-w-0 items-center border-b border-border bg-card max-sm:h-auto max-sm:flex-wrap max-sm:gap-3 max-sm:px-4 max-sm:py-3',
+        className,
+      )}
+    />
+  );
 }

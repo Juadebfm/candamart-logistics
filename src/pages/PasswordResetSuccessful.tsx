@@ -1,6 +1,7 @@
 import { Modal } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { useNavigate } from 'react-router-dom';
 
 // --- TYPES & INTERFACES ---
 interface SecurityNoticeProps {
@@ -8,7 +9,6 @@ interface SecurityNoticeProps {
 }
 
 interface PasswordResetSuccessProps {
-  isRedirecting: boolean;
   onBackToSignIn: () => void;
   onContactSupport: () => void;
 }
@@ -42,7 +42,6 @@ const SecurityNotice: React.FC<SecurityNoticeProps> = ({
  * The main container component that renders the success state layout, message, and action buttons.
  */
 const PasswordResetSuccess: React.FC<PasswordResetSuccessProps> = ({
-  isRedirecting,
   onBackToSignIn,
   onContactSupport
 }) => {
@@ -79,17 +78,9 @@ const PasswordResetSuccess: React.FC<PasswordResetSuccessProps> = ({
       {/* Action Button */}
       <button
         onClick={onBackToSignIn}
-        disabled={isRedirecting}
-        className="mt-6 min-h-11 w-full rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none shadow-sm"
+        className="mt-6 min-h-11 w-full rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
       >
-        {isRedirecting ? (
-          <span className="flex items-center gap-2">
-            <Icon icon="lucide:loader-2" className="animate-spin w-4 h-4" />
-            Redirecting to Sign In...
-          </span>
-        ) : (
-          "Back to Sign In"
-        )}
+        Back to Sign In
       </button>
 
       {/* Support Link */}
@@ -106,17 +97,12 @@ const PasswordResetSuccess: React.FC<PasswordResetSuccessProps> = ({
 // --- MAIN COMPONENT ---
 
 const PasswordResetSuccessful: React.FC = () => {
-  const [isRedirecting, setIsRedirecting] = useState<boolean>(false);
+  const navigate = useNavigate();
   const [showSupportModal, setShowSupportModal] = useState<boolean>(false);
 
   // Event handler for redirecting back to sign-in
   const handleBackToSignIn = () => {
-    setIsRedirecting(true);
-    // Simulate API/routing redirect delay
-    setTimeout(() => {
-      setIsRedirecting(false);
-      alert("Simulated redirect: Navigating to the Sign-In page.");
-    }, 1500);
+    navigate('/login');
   };
 
   // Event handler for contacting support
@@ -136,7 +122,6 @@ const PasswordResetSuccessful: React.FC = () => {
       {/* Main Content Area */}
       <main className="relative z-10 flex-1 flex items-center justify-center w-full">
         <PasswordResetSuccess
-          isRedirecting={isRedirecting}
           onBackToSignIn={handleBackToSignIn}
           onContactSupport={handleContactSupport}
         />

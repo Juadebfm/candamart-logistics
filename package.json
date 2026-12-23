@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "lint": "eslint .",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:quote": "node --experimental-strip-types --test tests/quote-engine.test.mjs",
+    "test:reports": "node --experimental-strip-types --test tests/reporting.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

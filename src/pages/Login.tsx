@@ -93,12 +93,14 @@ const InputField: React.FC<InputFieldProps> = ({
   icon,
   rightElement,
 }) => {
+  const inputId = React.useId();
   return (
-    <label className="block text-sm font-semibold text-foreground">
-      {label}
+    <div>
+      <label htmlFor={inputId} className="block text-sm font-semibold text-foreground">{label}</label>
       <div className="mt-2 relative">
         <Icon icon={icon} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground text-lg" />
         <Input
+          id={inputId}
           type={type}
           value={value}
           onChange={onChange}
@@ -111,7 +113,7 @@ const InputField: React.FC<InputFieldProps> = ({
           </div>
         )}
       </div>
-    </label>
+    </div>
   );
 };
 
@@ -262,11 +264,7 @@ const Login: React.FC = () => {
 
   // Event Handlers
   const handleForgotPassword = () => {
-    alert(
-      `Password recovery instructions have been simulated for: ${
-        email || 'your registered work email'
-      }`
-    );
+    navigate('/forgot-password');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -531,9 +529,6 @@ const Login: React.FC = () => {
             {/* Footer */}
             <div className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground border-t border-border pt-6">
               <span>© 2025 CADNA MART</span>
-              <a href="#privacy" className="hover:underline">Privacy</a>
-              <a href="#terms" className="hover:underline">Terms</a>
-              <a href="#support" className="hover:underline">Contact support</a>
             </div>
 
           </div>

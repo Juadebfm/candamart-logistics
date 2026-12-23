@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/AppNavigation';
+import { assessCapacity } from '../capacityRules';
 import { SharedSidebar } from '../components/AppNavigation';
 import { Modal } from '../components/ui';
 import { Badge, Input, Select } from '../components/ui';
@@ -897,9 +898,10 @@ const CapacityPlanning: React.FC = () => {
   const maxPayload = 1000;
   const maxVolume = 6.0;
 
-  const currentPayload = packages.reduce((sum, pkg) => sum + pkg.weight, 0);
-  const currentVolume = Number(packages.reduce((sum, pkg) => sum + pkg.volume, 0).toFixed(2));
-  const overloaded = currentPayload > maxPayload || currentVolume > maxVolume;
+  const capacity = assessCapacity(packages, { maxWeight: maxPayload, maxVolume });
+  const currentPayload = capacity.totalWeight;
+  const currentVolume = Number(capacity.totalVolume.toFixed(2));
+  const overloaded = capacity.overloaded;
 
   // Toast Helpers
   const addToast = useCallback((text: string, type: ToastMessage['type'] = 'info') => {

@@ -4,8 +4,9 @@ import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Badge } from '../components/ui';
 import React, { useState, useCallback } from 'react';
 import { Icon } from '@iconify/react';
-import { addDays, format, parseISO, startOfWeek } from 'date-fns';
+import { addDays, format, parseISO } from 'date-fns';
 import { dateKey, lagosToday } from '../operatingDate';
+import { calendarWeek, reschedulePickup } from '../pickupSchedule';
 
 // ==========================================
 // TYPES & INTERFACES
@@ -184,11 +185,6 @@ const INITIAL_ROUTE_CAPACITIES: RouteCapacity[] = [
     driver: 'Chidi Okafor',
   }
 ];
-
-function calendarWeek(date: Date) {
-  const monday = startOfWeek(date, { weekStartsOn: 1 });
-  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
-}
 
 const HOURS = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00'];
 
@@ -661,27 +657,13 @@ const PickupScheduling: React.FC = () => {
     // Round to nearest 30 mins (0.5)
     hour = Math.max(8, Math.min(14, Math.round(hour * 2) / 2));
 
-    const endHour = hour + pickup.durationHours;
     const formatTime = (h: number) => {
       const mins = h % 1 === 0 ? '00' : '30';
       return `${Math.floor(h)}:${mins}`;
     };
 
     // Update scheduled pickup
-    setScheduledPickups((prev) =>
-      prev.map((p) => {
-        if (p.id === pickupId) {
-          return {
-            ...p,
-            date: targetDay,
-            routeId: targetRouteId ?? p.routeId,
-            startHour: hour,
-            time: `${formatTime(hour)}–${formatTime(endHour)}`,
-          };
-        }
-        return p;
-      })
-    );
+    setScheduledPickups((prev) => reschedulePickup(prev, pickupId, targetDay, hour, targetRouteId));
 
     addToast(`Rescheduled "${pickup.title}" to ${formatTime(hour)} on ${format(parseISO(targetDay), 'd MMM yyyy')}`, 'success');
   };

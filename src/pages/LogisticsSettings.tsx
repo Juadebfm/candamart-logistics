@@ -39,8 +39,7 @@ interface ReleaseControlCardProps {
 }
 
 interface ConfigurationModalProps {
-  isOpen: boolean;
-  category: string | null;
+  category: string;
   onClose: () => void;
   serviceLevels: typeof initialServiceLevels;
   planningSettings: typeof initialPlanningSettings;
@@ -197,7 +196,6 @@ const ReleaseControlCard: React.FC<ReleaseControlCardProps> = ({ pendingCount, o
 };
 
 const ConfigurationModal: React.FC<ConfigurationModalProps> = ({
-  isOpen,
   category,
   onClose,
   serviceLevels,
@@ -209,8 +207,6 @@ const ConfigurationModal: React.FC<ConfigurationModalProps> = ({
   onSaveCapacityRules,
   onSaveSpecialHandlingRules,
 }) => {
-  if (!isOpen || !category) return null;
-
   // Local form states
   const [slStandard, setSlStandard] = useState(serviceLevels.standardDelivery);
   const [slHours, setSlHours] = useState(serviceLevels.operatingHours);
@@ -655,8 +651,8 @@ const LogisticsSettings: React.FC = () => {
       </div>
 
       {/* Configuration Modal */}
-      <ConfigurationModal
-        isOpen={activeModal !== null}
+      {activeModal && <ConfigurationModal
+        key={activeModal}
         category={activeModal}
         onClose={closeModal}
         serviceLevels={serviceLevels}
@@ -667,7 +663,7 @@ const LogisticsSettings: React.FC = () => {
         onSavePlanningSettings={handleSavePlanningSettings}
         onSaveCapacityRules={handleSaveCapacityRules}
         onSaveSpecialHandlingRules={handleSaveSpecialHandlingRules}
-      />
+      />}
     </div>
   );
 };

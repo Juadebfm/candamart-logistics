@@ -4,6 +4,7 @@ import { NotificationRegion } from '../components/ui';
 import { Badge, Input } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { requestPlanApproval } from '../localStatus';
 
 // ==========================================
 // TYPES & INTERFACES
@@ -616,11 +617,7 @@ const DeliveryPlanDetails: React.FC = () => {
     const requestedId = planDetails.id;
     setSubmittingPlanId(requestedId);
     setTimeout(() => {
-      setPlans((prev) => prev.map((plan) =>
-        plan.id === requestedId && plan.status === 'Optimized'
-          ? { ...plan, status: 'Pending approval' }
-          : plan
-      ));
+      setPlans((prev) => requestPlanApproval(prev, requestedId));
       setSubmittingPlanId(null);
       showToast(`Approval requested for ${requestedId}.`);
     }, 1500);

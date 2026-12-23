@@ -4,23 +4,13 @@ import { Modal } from '../components/ui';
 import { Badge, Input, Select } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { sampleZones, type SampleZone } from '../sampleCommercial';
 
 // ==========================================
 // TYPES & INTERFACES
 // ==========================================
 
-export interface Zone {
-  id: string;
-  name: string;
-  locations: string;
-  serviceability: 'Serviceable' | 'Conditional';
-  vehicles: string[];
-  methods: string[];
-  hours: string;
-  window: string;
-  activity: string;
-  status: 'Active' | 'Review';
-}
+export type Zone = SampleZone;
 
 interface SidebarProps {
   activeTab: string;
@@ -584,56 +574,7 @@ const ZoneManagement: React.FC = () => {
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
 
-  const [zones, setZones] = useState<Zone[]>([
-    {
-      id: '1',
-      name: 'Ikeja & Mainland',
-      locations: 'Ikeja, Ogba, Maryland, Gbagada',
-      serviceability: 'Serviceable',
-      vehicles: ['Bike', 'Car', 'Van'],
-      methods: ['Express', 'Scheduled'],
-      hours: '08:00–18:00',
-      window: 'Same day est.',
-      activity: '48 sellers · 112 shipments',
-      status: 'Active',
-    },
-    {
-      id: '2',
-      name: 'Yaba & Surulere',
-      locations: 'Yaba, Sabo, Tejuosho, Ojuelegba',
-      serviceability: 'Serviceable',
-      vehicles: ['Bike', 'Car', 'Van'],
-      methods: ['Scheduled', 'Consolidated'],
-      hours: '08:00–19:00',
-      window: '1–2 day est.',
-      activity: '35 sellers · 74 shipments',
-      status: 'Active',
-    },
-    {
-      id: '3',
-      name: 'Lekki & Victoria Island',
-      locations: 'Lekki Phase 1, VI, Ikoyi',
-      serviceability: 'Serviceable',
-      vehicles: ['Bike', 'Car', 'Van', 'Pickup'],
-      methods: ['All configured methods'],
-      hours: '09:00–20:00',
-      window: 'Same day est.',
-      activity: '52 sellers · 138 shipments',
-      status: 'Active',
-    },
-    {
-      id: '4',
-      name: 'Ajah & Ibeju-Lekki',
-      locations: 'Ajah, Sangotedo, Awoyaya',
-      serviceability: 'Conditional',
-      vehicles: ['Car', 'Van'],
-      methods: ['Scheduled only'],
-      hours: '09:00–17:00',
-      window: '1–2 day est.',
-      activity: '17 sellers · 29 shipments',
-      status: 'Review',
-    },
-  ]);
+  const [zones, setZones] = useState<Zone[]>(sampleZones);
 
   // Event Handlers
   const handleTabChange = (tab: string) => {

@@ -2,6 +2,7 @@ import { Modal } from '../components/ui';
 import { Input, Textarea } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { useNavigate } from 'react-router-dom';
 
 // --- TYPES & INTERFACES ---
 interface SupportModalProps {
@@ -204,20 +205,11 @@ const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) => {
 // --- MAIN COMPONENT ---
 
 const SessionExpired: React.FC = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
   const [showSupportModal, setShowSupportModal] = useState(false);
-  const [showSuccessToast, setShowSuccessToast] = useState(false);
 
   const handleSignInAgain = () => {
-    setIsSubmitting(true);
-    // Simulate re-authentication flow
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setShowSuccessToast(true);
-      setTimeout(() => {
-        setShowSuccessToast(false);
-      }, 3000);
-    }, 1500);
+    navigate('/login');
   };
 
   const handleContactSupport = () => {
@@ -230,14 +222,6 @@ const SessionExpired: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground flex flex-col relative font-sans">
-
-      {/* Success Toast Notification */}
-      {showSuccessToast && (
-        <div className="fixed top-4 right-4 z-50 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 animate-scale-up">
-          <Icon icon="lucide:check-circle" className="w-5 h-5" />
-          <span className="text-sm font-semibold">Re-authentication successful! Redirecting...</span>
-        </div>
-      )}
 
       <div className="flex flex-1">
         {/* Left Side: Sidebar Hero */}
@@ -268,23 +252,15 @@ const SessionExpired: React.FC = () => {
             {/* Security Alert Card */}
             <SecurityAlertCard
               title="Your workspace is protected"
-              description="Previously authenticated operational data is not available after session expiry. Reauthentication is simulated in this prototype."
+              description="Sign in again to continue with your operations workspace."
             />
 
             {/* Action Button */}
             <button
               onClick={handleSignInAgain}
-              disabled={isSubmitting}
               className="mt-6 min-h-11 w-full rounded-lg bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold shadow-md hover:opacity-90 active:scale-[0.98] transition-all duration-150 disabled:opacity-70 cursor-pointer"
             >
-              {isSubmitting ? (
-                <div className="flex items-center gap-2">
-                  <Icon icon="lucide:loader-2" className="w-5 h-5 animate-spin" />
-                  <span>Authenticating...</span>
-                </div>
-              ) : (
-                'Sign In Again'
-              )}
+              Sign In Again
             </button>
 
             {/* Support Link */}

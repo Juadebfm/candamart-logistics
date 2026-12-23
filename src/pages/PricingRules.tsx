@@ -4,26 +4,11 @@ import { Modal } from '../components/ui';
 import { Input, Badge, Select } from '../components/ui';
 import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
+import { samplePricingRules, sampleZones, type SamplePricingRule } from '../sampleCommercial';
 
 // --- TYPES & INTERFACES ---
 
-export interface PricingRule {
-  id: string;
-  name: string;
-  code: string;
-  version: string;
-  date: string;
-  vehicle: string;
-  zone: string;
-  baseFee: number;
-  perKm: number;
-  pickup: number;
-  weightRate: string; // e.g. "85/kg"
-  oversized: number;
-  handling: number;
-  minimum: number;
-  status: 'Draft' | 'Approved' | 'Review' | 'Blocked';
-}
+export type PricingRule = SamplePricingRule;
 
 interface SidebarProps {
   currentView: string;
@@ -908,80 +893,11 @@ const PricingRules: React.FC = () => {
   const [isSimulatorModalOpen, setIsSimulatorModalOpen] = useState<boolean>(false);
 
   // Initial pricing rules list
-  const [pricingRules, setPricingRules] = useState<PricingRule[]>([
-    {
-      id: '1',
-      name: 'Lekki van scheduled',
-      code: 'PR-LEK-011',
-      version: 'v3',
-      date: '01 Dec 2025',
-      vehicle: 'Van',
-      zone: 'Lekki & VI',
-      baseFee: 4500,
-      perKm: 220,
-      pickup: 800,
-      weightRate: '85/kg',
-      oversized: 2000,
-      handling: 1250,
-      minimum: 5000,
-      status: 'Draft',
-    },
-    {
-      id: '2',
-      name: 'Mainland motorcycle express',
-      code: 'PR-MAI-007',
-      version: 'v5',
-      date: '20 Nov 2025',
-      vehicle: 'Motorcycle',
-      zone: 'Ikeja & Mainland',
-      baseFee: 2100,
-      perKm: 140,
-      pickup: 500,
-      weightRate: '60/kg',
-      oversized: 0,
-      handling: 450,
-      minimum: 2500,
-      status: 'Approved',
-    },
-    {
-      id: '3',
-      name: 'Yaba consolidated van',
-      code: 'PR-YAB-014',
-      version: 'v2',
-      date: '01 Dec 2025',
-      vehicle: 'Van',
-      zone: 'Yaba & Surulere',
-      baseFee: 3800,
-      perKm: 190,
-      pickup: 700,
-      weightRate: '75/kg',
-      oversized: 1800,
-      handling: 950,
-      minimum: 4200,
-      status: 'Review',
-    },
-    {
-      id: '4',
-      name: 'Ajah scheduled delivery',
-      code: 'PR-AJAH-004',
-      version: 'v2',
-      date: 'proposed',
-      vehicle: 'Car',
-      zone: 'Ajah & Ibeju',
-      baseFee: 5000,
-      perKm: 240,
-      pickup: 900,
-      weightRate: '95/kg',
-      oversized: 2500,
-      handling: 1500,
-      minimum: 5800,
-      status: 'Blocked',
-    },
-  ]);
+  const [pricingRules, setPricingRules] = useState<PricingRule[]>(samplePricingRules);
 
   // Filter options derived from data
   const vehicles = ['All', 'Van', 'Motorcycle', 'Car'];
-  const zones = ['All', 'Lekki & VI', 'Ikeja & Mainland', 'Yaba & Surulere', 'Ajah & Ibeju'];
+  const zones = ['All', ...sampleZones.map((zone) => zone.name)];
   const statuses = ['All', 'Draft', 'Approved', 'Review', 'Blocked'];
 
   // Event Handlers

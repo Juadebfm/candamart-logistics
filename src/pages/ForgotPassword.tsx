@@ -1,6 +1,7 @@
 import { Input } from '../components/ui';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { useNavigate } from 'react-router-dom';
 
 // ==========================================
 // TYPES & INTERFACES
@@ -228,6 +229,7 @@ const RecoveryForm: React.FC<RecoveryFormProps> = ({
 // ==========================================
 
 const ForgotPassword: React.FC = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState<string>('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -274,11 +276,7 @@ const ForgotPassword: React.FC = () => {
   };
 
   const handleBackToSignIn = () => {
-    // Reset form states to simulate navigating back or starting fresh
-    setEmail('');
-    setStatus('idle');
-    setErrorMessage('');
-    alert('Navigating back to Sign In screen...');
+    navigate('/login');
   };
 
   return (

@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/AppNavigation';
+import { assessCapacity } from '../capacityRules';
 import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Badge, Select, Input } from '../components/ui';
@@ -430,12 +431,12 @@ const ConsolidatedShipmentBuilder: React.FC = () => {
 
   // Calculations
   const selectedOrders = orders.filter((o) => selectedOrderIds.includes(o.id));
-  const totalWeight = selectedOrders.reduce((sum, o) => sum + o.weight, 0);
-  const totalVolume = Number(selectedOrders.reduce((sum, o) => sum + o.volume, 0).toFixed(1));
-
   const currentVehicleInfo = VEHICLES[selectedVehicle] || VEHICLES['1.5T panel van'];
-  const isWeightExceeded = totalWeight > currentVehicleInfo.maxWeight;
-  const isVolumeExceeded = totalVolume > currentVehicleInfo.maxVolume;
+  const capacity = assessCapacity(selectedOrders, currentVehicleInfo);
+  const totalWeight = capacity.totalWeight;
+  const totalVolume = Number(capacity.totalVolume.toFixed(1));
+  const isWeightExceeded = capacity.weightExceeded;
+  const isVolumeExceeded = capacity.volumeExceeded;
 
   // Dynamic warnings
   const warnings: string[] = [];
@@ -537,6 +538,7 @@ const ConsolidatedShipmentBuilder: React.FC = () => {
   };
 
   const confirmPlan = () => {
+    if (capacity.overloaded || selectedOrders.length === 0 || isConfirming) return;
     setIsConfirming(true);
     setTimeout(() => {
       setIsConfirming(false);
@@ -619,7 +621,7 @@ const ConsolidatedShipmentBuilder: React.FC = () => {
                 {/* Primary Action Button */}
                 <button
                   onClick={confirmPlan}
-                  disabled={isConfirming}
+                  disabled={isConfirming || capacity.overloaded || selectedOrders.length === 0}
                   className="w-full min-h-11 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 gap-2"
                 >
                   {isConfirming && <Icon icon="lucide:loader-2" className="animate-spin w-4 h-4" />}

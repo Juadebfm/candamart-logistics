@@ -11,7 +11,8 @@ import { Icon } from '@iconify/react';
 
 interface ExceptionCase {
   id: string;
-  shipmentId: string;
+  relatedRecordType: 'Shipment' | 'Pickup' | 'Route' | 'Dispatch' | 'Return';
+  relatedRecordId: string;
   dispatchId?: string;
   type: string;
   severity: 'Critical' | 'High' | 'Medium';
@@ -222,7 +223,7 @@ const ExceptionRow: React.FC<ExceptionRowProps> = ({ exception, onAction }) => {
     <div className="grid grid-cols-8 gap-3 px-5 py-4 text-sm border-t border-border items-center hover:bg-muted/20 transition-colors">
       <span className="font-mono font-semibold text-primary">{exception.id}</span>
       <span className="font-mono">
-        {exception.shipmentId}
+        {exception.relatedRecordType}: {exception.relatedRecordId}
         {exception.dispatchId && (
           <>
             <br />
@@ -313,7 +314,8 @@ const ExceptionManagement: React.FC = () => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   // Form State for Create Exception
-  const [newShipmentId, setNewShipmentId] = useState('');
+  const [newRecordType, setNewRecordType] = useState<ExceptionCase['relatedRecordType']>('Shipment');
+  const [newRecordId, setNewRecordId] = useState('');
   const [newDispatchId, setNewDispatchId] = useState('');
   const [newType, setNewType] = useState('Damaged package');
   const [newSeverity, setNewSeverity] = useState<'Critical' | 'High' | 'Medium'>('Medium');
@@ -329,7 +331,8 @@ const ExceptionManagement: React.FC = () => {
   const [exceptionsList, setExceptionsList] = useState<ExceptionCase[]>([
     {
       id: 'EXC-LAG-0928',
-      shipmentId: 'CM-LAG-2184',
+      relatedRecordType: 'Shipment',
+      relatedRecordId: 'CM-LAG-2184',
       dispatchId: 'DSP-LAG-0398',
       type: 'Damaged package',
       severity: 'Critical',
@@ -342,7 +345,8 @@ const ExceptionManagement: React.FC = () => {
     },
     {
       id: 'EXC-LAG-0927',
-      shipmentId: 'DSP-LAG-0412',
+      relatedRecordType: 'Dispatch',
+      relatedRecordId: 'DSP-LAG-0412',
       type: 'Vehicle breakdown',
       severity: 'Critical',
       owner: 'Chidi Musa',
@@ -354,7 +358,8 @@ const ExceptionManagement: React.FC = () => {
     },
     {
       id: 'EXC-LAG-0923',
-      shipmentId: 'PU-LAG-4064',
+      relatedRecordType: 'Pickup',
+      relatedRecordId: 'PU-LAG-4064',
       type: 'Partial pickup',
       severity: 'High',
       owner: 'Amaka Bello',
@@ -366,7 +371,8 @@ const ExceptionManagement: React.FC = () => {
     },
     {
       id: 'EXC-LAG-0918',
-      shipmentId: 'CM-LAG-2171',
+      relatedRecordType: 'Shipment',
+      relatedRecordId: 'CM-LAG-2171',
       type: 'Incorrect address',
       severity: 'High',
       owner: 'Unassigned',
@@ -378,7 +384,8 @@ const ExceptionManagement: React.FC = () => {
     },
     {
       id: 'EXC-LAG-0915',
-      shipmentId: 'RT-LAG-1187',
+      relatedRecordType: 'Route',
+      relatedRecordId: 'RT-LAG-1187',
       type: 'Traffic delay',
       severity: 'Medium',
       owner: 'Michael Eze',
@@ -390,7 +397,8 @@ const ExceptionManagement: React.FC = () => {
     },
     {
       id: 'EXC-LAG-0910',
-      shipmentId: 'CM-LAG-2150',
+      relatedRecordType: 'Shipment',
+      relatedRecordId: 'CM-LAG-2150',
       type: 'Customer unavailable',
       severity: 'Medium',
       owner: 'Ada Okafor',
@@ -467,8 +475,8 @@ const ExceptionManagement: React.FC = () => {
 
   const handleCreateExceptionSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newShipmentId) {
-      showToast('Shipment ID is required', 'warning');
+    if (!newRecordId.trim()) {
+      showToast('Related record ID is required', 'warning');
       return;
     }
 
@@ -482,7 +490,8 @@ const ExceptionManagement: React.FC = () => {
 
     const newException: ExceptionCase = {
       id: newId,
-      shipmentId: newShipmentId,
+      relatedRecordType: newRecordType,
+      relatedRecordId: newRecordId.trim(),
       dispatchId: newDispatchId || undefined,
       type: newType,
       severity: newSeverity,
@@ -499,7 +508,8 @@ const ExceptionManagement: React.FC = () => {
     setIsCreateModalOpen(false);
 
     // Reset Form
-    setNewShipmentId('');
+    setNewRecordType('Shipment');
+    setNewRecordId('');
     setNewDispatchId('');
     setNewType('Damaged package');
     setNewSeverity('Medium');
@@ -514,7 +524,7 @@ const ExceptionManagement: React.FC = () => {
       // Search Query Filter
       const matchesSearch =
         item.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.shipmentId.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.relatedRecordId.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (item.dispatchId && item.dispatchId.toLowerCase().includes(searchQuery.toLowerCase())) ||
         item.owner.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.type.toLowerCase().includes(searchQuery.toLowerCase());
@@ -721,7 +731,7 @@ const ExceptionManagement: React.FC = () => {
               <div className="min-w-[900px]">
                 <div className="grid grid-cols-8 gap-3 bg-muted px-5 py-3 text-xs font-semibold text-muted-foreground">
                   <span>CASE</span>
-                  <span>SHIPMENT / DISPATCH</span>
+                  <span>RELATED RECORD</span>
                   <span>TYPE</span>
                   <span>SEVERITY</span>
                   <span>OWNER</span>
@@ -784,14 +794,28 @@ const ExceptionManagement: React.FC = () => {
             <form onSubmit={handleCreateExceptionSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-muted-foreground mb-1">
-                  Shipment ID *
+                  Related record type *
+                </label>
+                <Select
+                  value={newRecordType}
+                  onChange={(e) => setNewRecordType(e.target.value as ExceptionCase['relatedRecordType'])}
+                  className="w-full h-11 rounded-lg border border-input px-3 text-sm bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  {(['Shipment', 'Pickup', 'Route', 'Dispatch', 'Return'] as const).map((type) => (
+                    <option key={type} value={type}>{type}</option>
+                  ))}
+                </Select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1">
+                  {newRecordType} ID *
                 </label>
                 <Input
                   type="text"
                   required
-                  placeholder="e.g. CM-LAG-2184"
-                  value={newShipmentId}
-                  onChange={(e) => setNewShipmentId(e.target.value)}
+                  placeholder="Enter the selected record's ID"
+                  value={newRecordId}
+                  onChange={(e) => setNewRecordId(e.target.value)}
                   className="w-full h-11 rounded-lg border border-input px-3 text-sm bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
@@ -922,7 +946,7 @@ const ExceptionManagement: React.FC = () => {
                   Triage Case: {selectedException.id}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Shipment: {selectedException.shipmentId}
+                  {selectedException.relatedRecordType}: {selectedException.relatedRecordId}
                 </p>
               </div>
               <button

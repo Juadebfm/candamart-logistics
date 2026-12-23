@@ -2,30 +2,9 @@ import { PageHeader } from '../components/AppNavigation';
 import { SharedSidebar } from '../components/AppNavigation';
 import { NotificationRegion, Modal } from '../components/ui';
 import { Input, Table, Select } from '../components/ui';
+import { SampleReportPanel } from '../components/SharedSampleReport';
 import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  type ChartData,
-  type ChartOptions
-} from 'chart.js';
-import { Bar } from 'react-chartjs-2';
-
-// Register ChartJS components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
-);
 
 // --- TYPES & INTERFACES ---
 
@@ -44,29 +23,6 @@ interface HeaderProps {
   onToggleNotifications: () => void;
   notifications: Array<{ id: number; text: string; time: string; unread: boolean }>;
   onMarkAllRead: () => void;
-}
-
-interface StatCardProps {
-  title: string;
-  value: string | number;
-  trend: string;
-  trendType: 'up' | 'down' | 'neutral' | 'alert';
-  icon: string;
-  iconColorClass: string;
-  bgClass?: string;
-}
-
-interface ShipmentHealthProps {
-  selectedTimeRange: string;
-  onTimeRangeChange: (range: string) => void;
-  stats: {
-    planned: number;
-    awaitingPickup: number;
-    inTransit: number;
-    delivered: number;
-  };
-  chartData: ChartData<'bar'>;
-  isLoading: boolean;
 }
 
 interface ActionQueueProps {
@@ -102,18 +58,19 @@ const Header: React.FC<HeaderProps> = ({
   const unreadCount = notifications.filter(n => n.unread).length;
 
   return (
-    <PageHeader className="h-20 px-8 border-b border-border bg-card flex items-center gap-6 relative z-30">
+    <PageHeader className="min-h-20 px-4 py-3 md:px-8 border-b border-border bg-card flex flex-wrap items-center gap-3 md:gap-6 relative z-30">
       <div className="text-sm text-muted-foreground">
         <span>Operations</span>
         <span className="px-2">/</span>
         <span className="text-foreground font-medium">Overview</span>
       </div>
 
-      <div className="ml-auto w-80 h-11 rounded-lg border border-input px-3 flex items-center gap-2 text-muted-foreground focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all bg-background">
+      <div className="ml-auto w-full sm:w-80 h-11 rounded-lg border border-input px-3 flex items-center gap-2 text-muted-foreground focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all bg-background">
         <Icon icon="lucide:search" className="text-lg" />
         <Input
           ref={searchRef}
           type="text"
+          aria-label="Search dispatches"
           value={searchQuery}
           onChange={onSearchChange}
           placeholder="Search shipments, drivers, routes…"
@@ -122,13 +79,12 @@ const Header: React.FC<HeaderProps> = ({
         <span className="ml-auto text-xs border border-border rounded px-1.5 py-0.5 shrink-0">⌘ K</span>
       </div>
 
-      <button className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors">
-        <Icon icon="lucide:circle-help" className="text-xl" />
-      </button>
-
       {/* Notifications Dropdown */}
       <div className="relative">
         <button
+          type="button"
+          aria-label="Notifications"
+          aria-expanded={notificationsOpen}
           onClick={onToggleNotifications}
           className="h-11 w-11 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors relative"
         >
@@ -139,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({
         </button>
 
         {notificationsOpen && (
-          <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-card shadow-theme p-4 z-50">
+          <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-border bg-card shadow-theme p-4 z-50">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-border">
               <h4 className="font-semibold text-sm">Notifications</h4>
               {unreadCount > 0 && (
@@ -169,162 +125,6 @@ const Header: React.FC<HeaderProps> = ({
 
 
     </PageHeader>
-  );
-};
-
-const StatCard: React.FC<StatCardProps> = ({ title, value, trend, trendType, icon, iconColorClass, bgClass = "bg-card text-card-foreground" }) => {
-  const getTrendColor = () => {
-    switch (trendType) {
-      case 'up': return 'text-tertiary';
-      case 'down': return 'text-destructive';
-      case 'alert': return 'text-amber-500';
-      default: return 'text-muted-foreground';
-    }
-  };
-
-  return (
-    <div className={`rounded-xl border border-border p-5 shadow-sm transition-all hover:shadow-md ${bgClass}`}>
-      <div className="flex justify-between items-start">
-        <p className="text-xs font-semibold tracking-wider opacity-80">{title}</p>
-        <Icon icon={icon} className={`${iconColorClass} text-xl`} />
-      </div>
-      <p className="mt-4 text-3xl font-heading font-bold">{value}</p>
-      <p className={`mt-2 text-sm font-semibold ${getTrendColor()}`}>
-        {trend}
-      </p>
-    </div>
-  );
-};
-
-const ShipmentChart: React.FC<{ data: ChartData<'bar'> }> = ({ data }) => {
-  const options: ChartOptions<'bar'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: false,
-      },
-      tooltip: {
-        backgroundColor: '#111827',
-        titleFont: { family: 'Inter', size: 12 },
-        bodyFont: { family: 'Inter', size: 12 },
-        padding: 10,
-        cornerRadius: 8,
-      }
-    },
-    scales: {
-      x: {
-        grid: {
-          display: false,
-        },
-        ticks: {
-          font: {
-            family: 'Inter',
-            size: 11,
-          },
-          color: '#617188',
-        }
-      },
-      y: {
-        border: {
-          dash: [4, 4]
-        },
-        grid: {
-          color: '#E5E7EB',
-        },
-        ticks: {
-          font: {
-            family: 'Inter',
-            size: 11,
-          },
-          color: '#617188',
-        }
-      }
-    }
-  };
-
-  return (
-    <div className="h-48 w-full">
-      <Bar data={data} options={options} />
-    </div>
-  );
-};
-
-const ShipmentHealth: React.FC<ShipmentHealthProps> = ({
-  selectedTimeRange,
-  onTimeRangeChange,
-  stats,
-  chartData,
-  isLoading
-}) => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const ranges = ["Last 24 hours", "Last 7 days", "Last 30 days"];
-
-  return (
-    <div className="col-span-3 lg:col-span-2 rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between">
-      <div className="px-6 pt-6 flex items-start justify-between">
-        <div>
-          <h2 className="text-lg font-heading font-semibold">Shipment health</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Live status distribution for active consolidated orders.</p>
-        </div>
-        <div className="relative">
-          <button
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="h-9 px-3 rounded-lg border border-border text-sm font-semibold flex items-center gap-1 hover:bg-secondary transition-colors"
-          >
-            {selectedTimeRange} <Icon icon="lucide:chevron-down" className="ml-1" />
-          </button>
-          {dropdownOpen && (
-            <div className="absolute right-0 mt-1 w-40 rounded-lg border border-border bg-card shadow-theme py-1 z-40">
-              {ranges.map((range) => (
-                <button
-                  key={range}
-                  onClick={() => {
-                    onTimeRangeChange(range);
-                    setDropdownOpen(false);
-                  }}
-                  className="w-full text-left px-3 py-2 text-xs hover:bg-secondary text-foreground font-medium"
-                >
-                  {range}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 px-6 py-5">
-        <div className="rounded-lg bg-secondary p-4 transition-transform hover:scale-[1.02]">
-          <p className="text-xs text-muted-foreground">Planned</p>
-          <p className="mt-1 text-xl font-heading font-bold text-foreground">{isLoading ? '...' : stats.planned}</p>
-        </div>
-        <div className="rounded-lg bg-accent p-4 transition-transform hover:scale-[1.02]">
-          <p className="text-xs text-accent-foreground">Awaiting pickup</p>
-          <p className="mt-1 text-xl font-heading font-bold text-accent-foreground">{isLoading ? '...' : stats.awaitingPickup}</p>
-        </div>
-        <div className="rounded-lg bg-muted p-4 transition-transform hover:scale-[1.02]">
-          <p className="text-xs text-muted-foreground">In transit</p>
-          <p className="mt-1 text-xl font-heading font-bold text-foreground">{isLoading ? '...' : stats.inTransit}</p>
-        </div>
-        <div className="rounded-lg bg-tertiary text-tertiary-foreground p-4 transition-transform hover:scale-[1.02]">
-          <p className="text-xs opacity-80">Delivered</p>
-          <p className="mt-1 text-xl font-heading font-bold">{isLoading ? '...' : stats.delivered}</p>
-        </div>
-      </div>
-
-      <div className="px-6 pb-6">
-        <div className="p-4 rounded-xl bg-muted/50 relative overflow-hidden border border-border/50">
-          <div className="text-xs text-muted-foreground mb-3 font-medium">Daily shipment movement</div>
-          {isLoading ? (
-            <div className="h-48 flex items-center justify-center">
-              <Icon icon="lucide:loader-2" className="animate-spin text-primary text-2xl" />
-            </div>
-          ) : (
-            <ShipmentChart data={chartData} />
-          )}
-        </div>
-      </div>
-    </div>
   );
 };
 
@@ -619,15 +419,12 @@ const OperationsOverview: React.FC = () => {
   // State Variables
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTimeRange, setSelectedTimeRange] = useState("Last 7 days");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Overview");
   const [dispatchFilterOpen, setDispatchFilterOpen] = useState(false);
   const [selectedZone, setSelectedZone] = useState("All Zones");
 
   // Interactive UI States
-  const [isLoadingChart, setIsLoadingChart] = useState(false);
-  const [isExporting, setIsExporting] = useState(false);
   const [isCreatingDispatch, setIsCreatingDispatch] = useState(false);
   const [isMapExpanded, setIsMapExpanded] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' } | null>(null);
@@ -638,27 +435,6 @@ const OperationsOverview: React.FC = () => {
     { id: 2, text: "Delay reported on Lekki corridor route", time: "12 mins ago", unread: true },
     { id: 3, text: "Driver M. Eze checked in at Hub A", time: "1 hour ago", unread: false }
   ]);
-
-  // Shipment Health Mock Stats
-  const [healthStats, setHealthStats] = useState({
-    planned: 212,
-    awaitingPickup: 186,
-    inTransit: 748,
-    delivered: 138
-  });
-
-  // Shipment Chart Mock Data
-  const [chartData, setChartData] = useState<ChartData<'bar'>>({
-    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-    datasets: [
-      {
-        label: 'Shipments',
-        data: [65, 85, 72, 95, 80, 110],
-        backgroundColor: '#5B35F5',
-        borderRadius: 6,
-      }
-    ]
-  });
 
   const searchRef = useRef<HTMLInputElement | null>(null);
 
@@ -696,15 +472,6 @@ const OperationsOverview: React.FC = () => {
     showToast("All notifications marked as read", "info");
   };
 
-  const handleExportReport = () => {
-    setIsExporting(true);
-    showToast("Generating operations report...", "info");
-    setTimeout(() => {
-      setIsExporting(false);
-      showToast("Report exported successfully!", "success");
-    }, 1500);
-  };
-
   const handleCreateDispatchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsCreatingDispatch(true);
@@ -712,36 +479,6 @@ const OperationsOverview: React.FC = () => {
       setIsCreatingDispatch(false);
       showToast("New dispatch manifest created!", "success");
     }, 1200);
-  };
-
-  const handleTimeRangeChange = (range: string) => {
-    setSelectedTimeRange(range);
-    setIsLoadingChart(true);
-
-    // Simulate API refetch
-    setTimeout(() => {
-      setIsLoadingChart(false);
-      if (range === "Last 24 hours") {
-        setHealthStats({ planned: 45, awaitingPickup: 32, inTransit: 120, delivered: 98 });
-        setChartData({
-          labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
-          datasets: [{ label: 'Shipments', data: [12, 18, 45, 60, 35, 20], backgroundColor: '#5B35F5', borderRadius: 6 }]
-        });
-      } else if (range === "Last 7 days") {
-        setHealthStats({ planned: 212, awaitingPickup: 186, inTransit: 748, delivered: 138 });
-        setChartData({
-          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-          datasets: [{ label: 'Shipments', data: [65, 85, 72, 95, 80, 110], backgroundColor: '#5B35F5', borderRadius: 6 }]
-        });
-      } else {
-        setHealthStats({ planned: 840, awaitingPickup: 620, inTransit: 2450, delivered: 1890 });
-        setChartData({
-          labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-          datasets: [{ label: 'Shipments', data: [450, 520, 490, 610], backgroundColor: '#5B35F5', borderRadius: 6 }]
-        });
-      }
-      showToast(`Data updated for ${range}`, "info");
-    }, 1000);
   };
 
   const handleResolveAction = (title: string) => {
@@ -866,7 +603,7 @@ const OperationsOverview: React.FC = () => {
           />
 
           {/* Dashboard Body */}
-          <div className="p-8 max-w-[1440px] w-full mx-auto overflow-y-auto flex-1 space-y-6">
+          <div className="p-4 md:p-8 max-w-[1440px] w-full mx-auto overflow-y-auto flex-1 space-y-6">
 
             {/* Welcome & Actions */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -877,14 +614,6 @@ const OperationsOverview: React.FC = () => {
               </div>
               <div className="flex gap-3">
                 <button
-                  onClick={handleExportReport}
-                  disabled={isExporting}
-                  className="min-h-11 px-4 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 hover:bg-secondary transition-colors disabled:opacity-50"
-                >
-                  <Icon icon={isExporting ? "lucide:loader-2" : "lucide:download"} className={`text-lg ${isExporting ? 'animate-spin' : ''}`} />
-                  {isExporting ? 'Exporting...' : 'Export report'}
-                </button>
-                <button
                   onClick={() => setIsCreatingDispatch(true)}
                   className="min-h-11 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md flex items-center gap-2 hover:opacity-90 transition-opacity"
                 >
@@ -894,52 +623,9 @@ const OperationsOverview: React.FC = () => {
               </div>
             </div>
 
-            {/* Stats Grid */}
-            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <StatCard
-                title="ACTIVE SHIPMENTS"
-                value="1,284"
-                trend="↑ 12.4% vs last week"
-                trendType="up"
-                icon="lucide:package"
-                iconColorClass="text-primary"
-              />
-              <StatCard
-                title="PICKUPS DUE TODAY"
-                value="86"
-                trend="11 overdue · 75 scheduled"
-                trendType="down"
-                icon="lucide:map-pin"
-                iconColorClass="text-primary"
-              />
-              <StatCard
-                title="ON-TIME DELIVERY"
-                value="94.8%"
-                trend="↑ 2.1% above target"
-                trendType="up"
-                icon="lucide:circle-check"
-                iconColorClass="text-tertiary"
-              />
-              <StatCard
-                title="EXCEPTIONS"
-                value="18"
-                trend="6 need immediate triage"
-                trendType="alert"
-                icon="lucide:circle-alert"
-                iconColorClass="text-white"
-                bgClass="bg-primary text-primary-foreground"
-              />
-            </section>
+            <SampleReportPanel view="operations" />
 
-            {/* Shipment Health & Action Queue */}
-            <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <ShipmentHealth
-                selectedTimeRange={selectedTimeRange}
-                onTimeRangeChange={handleTimeRangeChange}
-                stats={healthStats}
-                chartData={chartData}
-                isLoading={isLoadingChart}
-              />
+            <section className="grid grid-cols-1 gap-6">
               <ActionQueue
                 onViewAll={() => showToast("Navigating to full action queue...", "info")}
                 onResolveAction={handleResolveAction}
